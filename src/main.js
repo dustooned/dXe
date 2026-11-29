@@ -274,9 +274,6 @@ function renderTitle() {
 function renderTitleMenu() {
   stage.innerHTML = '';
 
-  const save = loadSave();
-  const hasPlayed = save.chaptersCompleted.length > 0;
-
   // The title, NES-style: the dithered lake fades in, panning slowly, the DREAM XTREME
   // logo (from the GameMaker beta, still "boiling" frame to frame) arrives
   // split in two, top half from the left and bottom half from the right,
@@ -335,13 +332,19 @@ function renderTitleMenu() {
   const enterBtn = document.createElement('button');
   enterBtn.className = 'dx-btn';
   enterBtn.textContent = checkpoint ? 'NEW GAME' : 'ENTER';
-  // First time: straight into the story. Played before: chapter select,
-  // where each chapter asks before it starts (and offers to skip the story).
-  enterBtn.addEventListener('click', () => {
-    if (hasPlayed) navigate('menu');
-    else beginTransition('chapter/lake-ulysses');
-  });
+  // Always straight into the story: the label says what it does.
+  enterBtn.addEventListener('click', () => beginTransition('chapter/lake-ulysses'));
   menu.appendChild(enterBtn);
+
+  // Chapter select is always reachable. It used to hide until a chapter was
+  // finished (an ending reached), so a player who quit mid-run, with or
+  // without a save, had no way in and ENTER just started over. Returning
+  // players get the skip-story offer there.
+  const chaptersBtn = document.createElement('button');
+  chaptersBtn.className = 'dx-btn';
+  chaptersBtn.textContent = 'CHAPTERS';
+  chaptersBtn.addEventListener('click', () => navigate('menu'));
+  menu.appendChild(chaptersBtn);
   screen.appendChild(menu);
   stage.appendChild(screen);
 
