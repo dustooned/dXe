@@ -200,6 +200,10 @@ body {
   /* With overflow-y set, overflow-x is no longer "visible": a swipe card flung
      off the side would otherwise add a sideways scroll (and a scrollbar). */
   overflow-x: hidden;
+  /* Thin white-on-black bar, not the browser's chunky grey one, which
+     crowds the settings gear in the corner above it. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-white) var(--color-black);
 }
 
 .dx-title {
@@ -408,10 +412,6 @@ body {
 /* History page (shell/history.js). The rule is the timeline; each phase
    hangs a square node on it, eras are inverted chips, the end is an open
    (outlined) chip. No glows, no easing: flat white on black. */
-.dx-history {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-white) var(--color-black);
-}
 .dx-history p, .dx-history h3, .dx-history dl, .dx-history dd { margin: 0; }
 .dx-history__back {
   align-self: flex-start;

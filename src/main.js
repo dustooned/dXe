@@ -497,7 +497,7 @@ function renderMenu() {
 
   const titleBtn = document.createElement('button');
   titleBtn.className = 'dx-btn';
-  titleBtn.textContent = 'TITLE SCREEN';
+  titleBtn.textContent = 'BACK';
   titleBtn.addEventListener('click', () => navigate('title'));
   nav.appendChild(titleBtn);
 
