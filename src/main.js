@@ -383,8 +383,13 @@ function beginTransition(destination) {
 function endingsRow(chapter, save) {
   if (!chapter.endings) return '';
   const seen = new Set(save.endingsSeen);
-  const chips = chapter.endings.map(([key, name]) => `<span class="dx-chapter-card__ending${seen.has(key) ? ' is-seen' : ''}">${seen.has(key) ? name : '???'}</span>`).join('');
-  return `<span class="dx-chapter-card__endings" aria-label="Endings reached">${chips}</span>`;
+  // Unfound endings are blank slots ("?"), not broken-looking labels; a count
+  // in front says what the row is.
+  const found = chapter.endings.filter(([key]) => seen.has(key)).length;
+  const chips = chapter.endings.map(([key, name]) => seen.has(key)
+    ? `<span class="dx-chapter-card__ending is-seen">${name}</span>`
+    : '<span class="dx-chapter-card__ending" aria-hidden="true">?</span>').join('');
+  return `<span class="dx-chapter-card__endings" aria-label="${found} of ${chapter.endings.length} endings found"><span class="dx-chapter-card__endings-count">ENDINGS ${found}/${chapter.endings.length}</span>${chips}</span>`;
 }
 
 function renderMenu() {
@@ -458,7 +463,9 @@ function renderMenu() {
       btn.style.setProperty('--tint', b.tint ?? 'transparent');
     }
     const done = save.chaptersCompleted.includes(chapterId);
-    btn.innerHTML = `<span class="dx-chapter-card__bg" aria-hidden="true"><span class="dx-chapter-card__strip"></span></span><span class="dx-chapter-card__title"></span><span class="dx-chapter-card__meta">${done ? 'PLAYED ✓' : 'NEW'}</span>${endingsRow(chapter, save)}`;
+    // The art panel (fixed height, so the banner never stretches) and, below
+    // it, a black footer band for the endings, free to wrap.
+    btn.innerHTML = `<span class="dx-chapter-card__art"><span class="dx-chapter-card__bg" aria-hidden="true"><span class="dx-chapter-card__strip"></span></span><span class="dx-chapter-card__title"></span><span class="dx-chapter-card__meta">${done ? 'PLAYED ✓' : 'NEW'}</span></span>${endingsRow(chapter, save)}`;
     btn.querySelector('.dx-chapter-card__title').textContent = chapter.title;
     btn.addEventListener('click', () => {
       // Mouse: straight in. Touch: the art fills the screen first and it
@@ -475,19 +482,26 @@ function renderMenu() {
     menu.appendChild(btn);
   }
 
+  // Chapters sit right under the heading; the way out (about, title) sits at
+  // the foot of the screen, apart from them.
+  menu.classList.add('dx-chapters-list');
+  screen.appendChild(menu);
+  const nav = document.createElement('div');
+  nav.className = 'dx-menu dx-chapters-nav';
+
   const aboutBtn = document.createElement('button');
   aboutBtn.className = 'dx-btn';
   aboutBtn.textContent = 'ABOUT / CREDITS';
   aboutBtn.addEventListener('click', () => navigate('about'));
-  menu.appendChild(aboutBtn);
+  nav.appendChild(aboutBtn);
 
   const titleBtn = document.createElement('button');
   titleBtn.className = 'dx-btn';
   titleBtn.textContent = 'TITLE SCREEN';
   titleBtn.addEventListener('click', () => navigate('title'));
-  menu.appendChild(titleBtn);
+  nav.appendChild(titleBtn);
 
-  screen.appendChild(menu);
+  screen.appendChild(nav);
 
   const buildInfo = document.createElement('p');
   buildInfo.className = 'dx-build-info';

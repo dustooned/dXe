@@ -1266,12 +1266,9 @@ svg .is-hinted path {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  gap: calc(4 * var(--px));
+  align-items: stretch;
   width: 100%;
-  height: calc(118 * var(--px));
-  padding: calc(10 * var(--px)) calc(12 * var(--px));
+  padding: 0;
   overflow: hidden;
   border: 2px solid var(--color-white);
   background: #000;
@@ -1279,6 +1276,17 @@ svg .is-hinted path {
   font-family: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+.dx-chapter-card__art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: calc(4 * var(--px));
+  height: calc(118 * var(--px));
+  padding: calc(10 * var(--px)) calc(12 * var(--px));
 }
 
 .dx-chapter-card__bg {
@@ -1453,18 +1461,34 @@ svg .is-hinted path {
   display: flex;
   flex-wrap: wrap;
   gap: calc(4 * var(--px));
-  margin-top: calc(4 * var(--px));
+  padding: calc(6 * var(--px)) calc(12 * var(--px)) calc(8 * var(--px));
+  border-top: 2px solid var(--color-white);
 }
+/* Endings: a count, then one slot per ending, in the card's black footer
+   band under the art. */
+.dx-chapter-card__endings { align-items: center; }
+.dx-chapter-card__endings-count,
 .dx-chapter-card__ending {
-  font-size: calc(5.5 * var(--fs));
-  padding: calc(2 * var(--px)) calc(4 * var(--px));
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  opacity: 0.5;
+  font-size: calc(7 * var(--fs));
+  line-height: 1;
+  padding: calc(3 * var(--px)) calc(5 * var(--px));
+}
+.dx-chapter-card__endings-count { letter-spacing: 0.1em; padding-left: 0; opacity: 0.75; }
+.dx-chapter-card__ending {
+  min-width: calc(17 * var(--px));
+  text-align: center;
+  border: calc(1 * var(--px)) dashed rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.6);
 }
 .dx-chapter-card__ending.is-seen {
-  opacity: 1;
-  border-color: #fff;
+  border: calc(1 * var(--px)) solid var(--color-white);
+  color: var(--color-white);
 }
+
+/* Chapters screen layout: list under the heading, nav at the foot. */
+.dx-chapters-screen > .dx-menu.dx-chapters-list { margin: calc(8 * var(--px)) 0 0; }
+.dx-chapters-screen > .dx-menu.dx-chapters-nav { margin: auto 0 0; }
+.dx-chapters-screen > .dx-build-info { margin-top: 0; }
 
 /* Autosave (shell/hud.js showSaving): top left beside the skip button, a
    pixel spinner and SAVING; the first time, a sentence saying what it means. */
