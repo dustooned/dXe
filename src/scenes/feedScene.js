@@ -342,8 +342,8 @@ export function mount(stageEl, scene, { run, onComplete, exit, setSkipHandler })
 
     mover.insertBefore(screen, nextPeek);
     stageEl.appendChild(view);
-    // The channel's music (shell/feedMusic.js, PLACEHOLDER synth until real
-    // tracks): `music` names another channel's loop, false for none.
+    // The channel's song (shell/feedMusic.js, recordings only; none = the
+    // lake song under the feed): `music` names another channel's, false for none.
     const songId = ch.music === false ? null : ch.music ?? ch.id;
     const hasSong = songId && CHANNEL_SONGS.includes(songId);
     if (hasSong) playChannelMusic(songId);

@@ -249,10 +249,13 @@ async function battleArt() {
   }
 
   // Feed music
-  const fm = S.group('Feed channel music', 'Placeholder synth per channel (shell/feedMusic.js). Real tracks: an mp3 loop each, mixed already sounding like its device.');
+  const fm = S.group('Feed channel music', "The artist's own recordings only (shell/feedMusic.js). A channel with no song plays the lake song (lk_01.mp3) under the feed. To add one: an mp3 loop, and an entry in feedMusic.js SONGS.");
   const fmText = read(rel('src', 'shell', 'feedMusic.js'));
-  const fmNote = { bob: 'the lake (lk_01.mp3 ambient)', ad: 'FEELZ ad jingle', grade: "documentary's icy bells", pastor: 'organ on a TV', barlot: 'bass through the wall', wall: "Rwanda's MIDI pop on a little Bluetooth speaker", fixes: "Samun's 60s soul on a crappy radio" };
-  for (const ch of chans) fm({ name: `${ch.name} music`, status: ch.id === 'bob' ? 'have' : 'placeholder', size: '', path: ch.id === 'bob' ? 'audio/lk_01.mp3' : `(synth in shell/feedMusic.js, ${fmText.includes(ch.id) ? 'yes' : 'check'})`, scene: `Feed: ${fmNote[ch.id] ?? ''}`, thumb: null, audio: true });
+  const fmNote = { bob: 'the lake', ad: 'FEELZ ad', grade: 'the documentary', pastor: 'Funky Lantern on a TV', barlot: 'through the bar wall', wall: "Rwanda's little Bluetooth speaker", fixes: "Samun's crappy radio" };
+  for (const ch of chans) {
+    const own = ch.id !== 'bob' && fmText.includes(`  ${ch.id}: {`);
+    fm({ name: `${ch.name} music`, status: ch.id === 'bob' || own ? 'have' : 'missing', size: '', path: ch.id === 'pastor' ? 'audio/funky_lantern.mp3' : ch.id === 'bob' ? 'audio/lk_01.mp3' : own ? '(see shell/feedMusic.js)' : 'audio/lk_01.mp3 (lake song for now)', scene: `Feed: ${fmNote[ch.id] ?? ''}`, thumb: null, audio: true });
+  }
 
   // Morning-after variants
   const mv = S.group('Morning-after variants', 'Text variants only: each plays over its channel\'s picture above, so no extra art is needed. The first whose condition holds plays.');

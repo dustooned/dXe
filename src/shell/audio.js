@@ -95,6 +95,7 @@ const LEITMOTIF_GAIN     = 0.14;
 // silence keeps that from popping in over a scene that was already quiet.
 const LEITMOTIF_FADE_IN_SEC = 1.4;
 const AMBIENT_MUSIC_GAIN = 0.07;
+const LAKE_SONG = '/assets/lake-ulysses/audio/lk_01.mp3';
 const IT_STING_GAIN      = 0.45;
 const TYPEWRITER_GAIN    = 0.28;
 const TITLE_MUSIC_GAIN   = 0.13;
@@ -137,32 +138,12 @@ const LEITMOTIFS = {
       { note: 'D3', durationMs: 1100 },
     ],
   },
-  RWANDA: {
-    type: 'triangle',
-    notes: leitmotifNotes.RWANDA ?? [
-      { note: 'E4', durationMs: 220 },
-      { note: 'G4', durationMs: 160 },
-      { note: 'A4', durationMs: 220 },
-      { note: 'E4', durationMs: 300 },
-      { note: 'B3', durationMs: 260 },
-    ],
-  },
-  SAMUN: {
-    type: 'square',
-    notes: leitmotifNotes.SAMUN ?? [
-      { note: 'C3', durationMs: 260 },
-      { note: 'C3', durationMs: 260 },
-      { note: 'Eb3', durationMs: 260 },
-      { note: 'C3', durationMs: 400 },
-    ],
-  },
-  RICK: {
-    type: 'sawtooth',
-    notes: leitmotifNotes.RICK ?? [
-      { note: 'E2', durationMs: 500 },
-      { note: 'A2', durationMs: 500 },
-    ],
-  },
+  // Rwanda's music is her FL arrangement (shell/encounterMusic.js claims her);
+  // this is only the fallback if that's ever missing. Samun and Rick play the
+  // artist's lake song: real recordings only, no made-up synth melodies.
+  RWANDA: { url: LAKE_SONG, volume: AMBIENT_MUSIC_GAIN },
+  SAMUN: { url: LAKE_SONG, volume: AMBIENT_MUSIC_GAIN },
+  RICK: { url: LAKE_SONG, volume: AMBIENT_MUSIC_GAIN },
 };
 
 function ensureContext() {

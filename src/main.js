@@ -31,7 +31,7 @@ const CHAPTERS = {
     // rest as ??? (a reason to go back and go under).
     endings: [['CLEAN_CUT', 'CLEAN CUT'], ['FUNCTIONAL_MASK', 'FUNCTIONAL MASK'], ['COLLAPSE', 'COLLAPSE'], ['LIVING_LIE', 'LIVING LIE']],
     // Hovering its card: the lake's ambience, low, and a few watery notes.
-    ambience: { src: '/assets/lake-ulysses/audio/lk_01.mp3', motif: [['E4', 420], ['G4', 420], ['B4', 620], ['A4', 1000]] },
+    ambience: { src: '/assets/lake-ulysses/audio/lk_01.mp3' },
   },
 };
 
