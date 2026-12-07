@@ -405,9 +405,91 @@ body {
   opacity: 1;
 }
 
-/* History page */
-.dx-history__timeline { list-style: none; margin: 0; padding: 0 0 0 calc(12 * var(--px)); border-left: calc(2 * var(--px)) solid currentColor; display: flex; flex-direction: column; gap: calc(14 * var(--px)); }
-.dx-history__event { display: flex; flex-direction: column; gap: calc(2 * var(--px)); }
-.dx-history__quote { margin: 0; padding-left: calc(8 * var(--px)); border-left: calc(1 * var(--px)) dashed currentColor; }
-.dx-history__thennow { display: flex; flex-direction: column; opacity: 0.8; }
+/* History page (shell/history.js). The rule is the timeline; each phase
+   hangs a square node on it, eras are inverted chips, the end is an open
+   (outlined) chip. No glows, no easing: flat white on black. */
+.dx-history {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-white) var(--color-black);
+}
+.dx-history p, .dx-history h3, .dx-history dl, .dx-history dd { margin: 0; }
+.dx-history__back {
+  align-self: flex-start;
+  font-size: calc(8 * var(--fs));
+  padding: max(8px, calc(6 * var(--px))) max(10px, calc(8 * var(--px)));
+}
+.dx-history__intro { opacity: 0.85; }
+.dx-history__timeline {
+  list-style: none;
+  margin: calc(4 * var(--px)) 0 0;
+  padding: 0 0 0 calc(16 * var(--px));
+  border-left: calc(2 * var(--px)) solid var(--color-white);
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--px));
+}
+.dx-history__era, .dx-history__end {
+  /* Pull the chip left so it starts on the rule, like a tab off it. */
+  margin-left: calc(-16 * var(--px) - 2 * var(--px));
+  width: max-content;
+}
+.dx-history__era:not(:first-child) { margin-top: calc(6 * var(--px)); }
+.dx-history__end { margin-bottom: calc(-2 * var(--px)); }
+.dx-history__chip {
+  display: inline-block;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-size: calc(7 * var(--fs));
+  letter-spacing: 0.1em;
+  padding: calc(4 * var(--px)) calc(6 * var(--px));
+}
+.dx-history__chip--open {
+  background: var(--color-black);
+  color: var(--color-white);
+  border: calc(1 * var(--px)) dashed var(--color-white);
+}
+.dx-history__event {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--px));
+}
+/* The node: a square on the rule, level with the phase name. */
+.dx-history__event::before {
+  content: '';
+  position: absolute;
+  left: calc(-16 * var(--px) - 1 * var(--px) - 4 * var(--px));
+  top: calc(1 * var(--px));
+  width: calc(8 * var(--px));
+  height: calc(8 * var(--px));
+  background: var(--color-white);
+}
+.dx-history__name {
+  font-size: calc(10 * var(--fs));
+  font-weight: normal;
+  line-height: 1.4;
+}
+.dx-history__body { opacity: 0.85; }
+.dx-history__quote {
+  margin: calc(2 * var(--px)) 0 0;
+  padding: calc(6 * var(--px)) calc(8 * var(--px));
+  border: calc(1 * var(--px)) dashed var(--color-white);
+}
+.dx-history__source { opacity: 0.6; text-align: right; }
+.dx-history__thennow {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: calc(8 * var(--px));
+  row-gap: calc(6 * var(--px));
+  align-items: baseline;
+}
+.dx-history__tag {
+  font-size: calc(7 * var(--fs));
+  padding: calc(2 * var(--px)) calc(4 * var(--px));
+  border: calc(1 * var(--px)) solid var(--color-white);
+  opacity: 0.6;
+  text-align: center;
+}
+.dx-history__tag--now { background: var(--color-white); color: var(--color-black); opacity: 1; }
+.dx-history__then { opacity: 0.6; }
 .dx-history__img { width: 100%; image-rendering: pixelated; }
