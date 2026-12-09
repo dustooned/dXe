@@ -33,7 +33,7 @@
 /* Colorizes just the light/dark values of the portrait's own art — see
    npcPortrait.js's moodToColor(). Starts unset (no tint) until the first
    swipe resolves and updateMood() sets --mood-color. mix-blend-mode:
-   color preserves the art's own luminance (shading, linework) instead of
+   multiply keeps the art's own luminance (shading, linework) instead of
    flattening it to a solid color block. */
 .dx-portrait__mood {
   position: absolute;
@@ -47,7 +47,10 @@
   mask-repeat: no-repeat;
   -webkit-mask-position: center;
   mask-position: center;
-  mix-blend-mode: color;
+  /* multiply, not color: white art becomes the mood color in full, grays
+     become darker shades of it, and black linework stays black. (`color`
+     can't tint pure white at all.) */
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
 
