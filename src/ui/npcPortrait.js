@@ -10,12 +10,15 @@
 // wired in for real (see the Mood Mask Lab artifact). No-op with no portrait image:
 // there's nothing to mask yet on the colored-letter placeholder.
 import { characterArt, restArt, idleGapMs } from '../engine/characters.js';
-import { createCharacterAnimator, durationOf, frameUrl } from './characterAnimator.js';
+import { createCharacterAnimator, durationOf } from './characterAnimator.js';
 
 const MOOD_CLAMP = 6;
 const NEUTRAL = [242, 242, 240];
 const TENSE = [255, 59, 59];
 const RESONANT = [0, 230, 168];
+// 'color' blend only shows a hue when the layer is saturated; a near-white
+// neutral (and a faint lerp toward it) just greys the art. Boost it.
+const MOOD_BOOST = 1.6;
 
 function lerp(a, b, t) {
   return Math.round(a + (b - a) * t);
@@ -24,7 +27,7 @@ function lerp(a, b, t) {
 function moodToColor(mood) {
   const m = Math.max(-MOOD_CLAMP, Math.min(MOOD_CLAMP, mood));
   if (m === 0) return `rgb(${NEUTRAL.join(',')})`;
-  const t = Math.abs(m) / MOOD_CLAMP;
+  const t = Math.min(1, (Math.abs(m) / MOOD_CLAMP) * MOOD_BOOST);
   const target = m < 0 ? TENSE : RESONANT;
   const rgb = [0, 1, 2].map((i) => lerp(NEUTRAL[i], target[i], t));
   return `rgb(${rgb.join(',')})`;
@@ -70,7 +73,12 @@ export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = nul
     img.className = 'dx-portrait__img dx-portrait__art';
     img.alt = npcName;
     el.appendChild(img);
-    const anim = createCharacterAnimator(img);
+    // The color layer wears whatever frame the picture is on, every frame
+    // (talk, wait, react): a mask frozen on frame 0 left the tint floating off
+    // the moving art.
+    maskLayer = document.createElement('div');
+    maskLayer.className = 'dx-portrait__mood';
+    const anim = createCharacterAnimator(img, (url) => maskLayer.style.setProperty('--mask-url', `url('${url}')`));
     const art = (state, emotion) => characterArt(npcName, emotion ? `${state}_${emotion}` : state, { hat: hatNow });
     let mood = null;
     let held = null;       // a named state set by setState
@@ -124,10 +132,6 @@ export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = nul
       return ms;
     };
     teardown = () => { clearTimeout(stopTimer); clearTimeout(idleTimer); anim.destroy(); };
-    maskLayer = document.createElement('div');
-    maskLayer.className = 'dx-portrait__mood';
-    if (rest0.kind === 'still') maskLayer.style.setProperty('--mask-url', `url('${rest0.url}')`);
-    else maskLayer.style.setProperty('--mask-url', `url('${frameUrl(rest0, 0)}')`);
     el.appendChild(maskLayer);
   } else if (portraitUrl) {
     const img = document.createElement('img');
@@ -159,8 +163,10 @@ export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = nul
     destroy() { teardown?.(); },
     // Called after each resolved dialog choice with audio.getLeitmotifMood() —
     // no-ops when there's no portrait image (maskLayer is null).
-    updateMood(mood) {
-      if (maskLayer) maskLayer.style.setProperty('--mood-color', moodToColor(mood));
+    // `feeling`: the emotion they're showing (a hex/css color). When given it wins,
+    // as in the Mood Mask Lab's FEELZ read; else the leitmotif mood tints it.
+    updateMood(mood, feelingColor = null) {
+      if (maskLayer) maskLayer.style.setProperty('--mood-color', feelingColor || moodToColor(mood));
     },
   };
   el._portrait = api; // so a typewriter's speech can reach it (dialogScene markSpeaking)

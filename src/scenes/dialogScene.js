@@ -538,7 +538,8 @@ export function mount(stageEl, scene, { run, onComplete }) {
     // render() rebuilds the portrait from scratch every call, so syncing here
     // (rather than only right after a swipe) covers every case for free —
     // including the very first render, where mood is still neutral (0).
-    portrait.updateMood(audio.getLeitmotifMood());
+    const feeling = shownMood(currentNode());
+    portrait.updateMood(audio.getLeitmotifMood(), feeling && EMOTIONS[feeling] ? moodHex(feeling) : null);
     if (turnedTowardThisEncounter) portrait.el.classList.add('is-warm');
     // Waiting on you in the feeling they're in (a mask shows its shown feeling).
     portrait.setMood(stage === 'prompt' ? shownMood(currentNode()) : null);

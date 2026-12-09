@@ -49,7 +49,7 @@ function preload(art) {
   }
 }
 
-export function createCharacterAnimator(img) {
+export function createCharacterAnimator(img, onFrame = null) {
   let raf = null;
   let art = null;
   let mode = 'hold';
@@ -64,6 +64,7 @@ export function createCharacterAnimator(img) {
     if (i === shown) return;
     shown = i;
     img.src = frameUrl(art, i);
+    onFrame?.(frameUrl(art, i));
   };
 
   function tick(now) {
