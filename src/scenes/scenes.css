@@ -255,6 +255,9 @@
   display: block;
 }
 
+.dx-room__object.is-pixel img,
+.dx-room__closeup-art.is-pixel img { image-rendering: pixelated; }
+
 .dx-room__object:active {
   transform: scale(1.06);
 }

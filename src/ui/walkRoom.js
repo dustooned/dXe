@@ -12,7 +12,9 @@
 //     hotspots: [{ x, y, w, h, sprite, closeup, text: {Guns,Bible,Crystals},
 //                  mood?,      ← a feeling (resolved for this player's class):
 //                                the object's tint and its close-up's tint
-//                  restore?: { by, hint, done } }],
+//                  pixel?,     ← low-res raster art: scale it with hard edges
+//                  restore?: { by, hint, done, art? } }],  ← art replaces
+//                                sprite and close-up once restored
 //     advance:  { x, y, w, h, sprite, to } }
 //
 // Restoring: once every object has been opened, the one your class restores
@@ -63,6 +65,12 @@ export function createWalkRoom(room, { loadout, onAdvance, restored = false, onR
   bg.alt = '';
   el.appendChild(bg);
   const bgAnimator = createSpriteAnimator(bg, room.bg);
+
+  // Swaps a picture and the tint cut to it (restore.art).
+  const repaint = (holder, src) => {
+    holder.querySelector('img').src = src;
+    holder.querySelector('.dx-room__tint')?.style.setProperty('--sprite', `url("${src}")`);
+  };
 
   // Which hotspots have been inspected. Room-local by design — this is
   // ephemeral UI state, not run state (same convention as dialog/cutscene).
@@ -158,6 +166,8 @@ export function createWalkRoom(room, { loadout, onAdvance, restored = false, onR
       art.appendChild(tint);
       art.style.setProperty('--mood', tintOf(spot));
     }
+    if (spot.pixel) art.classList.add('is-pixel');
+    if (i === mine && isRestored && spot.restore.art) repaint(art, spot.restore.art);
     closeupEl.appendChild(art);
 
     // Whose room this is.
@@ -211,6 +221,7 @@ export function createWalkRoom(room, { loadout, onAdvance, restored = false, onR
     art.classList.add('is-restored', 'is-restoring');
     buttons[mine].classList.remove('is-calling');
     buttons[mine].classList.add('is-restored');
+    if (spot.restore.art) { repaint(art, spot.restore.art); repaint(buttons[mine], spot.restore.art); }
     playClassSigil(loadout);
     typewriter?.destroy();
     p.textContent = '';
@@ -236,7 +247,11 @@ export function createWalkRoom(room, { loadout, onAdvance, restored = false, onR
       btn.classList.add('has-mood');
       btn.style.setProperty('--mood', tintOf(spot));
     }
-    if (i === mine && isRestored) btn.classList.add('is-restored');
+    if (spot.pixel) btn.classList.add('is-pixel');
+    if (i === mine && isRestored) {
+      btn.classList.add('is-restored');
+      if (spot.restore.art) repaint(btn, spot.restore.art);
+    }
     buttons.push(btn);
     place(btn, spot);
     btn.addEventListener('click', () => {

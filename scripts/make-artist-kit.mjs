@@ -37,7 +37,8 @@ await sharp(`${A}/lake-ulysses/sprites/spr_QuoteBG/spr_QuoteBG_0000.webp`).png()
 for (const s of ['spr_biohazard', 'spr_fish', 'spr_baitshop', 'spr_exposure', 'spr_pet_symbol']) {
   await sharp(`${A}/lake-ulysses/sprites/${s}/${s}_0000.webp`).png().toFile(ref(`${s.replace('spr_', 'symbol_')}.png`));
 }
-for (const s of ['npc_rick.svg', 'hallway_diploma.svg', 'hallway_diploma_closeup.svg']) copyFileSync(`${A}/lake-ulysses/sprites/${s}`, ref(`placeholder_${s}`));
+for (const s of ['npc_rick.svg']) copyFileSync(`${A}/lake-ulysses/sprites/${s}`, ref(`placeholder_${s}`));
+for (const s of ['hallway_diploma.svg', 'hallway_diploma_closeup.svg']) copyFileSync(`art-import/unused/${s}`, ref(`placeholder_${s}`));
 copyFileSync(`${A}/lake-ulysses/sprites/spr_hallway_bg/spr_hallway_bg_0000.svg`, ref('placeholder_room_bg.svg'));
 
 // Pixel art that's drawn in code, rendered out so it can be seen and redrawn.

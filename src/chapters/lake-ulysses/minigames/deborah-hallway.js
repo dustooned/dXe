@@ -36,9 +36,11 @@ const ROOMS = {
     },
     hotspots: [
       {
-        x: 78, y: 250, w: 74, h: 96,
-        sprite: `${SPR}hallway_diploma.svg`,
-        closeup: `${SPR}hallway_diploma_closeup.svg`,
+        x: 51, y: 248, w: 128, h: 99,
+        pixel: true,
+        // The artist's two diplomas: it won't hold still until it's squared up.
+        sprite: `${SPR}hallway_diploma_cursed.gif`,
+        closeup: `${SPR}hallway_diploma_cursed.gif`,
         sound: 'creak',
         opener: 'deborah_01',
         text: {
@@ -50,6 +52,7 @@ const ROOMS = {
           by: 'Guns',
           hint: 'Crooked is fixable. Your hands already know how.',
           done: 'You square it up. Level. Somebody should have done that a long time ago.',
+          art: `${SPR}hallway_diploma.gif`,
         },
       },
       {
