@@ -81,12 +81,22 @@ export function decodeRunCode(code) {
   try { packed = JSON.parse(fromBase64Url(body)); } catch { return { ok: false, why: 'unreadable' }; }
   if (!Array.isArray(packed) || packed[0] !== CODE_VERSION) return { ok: false, why: 'version' };
   const [, endingsSeen, chaptersCompleted, runs] = packed;
-  const history = (runs ?? []).map(([id, at, chapter, cls, endingKey, truthDebt, lies, trusted, heard, handle]) => ({
-    id, at: `${String(at).slice(0, 4)}-${String(at).slice(4, 6)}-${String(at).slice(6, 8)}`, chapter,
-    loadout: INITIAL_CLASSES[cls] ?? null, endingKey, truthDebt, lies,
-    trusted: fromInitials(trusted, INITIAL_NPCS), heard: fromInitials(heard, INITIAL_NPCS), handle: handle || null,
-  }));
-  return { ok: true, data: { endingsSeen: endingsSeen ?? [], chaptersCompleted: chaptersCompleted ?? [], history } };
+  // A code can pass the checksum and still be the wrong shape (hand-edited,
+  // or from a future build): keep only what reads as this version's data.
+  const strings = (v) => (Array.isArray(v) ? v.filter((s) => typeof s === 'string') : []);
+  const num = (v) => (Number.isFinite(v) ? v : 0);
+  const history = (Array.isArray(runs) ? runs : [])
+    .filter((r) => Array.isArray(r) && r[0] != null)
+    .map(([id, at, chapter, cls, endingKey, truthDebt, lies, trusted, heard, handle]) => ({
+      id, at: `${String(at).slice(0, 4)}-${String(at).slice(4, 6)}-${String(at).slice(6, 8)}`,
+      chapter: typeof chapter === 'string' ? chapter : null,
+      loadout: INITIAL_CLASSES[cls] ?? null,
+      endingKey: typeof endingKey === 'string' ? endingKey : null,
+      truthDebt: num(truthDebt), lies: num(lies),
+      trusted: fromInitials(String(trusted ?? ''), INITIAL_NPCS), heard: fromInitials(String(heard ?? ''), INITIAL_NPCS),
+      handle: typeof handle === 'string' && handle ? handle.slice(0, 32) : null,
+    }));
+  return { ok: true, data: { endingsSeen: strings(endingsSeen), chaptersCompleted: strings(chaptersCompleted), history } };
 }
 
 // Import: what this device has, plus what the code adds (nothing is lost).

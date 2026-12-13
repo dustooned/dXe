@@ -16,10 +16,10 @@
 }
 
 /* Warmed: the player turned toward one of this NPC's bids (engine/trust.js).
-   A gold edge and glow, kept for the rest of the encounter. */
+   A gold double edge (hard, no glow), kept for the rest of the encounter. */
 .dx-portrait.is-warm {
   border-color: #ffc94d;
-  box-shadow: 0 0 10px color-mix(in srgb, var(--contact, #ffc94d) 60%, transparent), inset 0 0 12px rgba(255, 201, 77, 0.25);
+  box-shadow: 0 0 0 calc(2 * var(--px)) var(--color-black), 0 0 0 calc(4 * var(--px)) var(--contact, #ffc94d);
 }
 
 .dx-portrait__img {
@@ -393,11 +393,9 @@
   100% { opacity: 1; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dx-swipe-card.is-nudging,
-  .dx-dartboard g.is-previewing {
-    animation: none;
-  }
+.is-reduced-effects .dx-swipe-card.is-nudging,
+.is-reduced-effects .dx-dartboard g.is-previewing {
+  animation: none;
 }
 
 /* Tutorial spotlight (ui/spotlight.js): sits over the dialog content,
@@ -416,9 +414,7 @@
   to { opacity: 1; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dx-spotlight { animation: none; }
-}
+.is-reduced-effects .dx-spotlight { animation: none; }
 
 /* ── Lake gauge (ui/lakeGauge.js) ── Truth Debt as water quality. */
 .dx-lake {
@@ -655,9 +651,9 @@
 .dx-status [data-meter].is-revealing { animation: dx-hud-reveal 1.1s ease-out; }
 .dx-lake.is-revealing { animation: dx-hud-reveal 1.1s ease-out; }
 
-@media (prefers-reduced-motion: reduce) {
-  .dx-fish, .dx-bubble, .dx-lake.is-revealing { animation: none !important; }
-}
+.is-reduced-effects .dx-fish,
+.is-reduced-effects .dx-bubble,
+.is-reduced-effects .dx-lake.is-revealing { animation: none !important; }
 
 /* ── Phone status bar (ui/statusBar.js) — replaces the four meters ────── */
 .dx-status {
@@ -726,8 +722,8 @@
 
 @keyframes dx-meter-up {
   0% { transform: scale(1); filter: none; }
-  18% { transform: scale(1.5); filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #ffe27a); }
-  45% { transform: scale(1.15); filter: drop-shadow(0 0 4px #ffe27a); }
+  18% { transform: scale(1.5); filter: drop-shadow(1px 0 #ffe27a) drop-shadow(-1px 0 #ffe27a) drop-shadow(0 1px #ffe27a) drop-shadow(0 -1px #ffe27a); }
+  45% { transform: scale(1.15); filter: drop-shadow(1px 0 #ffe27a) drop-shadow(-1px 0 #ffe27a); }
   100% { transform: scale(1); filter: none; }
 }
 
@@ -764,7 +760,6 @@
   width: calc(2 * var(--px));
   height: calc(2 * var(--px));
   background: #ffe27a;
-  box-shadow: 0 0 3px #ffe27a;
   pointer-events: none;
   opacity: 0;
   animation: dx-spark 0.9s ease-out both;
@@ -805,12 +800,13 @@
   100% { opacity: 0; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dx-status__icon.is-up, .dx-status__icon.is-down,
-  .dx-status__clock.is-up, .dx-status__clock.is-down,
-  .dx-status__px rect.is-gain, .dx-status__px rect.is-loss { animation: none; }
-  .dx-status__spark { display: none; }
-}
+.is-reduced-effects .dx-status__icon.is-up,
+.is-reduced-effects .dx-status__icon.is-down,
+.is-reduced-effects .dx-status__clock.is-up,
+.is-reduced-effects .dx-status__clock.is-down,
+.is-reduced-effects .dx-status__px rect.is-gain,
+.is-reduced-effects .dx-status__px rect.is-loss { animation: none; }
+.is-reduced-effects .dx-status__spark { display: none; }
 
 .dx-status__dot {
   width: calc(6 * var(--px));
@@ -902,11 +898,10 @@
   margin: 0;
 }
 
-/* A contact's read, glowing on the wheel (feelzDartboard.js hint()). */
+/* A contact's read, outlined in gold on the wheel (feelzDartboard.js hint()). */
 svg .is-hinted path {
   stroke: #ffc94d;
-  stroke-width: 2.5;
-  filter: drop-shadow(0 0 4px #ffc94d);
+  stroke-width: 3;
 }
 
 /* Undertale-style: the caller's face on the left, their words beside it. */
@@ -1024,10 +1019,8 @@ svg .is-hinted path {
 .dx-call__echo-copy--1 { opacity: 0.55; transform: translateX(4px); }
 .dx-call__echo-copy--2 { opacity: 0.25; transform: translateX(8px); }
 
-@media (prefers-reduced-motion: reduce) {
-  .dx-dock.is-introducing .dx-dock__contact,
-  .dx-dock__contact.is-beckoning { animation: none; }
-}
+.is-reduced-effects .dx-dock.is-introducing .dx-dock__contact,
+.is-reduced-effects .dx-dock__contact.is-beckoning { animation: none; }
 
 /* Settings → DEBUG (shell/hud.js): scene jumps and a starting state. */
 .dx-hud-panel__box.is-debug {
@@ -1213,10 +1206,8 @@ svg .is-hinted path {
 .dx-title-intro.is-skipped .dx-title-logo__half { transform: none; animation: dx-title-logo-boil 1.6s steps(12) infinite; }
 .dx-title-intro.is-skipped .dx-title-logo { animation: none; }
 
-@media (prefers-reduced-motion: reduce) {
-  .dx-title-logo__half { animation: none; transform: none; }
-  .dx-title-bg { animation: none; opacity: 1; }
-}
+.is-reduced-effects .dx-title-logo__half { animation: none; transform: none; }
+.is-reduced-effects .dx-title-bg { animation: none; opacity: 1; }
 
 /* Readable over the dithered lake. */
 @keyframes dx-title-bg-in { to { opacity: 0.72; } }
@@ -1257,9 +1248,7 @@ svg .is-hinted path {
 
 .dx-title-intro.is-skipped .dx-title-bg { animation: none; opacity: 0.72; }
 
-@media (prefers-reduced-motion: reduce) {
-  .dx-title-bg__strip { animation: none; }
-}
+.is-reduced-effects .dx-title-bg__strip { animation: none; }
 
 /* ── Chapter cards (main.js renderMenu) ──────────────────────────────────
    Each chapter's banner: its art (a vertical sheet of seamless tiles) pans
@@ -1356,9 +1345,7 @@ svg .is-hinted path {
 
 .dx-chapter-card:active { transform: scale(0.98); }
 
-@media (prefers-reduced-motion: reduce) {
-  .dx-chapter-card__strip { animation: none; }
-}
+.is-reduced-effects .dx-chapter-card__strip { animation: none; }
 
 @keyframes dx-chapter-pan { to { transform: translateX(calc(-1 * var(--tile-w, 200px))); } }
 
@@ -1425,9 +1412,7 @@ svg .is-hinted path {
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.8));
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dx-chapters-backdrop__strip { animation: none; }
-}
+.is-reduced-effects .dx-chapters-backdrop__strip { animation: none; }
 
 @keyframes dx-echo-pan { to { transform: translateX(calc(-1 * var(--echo-w, 1000px))); } }
 
@@ -1529,9 +1514,7 @@ svg .is-hinted path {
 @keyframes dx-save-spin {
   to { transform: rotate(360deg); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .dx-hud-save__spin { animation: none; }
-}
+.is-reduced-effects .dx-hud-save__spin { animation: none; }
 
 /* Reduce effects (settings): the screen holds still. No opponent weather,
    no lie haze, no feeling tints or jolts, no flashes or shakes (fx.js). The
@@ -1599,7 +1582,7 @@ svg .is-hinted path {
 }
 .dx-drum__name { font-size: calc(8 * var(--fs)); letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.7); }
 .dx-drum__item.is-center .dx-drum__name { color: #ffe27a; }
-.dx-drum__item.is-center .dx-guide__pic { border-color: #ffe27a; box-shadow: 0 0 calc(8 * var(--px)) rgba(255, 226, 122, 0.45); }
+.dx-drum__item.is-center .dx-guide__pic { border-color: #ffe27a; }
 .dx-drum__frame {
   position: absolute;
   left: 0;
@@ -1608,7 +1591,6 @@ svg .is-hinted path {
   height: 20%;
   border-top: 2px solid #ffe27a;
   border-bottom: 2px solid #ffe27a;
-  box-shadow: 0 0 calc(10 * var(--px)) rgba(255, 226, 122, 0.25) inset;
   pointer-events: none;
 }
 .dx-drum__frame::before,
@@ -1645,9 +1627,7 @@ svg .is-hinted path {
 }
 @keyframes dx-drum-in { from { opacity: 0; transform: translateY(calc(3 * var(--px))); } }
 .dx-drum__count { margin: 0; font-size: calc(7 * var(--fs)); text-align: center; opacity: 0.6; letter-spacing: 0.12em; }
-@media (prefers-reduced-motion: reduce) {
-  .dx-drum__text.is-new { animation: none; }
-}
+.is-reduced-effects .dx-drum__text.is-new { animation: none; }
 .dx-guide__pic {
   display: flex;
   justify-content: center;

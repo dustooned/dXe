@@ -104,7 +104,8 @@ export function createOpponentFx({ npc, getLevel }) {
   canvas.className = 'dx-opfx';
   canvas.setAttribute('aria-hidden', 'true');
   const ctx = canvas.getContext('2d');
-  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  // Settings' REDUCE EFFECTS (seeded from the OS preference), read live.
+  const reduced = () => document.documentElement.classList.contains('is-reduced-effects');
   const analyser = getAnalyser();
   const buf = new Uint8Array(analyser.fftSize);
   let screen = null;
@@ -137,7 +138,7 @@ export function createOpponentFx({ npc, getLevel }) {
     pulse = Math.max(hit, pulse - dt * 3);
     const strength = level * (0.85 + 0.3 * pulse);
     if (screen) {
-      screen.style.setProperty('--fx', (reduced ? strength * 0.5 : strength).toFixed(3));
+      screen.style.setProperty('--fx', (reduced() ? strength * 0.5 : strength).toFixed(3));
     }
     if (!kind || !screen) return;
     if (!size || now - measuredAt > 1000) {
@@ -148,7 +149,7 @@ export function createOpponentFx({ npc, getLevel }) {
     const { w, h } = size;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     ctx.clearRect(0, 0, w, h);
-    if (reduced || strength < 0.02) { parts = []; return; }
+    if (reduced() || strength < 0.02) { parts = []; return; }
     owed += kind.rate * strength * dt;
     while (owed >= 1 && parts.length < (LITE ? 40 : 90)) { parts.push(kind.spawn(w, h)); owed -= 1; }
     const a = MAX_ALPHA * strength;

@@ -376,9 +376,7 @@ body {
   animation: dx-title-logo-boil 1.6s steps(12) infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dx-about__logo { animation: none; }
-}
+.is-reduced-effects .dx-about__logo { animation: none; }
 
 .dx-about__creators {
   display: flex;

@@ -277,7 +277,7 @@ function ring(n, r) {
 export function burst(emotion, x, y) {
   const host = document.querySelector('.dx-canvas');
   const make = BURSTS[emotion];
-  if (!host || !make || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  if (!host || !make || document.documentElement.classList.contains('is-reduced-effects')) return;
   const box = host.getBoundingClientRect();
   const color = `var(--color-feelz-${emotion.toLowerCase()})`;
   for (const p of make()) {

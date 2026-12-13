@@ -73,7 +73,7 @@ export function createFeelzSilhouette({ lit = null } = {}) {
   const mask = wheelMask();
   const css = getComputedStyle(document.documentElement);
   const colors = ORDER.map((name) => hexToRgb(css.getPropertyValue(`--color-feelz-${name}`) || '#ffffff'));
-  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const reduce = document.documentElement.classList.contains('is-reduced-effects');
   const litSet = lit ? new Set(lit.map((e) => e.toLowerCase())) : null;
   const sliceColors = SLICE_EMOTIONS.map((name) => hexToRgb(css.getPropertyValue(`--color-feelz-${name}`) || '#ffffff'));
 
