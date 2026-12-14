@@ -1995,6 +1995,7 @@
   font-size: calc(9 * var(--fs));
   border-radius: 50%;
   pointer-events: none;
+  box-shadow: 0 0 0 calc(2 * var(--px)) var(--color-black), 0 0 0 calc(4 * var(--px)) var(--contact, #fff);
   animation: dx-ringing 0.9s ease-in-out infinite;
 }
 .dx-call__ringing.is-floating {
@@ -2004,10 +2005,10 @@
   height: calc(40 * var(--px));
 }
 @keyframes dx-ringing {
-  0%, 100% { box-shadow: 0 0 0 calc(2 * var(--px)) var(--color-black), 0 0 0 calc(4 * var(--px)) var(--contact, #fff); transform: scale(1); }
-  50% { box-shadow: 0 0 0 calc(4 * var(--px)) var(--color-black), 0 0 0 calc(6 * var(--px)) var(--contact, #fff); transform: scale(1.12); }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
 }
-.is-reduced-effects .dx-call__ringing { animation: none; box-shadow: 0 0 0 calc(2 * var(--px)) var(--color-black), 0 0 0 calc(4 * var(--px)) var(--contact, #fff); }
+.is-reduced-effects .dx-call__ringing { animation: none; }
 .dx-call.is-incoming .dx-call__who {
   animation: dx-incoming 0.9s steps(2, end) infinite;
 }
@@ -2017,13 +2018,8 @@
 
 /* The friend a Therapist call pointed at pulses in the dock. */
 .dx-dock__contact.is-coached {
-  animation: dx-dock-coach 1.1s steps(1, end) infinite;
+  box-shadow: 0 0 0 calc(2 * var(--px)) var(--color-black), 0 0 0 calc(4 * var(--px)) #ffe27a;
 }
-@keyframes dx-dock-coach {
-  0%, 100% { box-shadow: 0 0 0 calc(2 * var(--px)) #ffe27a; }
-  50% { box-shadow: 0 0 0 calc(2 * var(--px)) var(--color-black), 0 0 0 calc(4 * var(--px)) #ffe27a; }
-}
-.is-reduced-effects .dx-dock__contact.is-coached { animation: none; box-shadow: 0 0 0 calc(2 * var(--px)) #ffe27a; }
 
 /* How much an answer moved each meter: a number by its icon, top right,
    +1 drifting up in gold, -1 drifting down in red. Simple on purpose. */
@@ -2160,7 +2156,6 @@
 
 .dx-portrait.is-speaking,
 .dx-call__avatar.is-speaking {
-  box-shadow: 0 0 0 calc(2 * var(--px)) var(--color-black), 0 0 0 calc(4 * var(--px)) var(--accent, var(--contact, #fff));
   animation: dx-speaking 0.8s ease-in-out infinite alternate;
 }
 .dx-call__avatar.is-speaking { --accent: var(--contact, #fff); }
