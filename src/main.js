@@ -12,6 +12,7 @@ import { queueRunState } from './shell/debug.js';
 import { initFx, fadeToBlack, flash, shake } from './shell/fx.js';
 import { initFeelzWord } from './shell/feelzWord.js';
 import { setJumpHandler } from './shell/debug.js';
+import { reloadForNewBuild } from './shell/staleBuild.js';
 import { initHud, setVisible as setHudVisible } from './shell/hud.js';
 import { initOrientationPause } from './shell/orientationPause.js';
 import { startTitleMusic, stopTitleMusic, playStartJingle, playLogoSting, unlockAudio, playLogoSweep, playLogoSlam, startChapterPreview, stopChapterPreview } from './shell/audio.js';
@@ -627,7 +628,20 @@ async function renderChapter(chapterId, startAt) {
   const chapter = CHAPTERS[chapterId];
   if (!chapter) { navigate('menu'); return; }
   const ticket = ++chapterRender;
-  const mod = await chapter.load();
+  let mod;
+  try {
+    mod = await chapter.load();
+  } catch {
+    // The chapter's code didn't come (a tab open across a deploy, or offline):
+    // reload once for the new build, else say so instead of a blank page.
+    if (ticket !== chapterRender || reloadForNewBuild()) return;
+    const msg = document.createElement('div');
+    msg.className = 'dx-screen';
+    msg.innerHTML = '<p class="dx-text">The chapter did not load.</p><p class="dx-text dx-tap-hint">(tap to reload. Your progress is saved.)</p>';
+    msg.addEventListener('click', () => location.reload(), { once: true });
+    stage.appendChild(msg);
+    return;
+  }
   if (ticket !== chapterRender) return;
   currentUnmount = mod.mount(stage, {
     exit: () => navigate('title'),

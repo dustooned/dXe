@@ -6,6 +6,8 @@
 //
 // scene shape: { type: 'minigame', id, load: () => import('./minigames/x.js') }
 
+import { reloadForNewBuild } from '../shell/staleBuild.js';
+
 export function mount(stageEl, scene, context) {
   let unmountLoaded = null;
   let cancelled = false;
@@ -24,7 +26,8 @@ export function mount(stageEl, scene, context) {
   // old chunk is gone). A spinner that never ends strands the player, so say so.
   // A browser remembers a failed import, so trying again means reloading the
   // page, and the autosave (shell/save.js, written as this scene started) puts
-  // them right back in this room.
+  // them right back in this room. The first failure reloads on its own
+  // (shell/staleBuild.js); only a second one in a minute asks for a tap.
   // (Two-argument then: only a failed import lands here. A bug inside the
   // module's own mount still surfaces as the error it is.)
   scene.load().then((mod) => {
@@ -32,7 +35,7 @@ export function mount(stageEl, scene, context) {
     stageEl.innerHTML = '';
     unmountLoaded = mod.mount(stageEl, scene, context);
   }, () => {
-    if (cancelled) return;
+    if (cancelled || reloadForNewBuild()) return;
     screen.innerHTML = '<p class="dx-text">The room did not load.</p><p class="dx-text dx-tap-hint">(tap to reload. Your progress is saved.)</p>';
     screen.addEventListener('click', () => location.reload(), { once: true });
   });
