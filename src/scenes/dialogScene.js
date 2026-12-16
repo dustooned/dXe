@@ -300,6 +300,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
     if (readToEnd) skimStreak = 0;
   }
 
+  const portraitTint = {}; // the color on their picture, kept across redraws (ui/portraitGlitch.js)
   function easeMoodTo(mood) {
     const to = moodHex(mood);
     const now = performance.now();
@@ -557,7 +558,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
       else if (stage === 'reaction') putOnHat(TUTORIAL_HATS.reactions[currentNodeId]);
       else if (stage === 'prompt') putOnHat(TUTORIAL_HATS.nodes[currentNodeId]);
     }
-    const portrait = createNpcPortrait(npc.npc, npc.accentColor, npc.portrait, { hat: npc.reveal ? tutorialHat : null });
+    const portrait = createNpcPortrait(npc.npc, npc.accentColor, npc.portrait, { hat: npc.reveal ? tutorialHat : null, tint: portraitTint });
     livePortrait = portrait;
     // Close while they speak, back while you choose (faceWanted). A redraw
     // rebuilds the face, so it starts in the state the last one left and, if

@@ -52,9 +52,10 @@ function moodToColor(mood) {
 // other drawn state until setState(null).
 export const MOUTH_GRACE_MS = 90;
 //
-// setMask(state) is someone wearing a mask: ui/portraitGlitch.js.
+// setMask(state) is someone wearing a mask: ui/portraitGlitch.js. `tint` is an
+// object the caller keeps, so a color still changing carries over a redraw.
 
-export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = null } = {}) {
+export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = null, tint = {} } = {}) {
   const el = document.createElement('div');
   el.className = 'dx-portrait';
   el.style.setProperty('--accent', accentColor || 'var(--color-white)');
@@ -150,7 +151,7 @@ export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = nul
   }
 
   const setTint = (color) => maskLayer?.style.setProperty('--mood-color', color);
-  if (maskLayer) glitch = createPortraitGlitch(el, setTint);
+  if (maskLayer) glitch = createPortraitGlitch(el, setTint, tint);
 
   const nameplate = document.createElement('div');
   nameplate.className = 'dx-nameplate';
@@ -171,7 +172,7 @@ export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = nul
     // `feeling`: the emotion they're showing (a hex/css color). When given it wins,
     // as in the Mood Mask Lab's FEELZ read; else the leitmotif mood tints it.
     updateMood(mood, feelingColor = null) {
-      setTint(feelingColor || moodToColor(mood));
+      glitch?.color(feelingColor || moodToColor(mood));
     },
   };
   el._portrait = api; // so a typewriter's speech can reach it (dialogScene markSpeaking)
