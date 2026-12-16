@@ -22,7 +22,9 @@ import { FOG_WIFI } from './contacts.js';
 
 export const WHITE_BUDGET = 2;     // white lies per encounter before one lands heavy
 export const BAIT_MIN_BARS = 4;    // bars below this and a bait bounces off
-export const MASK_SLIP_AT = 3;     // guard at or under this: the mask slips
+// Guard at or under this: the mask slips. 4 of 6, so one harsh truth does it;
+// at 3 only a bait that landed on the very first card ever could.
+export const MASK_SLIP_AT = 4;
 export const CLOCK_GLITCH = 2;     // clock at or under this scrambles (statusBar.js)
 
 // Battery is the energy to say hard things (Phase 11 rebalance): a harsh truth

@@ -217,6 +217,8 @@ CLASS [Guns]: (Down in the alley, the payphone cord hangs whole again, knotted.)
 CLASS [Bible]: (Out the window, the sign has every letter lit for the first time in years.)
 CLASS [Crystals]: (Down in the alley, a painted face shows through where you brushed the gray away.)
 PROMPT: "Somebody's been messing with my alley." (She doesn't turn around, but her voice does.) "Nobody {color:Surprise}touches{/color} anything out there. That was the point of it."
+# The sharp voice, already slipping: you fixed something, so it starts cracked.
+MASK: Anger
 MOOD: Surprise
 MOOD [Guns]: Fear
 MOOD [Bible]: Anxiety

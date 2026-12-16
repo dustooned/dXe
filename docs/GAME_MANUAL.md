@@ -115,8 +115,12 @@ feel differently toward their kin or their foe). The captions are your class's
 perception of them, never a verdict. Open every object, and the one your class
 can restore starts blinking; open it again for a hint in your class's voice and
 tap the picture to see to it (Guns square it away, Bible make it right, Crystals
-attune to it). Restore something and a fifth, secret option appears in the
-confrontation, opening on their first feeling already glowing on your wheel.
+attune to it). Restore something and a note prints in your class's color, with
+a little picture of the thing you fixed: NEW THING TO SAY, and the line you
+earned. It stays at the foot of the room until you leave. In the confrontation
+the same note lands after the other options, marked BECAUSE YOU FIXED IT, with
+that object's sound. Using it opens on their first feeling already glowing on
+your wheel, and their mask is already cracked.
 
 **Why every NPC is explore → confront → encounter.** The walk builds
 atmosphere and place before a face ever appears; the confrontation is
@@ -371,7 +375,9 @@ A heart-monitor band runs across the portrait. Their line sits on top, yours und
 - **Correlation needle (left):** from − (pulling against each other) through 0 (unrelated) to + (moving as one). It leans by how your feeling sits against theirs, and wanders less the closer you are; full trust with their feeling pins it at +.
 - **Vectorscope (right):** your signal plotted against theirs, a Lissajous figure. The shape is the ratio between your feeling and the one they're really in (not a mask: the line can lie, the shape can't), on Plutchik's wheel (the FEELZ wheel's own order): the same feeling is a circle (1:1), a neighbor a knot (2:3), two apart a weave (8:9), three apart a denser loop (4:5), opposites a tangle that never settles (7:5, the tritone). How still it holds is closeness: drifting when far apart, locked when close, a still glowing circle at full trust. No feeling held, or shut out: a flat line.
 
-**Masks** show one color on their line and flicker the real one underneath (about every two seconds); only the real one syncs, and the vectorscope answers to it.
+**Masks** show one color on their portrait and line, and the real one slips through both about every two seconds; only the real one syncs, and the vectorscope answers to it.
+
+**Masks are taught in the opening call (2026-12-16).** The Therapist's own picture slips while he does his 'fine' face; you catch the color under it, find it on your wheel, and the face comes down. Then he tells you to fix what bugs you in people's places, because it earns you a line.
 
 **How it's taught (2026-10-09: by doing).** The Therapist's find-me exercise reacts to each pick: a hint names what it drew and he comments in his class voice, until the shape closes. In battles, short gold coach lines (never popups) appear the first time something matters (a mask, a new friend, the first busy shape or needle-left) and wait for the action; gold lines under the first reactions say what each answer moved. The science comes on your first call to him. Settings > TIPS turns his tip calls and lesson highlights on or off (calling him yourself always works). On a repeat playthrough he picks up already holding your last run's file, asks whether you want him to check in (that sets TIPS) and whether to run the exercise again. He is an early-game coach only: his new-friend call happens once, in the first three encounters (never on Rick), and a first friend who arrives later just pulses quietly in the dock. FEELZ tip popups are off for now. (Earlier, 2026-10-04:) The Therapist's last exercise has two parts. First he asks you to pick any feeling but his (his line wears a "fine" mask) and names what apart looks like: a busier shape, the needle leaning left. Then his real color starts to flicker under his line and you find it: a still circle. "My line said fine. The shape doesn't lie." In real encounters, a **FEELZ tip** (`ui/feelzTip.js`) slides up above the lake the first time each piece does something (a mask, a busy shape, the needle left, a clean circle, the pick blocks), once a run, with a tiny picture of the thing, while the scope frames that piece in a pulsing gold box (`getHighlight`). It never blocks and stays up until you tap it closed (✕). Tips only show while your Wi-Fi is 4 or more (two arcs); every lie fogs the Wi-Fi by 1 (not in the tutorial), so a liar loses them (and the Therapist's call) until the truth clears things up.
 
@@ -502,12 +508,18 @@ whether people can rely on you, and it's built three ways:
 - **Attunement.** Every NPC moment has a mood (one of the 8 feelings),
   shown as the oscilloscope's color. Pick the matching feeling and the
   waves sync.
-- **Masks (Samun and Rick).** On their first two questions they show a
-  feeling that isn't the real one: Samun's grin (Happy, or Anger when
+- **Masks (Samun and Rick; Deborah and Rwanda on the line you earn in their
+  room).** On their first two questions Samun and Rick show a feeling that
+  isn't the real one: Samun's grin (Happy, or Anger when
   pushed), Rick's Anger. The screen and oscilloscope wear the mask; only the
   real feeling syncs. Tells: the colored word in their line is the real
-  feeling; every few seconds the oscilloscope blinks the real color; picking
-  the mask grinds. A contact on a call reads the real mood (more reliably
+  feeling; every couple of seconds the real color slips through the portrait
+  (a rolling band, like a bad TV signal) and the oscilloscope together;
+  picking the mask grinds. Hold the real feeling and the mask cracks: the
+  real color stays across their eyes and the card says what gave. Answer and
+  it comes off, for good, if you felt it with them or wore their guard down;
+  the reaction shows the feeling they wore sliding off the real one, and why.
+  Anything else and it simply holds. A contact on a call reads the real mood (more reliably
   the closer you are). The masks drop on questions 3 and 4. The therapist
   plants it in his outro: "People wear their weather on the outside. Listen
   for the word that doesn't match the face."

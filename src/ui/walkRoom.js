@@ -21,7 +21,9 @@
 // (restore.by) starts calling in your class's color. Open it again, the hint
 // line says how your class would see to it, and tapping the picture does it:
 // your class's sound, the done line, a stamp in your class's words, and
-// onRestore() (the minigame records it; the confrontation reads it).
+// onRestore() (the minigame records it; the confrontation reads it). Then
+// what it earned you prints as a note (ui/carriedLine.js), and the note stays
+// at the bottom of the room until you leave.
 //
 // x/y/w/h are DESIGN-SPACE PIXELS against the 390x844 frame — the numbers
 // straight off the artboard. They're converted to percentages here so the room
@@ -32,6 +34,7 @@ import { preloadTypewriterTick, playTypewriterTick, playClassSigil, playSfx } fr
 import { createItPopup } from './itPopup.js';
 import { CLASSES, classColor, emotionColor, forClass } from '../engine/loadout.js';
 import { loadSettings } from '../shell/settings.js';
+import { fillCarriedLine } from './carriedLine.js';
 
 const FRAME_W = 390;
 const FRAME_H = 844;
@@ -51,7 +54,7 @@ const WHISPER = {
   Crystals: 'One of these is humming at you. Listen for it.',
 };
 
-export function createWalkRoom(room, { loadout, onAdvance, restored = false, onRestore }) {
+export function createWalkRoom(room, { loadout, onAdvance, restored = false, onRestore, carried = null }) {
   // playTypewriterTick() no-ops until its buffer is loaded. In normal play a
   // cutscene has already preloaded it, but a deep link straight to a mini-game
   // would render every caption silently — don't depend on scene order.
@@ -132,6 +135,21 @@ export function createWalkRoom(room, { loadout, onAdvance, restored = false, onR
     playSfx('clunk');
   }
 
+  // The line you earned, as a note: over the close-up as it's fixed, then
+  // docked at the foot of the room.
+  function carriedNote(spot) {
+    if (!carried?.line) return null;
+    return fillCarriedLine(document.createElement('div'), { key: `${carried.key}:${spot.sound}`, loadout, tag: 'NEW THING TO SAY', line: carried.line });
+  }
+  let dockedNote = null;
+  function dockNote() {
+    if (dockedNote || mine < 0 || !isRestored) return;
+    dockedNote = carriedNote(room.hotspots[mine]);
+    if (!dockedNote) return;
+    dockedNote.classList.add('dx-carried--docked');
+    el.appendChild(dockedNote);
+  }
+
   let itPopup = null;
   function closeCloseup() {
     typewriter?.destroy();
@@ -139,6 +157,7 @@ export function createWalkRoom(room, { loadout, onAdvance, restored = false, onR
     const wasOpen = !!closeupEl;
     closeupEl?.remove();
     closeupEl = null;
+    if (wasOpen) dockNote();
     if (wasOpen && whisperPending) {
       whisperPending = false;
       itPopup = createItPopup(el, { text: WHISPER[loadout], loadout, onClose: () => { itPopup?.destroy(); itPopup = null; } });
@@ -225,7 +244,18 @@ export function createWalkRoom(room, { loadout, onAdvance, restored = false, onR
     playClassSigil(loadout);
     typewriter?.destroy();
     p.textContent = '';
-    typewriter = createTypewriter(p, forClass(spot.restore.done, loadout), { onChar: playTypewriterTick });
+    const box = p.parentElement;
+    typewriter = createTypewriter(p, forClass(spot.restore.done, loadout), {
+      onChar: playTypewriterTick,
+      onDone: () => {
+        const note = box.isConnected && !box.querySelector('.dx-carried') ? carriedNote(spot) : null;
+        if (!note) return;
+        note.classList.add('dx-carried--printed', 'is-arriving');
+        note.setAttribute('role', 'status');
+        box.appendChild(note);
+        playSfx('ping');
+      },
+    });
     const stamp = document.createElement('span');
     stamp.className = 'dx-room__stamp';
     stamp.textContent = `${CLASSES[loadout].glyph} ${CLASSES[loadout].restored}`;
@@ -273,6 +303,7 @@ export function createWalkRoom(room, { loadout, onAdvance, restored = false, onR
   });
 
   el.appendChild(advanceEl);
+  dockNote(); // back in a room you already fixed
 
   // Entry caption, if this room has one. Same two-tap gesture as a close-up:
   // finish the draw, then dismiss into the room. It covers the hotspots while

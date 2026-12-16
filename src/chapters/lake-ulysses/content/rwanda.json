@@ -326,6 +326,7 @@
         "Bible": "(Out the window, the sign has every letter lit for the first time in years.)",
         "Crystals": "(Down in the alley, a painted face shows through where you brushed the gray away.)"
       },
+      "mask": "Anger",
       "mood": "Surprise",
       "moodByClass": {
         "Guns": "Fear",

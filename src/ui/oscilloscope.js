@@ -35,6 +35,7 @@
 // otherwise-empty background (scenes/cutsceneScene.js).
 import { getAnalyser, getDissonance } from '../shell/audio.js';
 import { LITE, LITE_FRAME_MS } from '../shell/perf.js';
+import { maskShowing } from '../engine/masks.js';
 
 function clamp(v, min, max) {
   return Math.min(max, Math.max(min, v));
@@ -191,7 +192,16 @@ export function createOscilloscope(
     // the trace shows the real feeling's color underneath.
     const under = getDrama?.()?.under;
     // On edge (the FEELZ check-in, engine/checkIn.js): the real color shows longer.
-    const blink = under && performance.now() % 2200 < (getDrama?.()?.onEdge ? 820 : 420);
+    // Same beat as the portrait's rolling band (engine/masks.js MASK_BEAT).
+    const blink = under && maskShowing(performance.now(), !!getDrama?.()?.onEdge);
+    // Cracked: the real line comes out from behind the one they show, and stays.
+    if (under && getDrama?.()?.cracked && npcFlat >= 1) {
+      ctx2d.strokeStyle = under;
+      ctx2d.save();
+      ctx2d.translate(0, h * 0.07);
+      traceNpcPath(w, h, 0);
+      ctx2d.restore();
+    }
     ctx2d.strokeStyle = npcFlat < 1 ? 'rgba(255,255,255,0.3)' : blink ? under : npcColorNow;
     traceNpcPath(w, h, 0);
     ctx2d.filter = 'none';

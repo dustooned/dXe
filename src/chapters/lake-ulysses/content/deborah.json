@@ -312,6 +312,7 @@
         "Bible": "(She looks down at the mat. WELCOME side up.)",
         "Crystals": "(She looks up at the hall light. It isn't flickering.)"
       },
+      "mask": "Happy",
       "mood": "Sadness",
       "moodByClass": {
         "Bible": "Fear",

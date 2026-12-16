@@ -163,7 +163,8 @@ export const TUTORIAL_HATS = {
   // after the questions: by the kind of beat, then the start of its words
   // (Phase 11 cut his little-screen exercise, the lie trade and the parting
   // watch-outs from the call; the "two of me" line took the jester.)
-  outroKinds: { trycall: 'fez' },
+  // (bare for the mask step: a hat is a lot to look past)
+  outroKinds: { trycall: 'fez', tryfeel: null },
   outroText: [
     [/^"?I give everyone homework/, 'top'],
     [/^"?Practical stuff/, 'old_man'],

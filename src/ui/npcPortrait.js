@@ -9,6 +9,7 @@
 // Prototyped and confirmed working against real production art before this was
 // wired in for real (see the Mood Mask Lab artifact). No-op with no portrait image:
 // there's nothing to mask yet on the colored-letter placeholder.
+import { createPortraitGlitch } from './portraitGlitch.js';
 import { characterArt, restArt, idleGapMs } from '../engine/characters.js';
 import { createCharacterAnimator, durationOf } from './characterAnimator.js';
 
@@ -50,6 +51,8 @@ function moodToColor(mood) {
 // `hat` picks the Therapist's hat for this call. setState('trauma_2') holds any
 // other drawn state until setState(null).
 export const MOUTH_GRACE_MS = 90;
+//
+// setMask(state) is someone wearing a mask: ui/portraitGlitch.js.
 
 export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = null } = {}) {
   const el = document.createElement('div');
@@ -57,6 +60,7 @@ export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = nul
   el.style.setProperty('--accent', accentColor || 'var(--color-white)');
 
   let maskLayer = null;
+  let glitch = null;
   let teardown = null;
   const none = () => {};
   let speak = none;
@@ -78,7 +82,7 @@ export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = nul
     // the moving art.
     maskLayer = document.createElement('div');
     maskLayer.className = 'dx-portrait__mood';
-    const anim = createCharacterAnimator(img, (url) => maskLayer.style.setProperty('--mask-url', `url('${url}')`));
+    const anim = createCharacterAnimator(img, (url) => el.style.setProperty('--mask-url', `url('${url}')`)); // on el: the glitch strips wear it too
     const art = (state, emotion) => characterArt(npcName, emotion ? `${state}_${emotion}` : state, { hat: hatNow });
     let mood = null;
     let held = null;       // a named state set by setState
@@ -142,11 +146,14 @@ export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = nul
 
     maskLayer = document.createElement('div');
     maskLayer.className = 'dx-portrait__mood';
-    maskLayer.style.setProperty('--mask-url', `url('${portraitUrl}')`);
+    el.style.setProperty('--mask-url', `url('${portraitUrl}')`);
     el.appendChild(maskLayer);
   } else {
     el.textContent = npcName.charAt(0).toUpperCase();
   }
+
+  const setTint = (color) => maskLayer?.style.setProperty('--mood-color', color);
+  if (maskLayer) glitch = createPortraitGlitch(el, setTint);
 
   const nameplate = document.createElement('div');
   nameplate.className = 'dx-nameplate';
@@ -160,13 +167,14 @@ export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = nul
     setMood,
     react,
     setState,
-    destroy() { teardown?.(); },
+    setMask(state) { glitch?.set(state); },
+    destroy() { teardown?.(); glitch?.destroy(); },
     // Called after each resolved dialog choice with audio.getLeitmotifMood() —
     // no-ops when there's no portrait image (maskLayer is null).
     // `feeling`: the emotion they're showing (a hex/css color). When given it wins,
     // as in the Mood Mask Lab's FEELZ read; else the leitmotif mood tints it.
     updateMood(mood, feelingColor = null) {
-      if (maskLayer) maskLayer.style.setProperty('--mood-color', feelingColor || moodToColor(mood));
+      setTint(feelingColor || moodToColor(mood));
     },
   };
   el._portrait = api; // so a typewriter's speech can reach it (dialogScene markSpeaking)

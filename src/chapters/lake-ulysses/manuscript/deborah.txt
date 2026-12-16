@@ -213,6 +213,8 @@ CLASS [Guns]: (She looks past you, at the diploma. Straight now.)
 CLASS [Bible]: (She looks down at the mat. WELCOME side up.)
 CLASS [Crystals]: (She looks up at the hall light. It isn't flickering.)
 PROMPT: "My boy used to do that. Never asked. I'd come home and it was just {color:Sadness}done{/color}."
+# The porch smile, already slipping: you fixed something, so it starts cracked.
+MASK: Happy
 MOOD: Sadness
 MOOD [Bible]: Fear
 MOOD [Crystals]: Surprise

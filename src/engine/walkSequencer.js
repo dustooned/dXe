@@ -18,10 +18,12 @@ import { createQuickBeat } from '../ui/quickBeat.js';
 import { moodFor } from './loadout.js';
 import { isFogged } from './contacts.js';
 import { hallwayEcho } from './firstMarks.js';
+import { carriedLineOf } from '../ui/carriedLine.js';
 
 // isRestored/onRestore: whether this player's class has already restored
 // something in these rooms, and what to do when they do (walkRoom.js).
-export function createWalkSequencer({ steps, stageEl, loadout, onComplete, isRestored = () => false, onRestore }) {
+// carried: { key, line } the line that restore earns (ui/carriedLine.js).
+export function createWalkSequencer({ steps, stageEl, loadout, onComplete, isRestored = () => false, onRestore, carried = null }) {
   let index = 0;
   let current = null; // { destroy() }
 
@@ -45,6 +47,7 @@ export function createWalkSequencer({ steps, stageEl, loadout, onComplete, isRes
       loadout,
       restored: isRestored(),
       onRestore,
+      carried,
       onAdvance: (nextRoomId) => {
         // A room whose advance points nowhere is the end of this walk step.
         if (nextRoomId && step.roomsById[nextRoomId]) renderRoom(step, nextRoomId);
@@ -110,6 +113,7 @@ export function mountNpcWalk(stageEl, scene, { run, onComplete }, { steps, secre
     stageEl,
     loadout,
     onComplete,
+    carried: { key: secretKey, line: carriedLineOf(scene.confront, loadout) },
     isRestored: () => !!run.get().secrets?.[secretKey],
     // The fixed object's sound, kept for the confrontation to play (truthy).
     onRestore: (spot) => run.set({ secrets: { ...run.get().secrets, [secretKey]: spot?.sound ?? true } }),

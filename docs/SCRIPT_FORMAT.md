@@ -288,7 +288,7 @@ CRACK [Crystals]: ...
 BAITFAIL: a bait that bounced (one or more; one is picked)
 ```
 
-GUARD is how closed they start. At 3 their MASK slips (the real MOOD shows);
+GUARD is how closed they start. At 4 their MASK slips (the real MOOD shows);
 at 0 their STORY plays, opened by the CRACK line, even if they don't trust
 you yet. While dragging, a strip under the card shows the answer and its
 numbers; low battery, fogged Wi-Fi, a clock at 2 or under, or being shut out
@@ -332,7 +332,10 @@ A `{mark:name}` tag inside a REACT starts a new page and fires a cue when that p
 `MASK: Feeling` on a node: the feeling the NPC shows (screen color,
 oscilloscope) while `MOOD:` stays the real one that attunement needs.
 Color the prompt's hint word in the real feeling. Used on Samun's and
-Rick's first two questions.
+Rick's first two questions, and on every NPC's `_01_secret` opener, where it
+starts cracked. It must differ from every class's MOOD on that node. The
+lines said as a mask cracks or comes off are in `src/engine/masks.js`, per NPC
+and shown feeling: a new pair needs its own (they never name a feeling).
 
 ## STORY (header)
 
@@ -381,7 +384,7 @@ PUSHAWAY [Guns]: [She turns back to the window.] "You never put it down. Not onc
 
 ## TRYFEEL (outro)
 
-`TRYFEEL [Guns|Bible|Crystals]: {feel:Feeling}"line"` inside `=== OUTRO`: the wheel comes back without a card and the line waits while the player tries feelings and watches the vectorscope. `{feel:X}` is the speaker's own feeling (never shown, and it must be on that class's wheel); picking it closes the vectorscope into a still circle, and only then does a tap go on. Describe the feeling, never name it. Optional tags: `{mask:Y}` makes the line wear Y's color while X stays what the shape answers to (on a match step, X then flickers underneath, as a battle mask does); `{want:miss}` turns the step around: any feeling but X moves on (to show what apart looks like), and picking X asks for a different one. The therapist's exercise is two steps: a `{want:miss}` step, then a find step.
+`TRYFEEL [Guns|Bible|Crystals]: {feel:Feeling}"line"` inside `=== OUTRO`: the wheel comes back without a card and the line waits while the player tries feelings and watches the vectorscope. `{feel:X}` is the speaker's own feeling (never shown, and it must be on that class's wheel); picking it closes the vectorscope into a still circle, and only then does a tap go on. Describe the feeling, never name it. Optional tags: `{mask:Y}` makes the line wear Y's color while X stays what the shape answers to (on a match step, X then flickers underneath, as a battle mask does); `{want:miss}` turns the step around: any feeling but X moves on (to show what apart looks like), and picking X asks for a different one. With `{mask:Y}` on a match step the speaker's portrait slips too, and finding X takes the mask off (words in `src/engine/masks.js`); before the little screen is revealed the hints talk about the picture only. The therapist's call uses one such step.
 
 ## The intake read
 

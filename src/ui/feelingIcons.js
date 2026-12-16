@@ -195,6 +195,28 @@ const LINGER_MIN_MS = 3500;
 const LINGER_PER_CHAR_MS = 80;
 const LINGER_AFTER_HOLD_MS = 3000;
 const LEAVE_MS = 600;
+// Puts the body line in the gap under the wheel, never over the contacts row or the lake
+// below it. Called again after a redraw that moves the wheel: left where it
+// was, the line sat on the slices and ate the tap.
+export function placeBody() {
+  const host = document.querySelector('.dx-canvas');
+  const el = document.querySelector('.dx-feel-body');
+  if (!host || !el) return;
+  const wheel = document.querySelector('.dx-dartboard');
+  if (wheel) {
+    const hb = host.getBoundingClientRect();
+    const wb = wheel.getBoundingClientRect();
+    const below = [...document.querySelectorAll('.dx-game-content > .dx-dock, .dx-game-content > .dx-lake')]
+      .map((e) => e.getBoundingClientRect().top).filter((t) => t > wb.bottom);
+    const floor = below.length ? Math.min(...below) : hb.bottom - 8;
+    const h = el.getBoundingClientRect().height;
+    // Centered in the gap; if it doesn't fit, it sits just above the floor.
+    const top = Math.min(wb.bottom + Math.max(2, (floor - wb.bottom - h) / 2), floor - h - 4);
+    el.style.top = `${top - hb.top}px`;
+    el.style.bottom = 'auto';
+  }
+}
+
 export function showBody(emotion, { loadout, held = false } = {}) {
   // Clear the previous line first, whatever happens next: a stale one must
   // never stay up under a different feeling.
@@ -209,22 +231,8 @@ export function showBody(emotion, { loadout, held = false } = {}) {
   el.className = 'dx-feel-body';
   el.style.setProperty('--feel', `var(--color-feelz-${emotion.toLowerCase()})`);
   el.textContent = line;
-  // In the gap under the wheel when it's on screen, never over the contacts
-  // row or the lake below it; otherwise the lower screen.
-  const wheel = document.querySelector('.dx-dartboard');
   host.appendChild(el);
-  if (wheel) {
-    const hb = host.getBoundingClientRect();
-    const wb = wheel.getBoundingClientRect();
-    const below = [...document.querySelectorAll('.dx-game-content > .dx-dock, .dx-game-content > .dx-lake')]
-      .map((e) => e.getBoundingClientRect().top).filter((t) => t > wb.bottom);
-    const floor = below.length ? Math.min(...below) : hb.bottom - 8;
-    const h = el.getBoundingClientRect().height;
-    // Centered in the gap; if it doesn't fit, it sits just above the floor.
-    const top = Math.min(wb.bottom + Math.max(2, (floor - wb.bottom - h) / 2), floor - h - 4);
-    el.style.top = `${top - hb.top}px`;
-    el.style.bottom = 'auto';
-  }
+  placeBody();
   clearTimeout(captionTimer);
   clearTimeout(leaveTimer);
   const leave = () => {

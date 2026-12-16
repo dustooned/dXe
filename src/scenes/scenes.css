@@ -2844,3 +2844,113 @@
 .is-reduced-effects .dx-howler { animation: none; }
 
 .dx-guide-label.is-inside::after { display: none; }
+
+/* ── The line you earned (ui/carriedLine.js) ───────────────────
+   One note, three places: printed over the close-up as you fix the thing,
+   docked at the foot of the room, and back as your option in the
+   confrontation. Your class's color, flat; it opens from its middle in hard
+   steps. */
+.dx-carried {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--px));
+  padding: calc(8 * var(--px)) calc(10 * var(--px));
+  border: calc(3 * var(--px)) solid var(--cls);
+  background: var(--color-black);
+  color: var(--color-white);
+  text-align: left;
+}
+.dx-carried__icon {
+  flex: none;
+  width: calc(27 * var(--px));
+  height: calc(27 * var(--px));
+  color: var(--cls);
+}
+.dx-carried__icon svg { display: block; width: 100%; height: 100%; }
+.dx-carried__glyph { font-family: var(--font-it); font-size: calc(26 * var(--px)); line-height: 1; }
+.dx-carried__words { display: flex; flex-direction: column; gap: calc(4 * var(--px)); min-width: 0; }
+.dx-carried__tag { color: var(--cls); font-size: calc(7 * var(--fs)); line-height: 1.3; }
+.dx-carried__line { font-size: calc(10 * var(--fs)); line-height: 1.4; }
+
+.dx-room__closeup-text { position: relative; }
+.dx-carried--printed {
+  position: absolute;
+  left: calc(16 * var(--px));
+  right: calc(16 * var(--px));
+  bottom: calc(100% + 14 * var(--px));
+}
+.dx-carried--docked {
+  position: absolute;
+  left: calc(16 * var(--px));
+  right: calc(16 * var(--px));
+  bottom: calc(20 * var(--px));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.dx-cutscene-choices .dx-btn.dx-carried { border-color: var(--cls); }
+.dx-cutscene-choices .dx-btn.dx-carried.has-mood { border-left: calc(8 * var(--px)) solid var(--mood); }
+.dx-carried.is-waiting { visibility: hidden; }
+.dx-carried.is-arriving { animation: dx-carried-in 0.6s steps(6, end) both; }
+@keyframes dx-carried-in {
+  0%   { clip-path: inset(48% 0 48% 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+/* ── A mask, as a bad signal (ui/portraitGlitch.js) ────────────
+   Strips of the same frame in the real color, over the portrait. */
+.dx-portrait__glitch { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.dx-portrait__glitch[hidden],
+.dx-portrait__strip[hidden] { display: none; }
+.dx-portrait__strip { position: absolute; inset: 0; isolation: isolate; background: var(--color-black); }
+.dx-portrait__strip i,
+.dx-portrait__strip b { position: absolute; inset: 0; }
+.dx-portrait__strip i {
+  background: var(--mask-url) center / contain no-repeat;
+  image-rendering: pixelated;
+  filter: grayscale(1) contrast(1.05);
+}
+.dx-portrait__strip b {
+  background: var(--real);
+  -webkit-mask: var(--mask-url) center / contain no-repeat;
+  mask: var(--mask-url) center / contain no-repeat;
+  mix-blend-mode: multiply;
+}
+
+/* What they showed, over what was under it, and why it came off. Lands as
+   the picture clears. */
+.dx-mask-off {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--px));
+  animation: dx-carried-in 0.5s steps(5, end) 0.55s both;
+}
+/* The feeling they showed sits on top of the real one, covering it, then
+   slides off in hard steps and stays beside it, faded: a lid taken off. */
+.dx-mask-off__pair {
+  position: relative;
+  flex: none;
+  width: calc(66 * var(--px));
+  height: calc(33 * var(--px));
+}
+.dx-mask-off__pair span {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: calc(3 * var(--px));
+  background: var(--color-black);
+}
+.dx-mask-off__pair svg { display: block; width: calc(27 * var(--px)); height: calc(27 * var(--px)); }
+.dx-mask-off__shown {
+  transform: translateX(-100%);
+  animation: dx-mask-slide 0.7s steps(7, end) 1.5s backwards, dx-mask-fade 0.3s steps(2, end) 2.2s both;
+}
+@keyframes dx-mask-slide { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes dx-mask-fade { from { opacity: 1; } to { opacity: 0.4; } }
+.dx-mask-off.is-landed { animation: none; }
+.dx-mask-off.is-landed .dx-mask-off__shown { animation: none; opacity: 0.4; }
+.dx-mask-off__why { margin: 0; font-size: calc(9 * var(--fs)); line-height: 1.6; }
+
+.is-reduced-effects .dx-carried.is-arriving,
+.is-reduced-effects .dx-mask-off { animation: none; }
+.is-reduced-effects .dx-mask-off__shown { animation: none; opacity: 0.4; }

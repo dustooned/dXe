@@ -27,9 +27,12 @@ import { characterArt, hatForContext, TUTORIAL_HATS, tutorialHatForBeat } from '
 import { createFeelzDartboard } from '../ui/feelzDartboard.js';
 import { EMOTIONS, emotionColor, emotionsForClass, getDominantEmotion, withClassMoods } from '../engine/loadout.js';
 import { createSwipeCard } from '../ui/swipeCard.js';
-import { hasDelivery, deliveryKind, buildDelivery, previewDelivery, previewText, hasAilment, tooTired, MASK_SLIP_AT, WHITE_BUDGET } from '../engine/delivery.js';
+import { hasDelivery, deliveryKind, buildDelivery, previewDelivery, previewText, hasAilment, tooTired, WHITE_BUDGET } from '../engine/delivery.js';
 import { createLakeGauge } from '../ui/lakeGauge.js';
 import { lakeMarks } from '../engine/firstMarks.js';
+import { wearsMask, unmaskCause, maskLine } from '../engine/masks.js';
+import { iconHtml, placeBody } from '../ui/feelingIcons.js';
+import { SETTLE_MS } from '../ui/portraitGlitch.js';
 import { createOscilloscope, wheelSteps } from '../ui/oscilloscope.js';
 import { createSpotlight } from '../ui/spotlight.js';
 import { loadSettings } from '../shell/settings.js';
@@ -185,6 +188,13 @@ export function mount(stageEl, scene, { run, onComplete }) {
   // tension as the NPC's line types, their mood color easing between
   // moments, the impact ring when they react, a gold ripple on a bid.
   const drama = { tension: 0, color: null, shock: null, ripple: null, mismatch: false, onEdge: !!run.get().onEdge };
+  // This node's mask (engine/masks.js), settled on as the node opens:
+  //   wearing  they came in wearing it
+  //   crackAt  when it cracked: you hold their real feeling, or (`earned`) you
+  //            fixed something in their room and opened with it
+  //   off      { cause, side, at } your answer took it off; `at` is set as the
+  //            reaction lands, which is when you see it go
+  const mask = { wearing: false, crackAt: null, earned: false, off: null };
   // Set at the swipe, spent when the reaction lands.
   let pendingImpact = null;
   // A feeling just given, waiting for the wheel to show it (see giveFeeling).
@@ -309,9 +319,26 @@ export function mount(stageEl, scene, { run, onComplete }) {
 
   // The feeling a node shows: its MASK if it wears one, else its MOOD.
   function shownMood(node) {
-    // Their guard low enough (engine/delivery.js): the mask slips.
-    if (node?.mask && npc.guard && guardNow() <= MASK_SLIP_AT) return node.mood;
-    return node?.mask ?? node?.mood;
+    // On this card it holds until you see it go, whatever their guard just did.
+    const on = node && node === currentNode() && beatIndex >= 0 ? mask.wearing && !mask.off?.at : wearsMask(node, npc.guard ? guardNow() : undefined);
+    return on ? node.mask : node?.mood ?? node?.mask;
+  }
+  // What the portrait's signal is doing (ui/portraitGlitch.js), or null.
+  function maskLook() {
+    // His tutorial step: his own picture slips, then stays honest for the rest of the call.
+    if (stage === 'outro' && trial?.mask) {
+      const look = { shown: moodHex(trial.mask), real: moodHex(trial.target), onEdge: false };
+      return trial.offAt ? { ...look, mode: 'settle', since: trial.offAt } : { ...look, mode: 'hint' };
+    }
+    const node = currentNode();
+    if (!mask.wearing || stage === 'outro') return null;
+    const look = { shown: moodHex(node.mask), real: moodHex(node.mood), onEdge: drama.onEdge };
+    if (mask.off?.at) return { ...look, mode: 'settle', since: mask.off.at };
+    return mask.crackAt ? { ...look, mode: 'crack', since: mask.crackAt } : { ...look, mode: 'hint' };
+  }
+  function crackMask(on) {
+    mask.crackAt = on ? mask.crackAt ?? performance.now() : null;
+    drama.cracked = !!mask.crackAt;
   }
   // Their guard (manuscript GUARD:), kept on the run so it survives a reload.
   function guardNow() {
@@ -350,8 +377,13 @@ export function mount(stageEl, scene, { run, onComplete }) {
     pendingRelax = false;
     // A masked node shows its mask; the real mood flickers under it now and
     // then on the oscilloscope (the tell), and only the real one syncs.
+    mask.wearing = wearsMask(currentNode(), npc.guard ? guardNow() : undefined);
+    mask.off = null;
+    mask.crackAt = null;
+    mask.earned = mask.wearing && currentNodeId.endsWith('_secret'); // not the bluffs, which glow too
+    crackMask(mask.earned);
     easeMoodTo(shownMood(currentNode()));
-    drama.under = currentNode().mask ? moodHex(currentNode().mood) : null;
+    drama.under = mask.wearing ? moodHex(currentNode().mood) : null;
     coach = null;
     // The heartbeat would fight an arrangement's own drums.
     if (!encounterMusic.claims(npc.npc)) audio.startPulse(() => drama.tension);
@@ -420,6 +452,17 @@ export function mount(stageEl, scene, { run, onComplete }) {
   function enterReaction() {
     answered.add(currentNodeId);
     stage = 'reaction';
+    if (mask.off) {
+      // The mask goes as their reaction lands: a breath of static, then the
+      // real feeling's own tone as the picture clears.
+      mask.off.at = performance.now();
+      drama.under = null;
+      drama.cracked = false;
+      audio.playStaticNoise(140);
+      const real = currentNode().mood;
+      const voices = emotionsForClass(run.get().loadout, run.get().unlocked);
+      later(() => audio.strikeEmotionVoice(real, voices.includes(real) ? voices : [...voices, real], harmonicFunction()), SETTLE_MS);
+    }
     landImpact();
     // Their voice answers first: one word, by how your answer landed.
     voices.bark(npc.npc, reactionDelta, { delayMs: 220 });
@@ -540,6 +583,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
     // including the very first render, where mood is still neutral (0).
     const feeling = shownMood(currentNode());
     portrait.updateMood(audio.getLeitmotifMood(), feeling && EMOTIONS[feeling] ? moodHex(feeling) : null);
+    portrait.setMask(maskLook());
     if (turnedTowardThisEncounter) portrait.el.classList.add('is-warm');
     // Waiting on you in the feeling they're in (a mask shows its shown feeling).
     portrait.setMood(stage === 'prompt' ? shownMood(currentNode()) : null);
@@ -565,9 +609,12 @@ export function mount(stageEl, scene, { run, onComplete }) {
       if (tryFeel) {
         // Each pick is explained by what it drew: the lesson is in the doing.
         const steps = activeEmotion ? wheelSteps(activeEmotion, trial.target) : null;
+        // Before the little screen is introduced, his picture is the only tell.
+        const maskStep = trial.mask && !isRevealed('scope');
         tapHint.textContent = trial.matched
-          ? (trial.want === 'miss' ? '(tap to continue)' : '(a still circle: you found him. Tap to continue)')
+          ? (trial.want === 'miss' || maskStep ? '(tap to continue)' : '(a still circle: you found him. Tap to continue)')
           : trial.want === 'miss' ? (activeEmotion ? '(try a different one)' : '(pick any feeling)')
+          : maskStep ? (activeEmotion === trial.mask ? "(that's the face he's making. Look for the one under it)" : '(catch the color that slips through his picture)')
           : steps === null ? '(watch the color flickering under his line, then find it on your wheel)'
           : steps >= 3 ? '(the needle leans left: you two are pulling apart. Try another)'
           : '(a busy shape: close, not there yet. Try another)';
@@ -580,6 +627,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
         content.insertBefore(said, tapHint);
         pickTypewriter = createTypewriter(said, trial.comment, { onChar: audio.playTypewriterTick, startRevealed: !trial.commentFresh });
         trial.commentFresh = false;
+        if (trial.mask) tapHint.textContent = ''; // he just said it himself
       }
       typewriter = createTypewriter(line, outroBeat.text, {
         onChar: audio.playTypewriterTick,
@@ -588,6 +636,9 @@ export function mount(stageEl, scene, { run, onComplete }) {
         startRevealed: tryFeel && trial.drawn, // re-renders on each pick don't replay the line
       });
       if (outroBeat.kind !== 'hangup') markSpeaking(portrait.el, typewriter);
+
+      if (tryFeel && trial.offAt) content.insertBefore(maskOffNote(trial.mask, trial.target, 'felt', 'truth', trial.noted), tapHint);
+      if (trial?.offAt) trial.noted = true;
 
       // His last exercise: the wheel comes back without a card. Each pick
       // redraws the vectorscope against his feeling; his own feeling closes
@@ -608,12 +659,21 @@ export function mount(stageEl, scene, { run, onComplete }) {
             if (done && !trial.matched) {
               trial.matched = true;
               if (trial.want !== 'miss') audio.playSyncChime();
+              if (trial.mask && trial.want !== 'miss') {
+                trial.offAt = performance.now();
+                drama.under = null;
+                easeMoodTo(trial.target);
+                audio.playStaticNoise(140);
+              }
             }
             if (!done && trial.want !== 'miss') {
               const comment = wheelSteps(emotion, trial.target) >= 3 ? trialComments.far : trialComments.near;
-              if (comment && comment !== trial.comment) { trial.comment = comment; trial.commentFresh = true; }
+              // Picked the face he's making: the hint says so, he doesn't.
+              if (trial.mask === emotion) trial.comment = null;
+              else if (comment && comment !== trial.comment) { trial.comment = comment; trial.commentFresh = true; }
             }
             render();
+            placeBody(); // his comment may have moved the wheel
           },
         });
         dartboard = board;
@@ -665,6 +725,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
       const reaction = document.createElement('p');
       reaction.className = 'dx-text dx-reaction';
       speechBubble(content, 'them').appendChild(reaction);
+      if (mask.off) content.appendChild(maskOffNote(currentNode().mask, currentNode().mood, mask.off.cause, mask.off.side));
 
 
       const tapHint = document.createElement('p');
@@ -748,7 +809,10 @@ export function mount(stageEl, scene, { run, onComplete }) {
       const wasRevealed = promptRevealed;
 
       const card = createSwipeCard({
-        promptText: activeEmotion ? 'Swipe to respond.' : 'Pick a feeling first.',
+        // Holding the feeling under their mask: the card says what gave.
+        promptText: !activeEmotion ? 'Pick a feeling first.'
+          : mask.wearing && activeEmotion === currentNode().mood ? maskLine(npc.npc, currentNode().mask, 'found')
+          : 'Swipe to respond.',
         delivery: activeEmotion && deliveryOn(currentNode()) ? deliveryPreview : null,
         onSwipe: (key, how) => {
           if (!activeEmotion) {
@@ -798,6 +862,10 @@ export function mount(stageEl, scene, { run, onComplete }) {
           activeEmotionColor = emotionColor(emotion);
           justPicked = true;
           const nodeMood = currentNode().mood;
+          if (mask.wearing) {
+            if (emotion === nodeMood) mask.crackAt = null; // found it: it tears again
+            crackMask(mask.earned || emotion === nodeMood);
+          }
           if (nodeMood) {
             drama.mismatch = emotion !== nodeMood;
             if (drama.mismatch) audio.playGrind();
@@ -924,6 +992,21 @@ export function mount(stageEl, scene, { run, onComplete }) {
       spotlight = createSpotlight(screen, [livePortrait?.el, ...spotlitHud, bubbleOf(words)]);
     }
     if (stage === 'prompt' && promptRevealed) spotlightInteractive();
+  }
+
+  // What they showed, over what was under it, and why it came off.
+  function maskOffNote(shown, real, cause, side, again = false) {
+    const note = document.createElement('div');
+    note.className = 'dx-mask-off';
+    if (again) note.classList.add('is-landed'); // a redraw: already played
+    const pair = document.createElement('span');
+    pair.className = 'dx-mask-off__pair';
+    pair.innerHTML = `<span class="dx-mask-off__real" style="color:${emotionColor(real)}">${iconHtml(real)}</span><span class="dx-mask-off__shown" style="color:${emotionColor(shown)}">${iconHtml(shown)}</span>`;
+    const why = document.createElement('p');
+    why.className = 'dx-mask-off__why';
+    why.textContent = maskLine(npc.npc, shown, cause, side);
+    note.append(pair, why);
+    return note;
   }
 
   // Caught: they stop on it. The warmth goes out of their portrait, the
@@ -1063,6 +1146,15 @@ export function mount(stageEl, scene, { run, onComplete }) {
       // earning it back must not play their story a second time.
       if (!wasTrusted && isTrusted(run.get().bonds[npc.npc]) && npc.connect && !connectionShown) pendingConnect = true;
     }
+    // The mask: felt, pushed, or it held (engine/masks.js). Guards as they were
+    // on the way into this answer and as it left them.
+    const cause = mask.wearing && unmaskCause(node, {
+      emotion: activeEmotion,
+      guard: npc.guard ? before.guard?.[npc.npc] ?? npc.guard : undefined,
+      guardAfter: npc.guard ? guardNow() : undefined,
+      caught: !!seen,
+    });
+    if (cause) mask.off = { cause, side: swipeKey, at: null };
     if (turnedToward) turnedTowardThisEncounter = true;
     if (!synced && !turnedToward) missesHere += 1;
     reactionMissed = !synced && !turnedToward;
@@ -1156,7 +1248,9 @@ export function mount(stageEl, scene, { run, onComplete }) {
   // as it landed, ease the wave to the new mood, gold ripple on a bid.
   function landImpact() {
     if (!pendingImpact) return;
-    const { strength, mood, turnedToward } = pendingImpact;
+    const { strength, turnedToward } = pendingImpact;
+    // A mask that just came off: the moment belongs to what was under it.
+    const mood = mask.off ? currentNode().mood : pendingImpact.mood;
     pendingImpact = null;
     const now = performance.now();
     easeMoodTo(mood);
@@ -1559,6 +1653,9 @@ export function mount(stageEl, scene, { run, onComplete }) {
       });
       return;
     }
+    // Only if they came in wearing one (the line you earned in their room):
+    // his own face slipped in the opening call, so this points back at it.
+    const slipStep = mask.wearing ? [{ say: `And ${facing}'s picture is slipping, like mine did. That's the face, and what's under it. Find the one under it.`, target: 'trace', label: 'TWO COLORS' }] : [];
     if (npc.npc === 'DEBORAH' && !seenKeys.includes('battle')) {
       startCoach('battle', {
         steps: [
@@ -1569,6 +1666,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
             Bible: `See the wave across the picture? That's ${facing}'s feeling, as a signal. The one under it is yours. Two voices, one frame. Pick a feeling and yours moves.`,
             Crystals: `See the wave across the picture? That's ${facing}'s feeling, ringing. The one under it is yours. Pick a feeling and watch yours answer.`,
           }), target: 'trace', label: `${facing.toUpperCase()} · YOU` },
+          ...slipStep,
           { say: 'When the two waves line up, you are connected. That is the whole game. Everything else is just how you get there.', target: 'trace', label: 'LINED UP = CONNECTED' },
           { say: 'Then push the card. Truth left, lie right. Both are allowed. I checked the policy.', target: 'card', label: 'TRUTH · LIE' },
           { say: 'Whatever you say, your batteries pay for it, up here.', target: 'meters', label: 'YOUR BATTERIES' },
@@ -1613,6 +1711,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
             Bible: `That line across the picture is ${facing}. The one under it is you. Two voices, one frame.`,
             Crystals: `That line across the picture is ${facing}'s. The one under it is yours. Two strings on a harp.`,
           }), target: 'trace', label: `${facing.toUpperCase()} · YOU` },
+          ...slipStep,
           { say: inClass('Same as with me. Try feelings and watch the little screen.', {
             Guns: 'Same as with me. Try feelings and watch your group tighten or spread on the little screen.',
             Bible: 'Same as with me. Try feelings and watch the little screen. It shows whether you are singing the same hymn.',
@@ -1627,17 +1726,17 @@ export function mount(stageEl, scene, { run, onComplete }) {
       });
       return;
     }
-    if (node.mask) {
+    if (mask.wearing) {
       startCoach('mask', {
         steps: [
-          { say: "It's me. I'm between clients, this'll be quick. Something new." },
-          { say: "See their line across the picture? Look close. It's showing two colors.", target: 'trace', label: 'THEIR LINE' },
+          { say: "It's me. I'm between clients, this'll be quick. Remember my 'fine' face?" },
+          { say: "See the picture slip? Same thing. It's in their line too, behind it. Two colors.", target: 'trace', label: 'THEIR SIGNAL' },
           { say: inClass("One is what they're showing you. The one that flickers underneath is what's going on inside.", {
             Guns: "One is the front they're holding. The one that flickers underneath is what's behind it, like a target behind cover.",
             Bible: "One is the face they bring to church. The one that flickers underneath is what's going on inside.",
             Crystals: "One is the surface. The one that flickers underneath is the inclusion, the thing inside the stone.",
           }), target: 'trace', label: 'THE FLICKER' },
-          { say: 'Try a few feelings on your wheel.', target: 'wheel', label: 'YOUR WHEEL' },
+          { say: 'Find the one underneath on your wheel. Feel it with them, then answer.', target: 'wheel', label: 'YOUR WHEEL' },
           { say: 'And watch the little screen while you do. What you make of it is up to you. Okay. Bye.', target: 'scope', label: 'LITTLE SCREEN' },
         ],
         task: { text: 'Try a feeling. Watch the little screen.', target: 'wheel', glow: 'scope', until: ['pick', 'swipe'] },
@@ -1677,6 +1776,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
   // last pick is about glows, the same way a coach line points.
   function trialHighlight() {
     if (stage !== 'outro' || !trial || trial.matched) return null;
+    if (!isRevealed('scope')) return null; // only his picture to go by
     if (!activeEmotion) return 'trace';
     return wheelSteps(activeEmotion, trial.target) >= 3 ? 'needle' : 'scope';
   }

@@ -76,8 +76,11 @@ const ART = {
   lakeGauge: ({ run }) => createLakeGauge(run.get().truthDebt ?? 0, { marks: lakeMarks(run.get()) }),
 };
 const SOUNDS = { feelzBoot: playFeelzBoot };
+// How long after the other options the line you earned lands.
+const EARNED_LINE_MS = 700;
 import { createSpriteAnimator } from '../ui/spriteAnimator.js';
 import { createItPopup } from '../ui/itPopup.js';
+import { fillCarriedLine } from '../ui/carriedLine.js';
 import { createOscilloscope } from '../ui/oscilloscope.js';
 import { createStopMotion } from '../ui/stopMotion.js';
 
@@ -310,15 +313,23 @@ export function mount(stageEl, scene, { run, onComplete }) {
   function showChoices(textBox, interactive) {
     const choices = document.createElement('div');
     choices.className = 'dx-cutscene-choices';
-    // The secret option looks like any other. What gives it away is the sound
-    // of the thing you fixed, as the options come up (run.secrets holds that
-    // object's sound; walkSequencer.js). A bluff has no sound to play.
+    // The line you earned in their room lands after the others, as the same
+    // note you carried out (ui/carriedLine.js), with the sound of the thing
+    // you fixed (run.secrets holds it; walkSequencer.js). Its space is held
+    // from the start, so nothing moves under a finger. A bluff is a plain option.
     const fixed = scene.opensDialog && run.get().secrets?.[scene.opensDialog];
-    if (typeof fixed === 'string' && interactive.options.some((o) => o.secret)) playSfx(fixed);
     interactive.options.filter(shown).forEach((option) => {
       const btn = document.createElement('button');
       btn.className = 'dx-btn';
-      btn.textContent = inClass(option.label);
+      if (option.secret) {
+        fillCarriedLine(btn, { key: `${scene.opensDialog}:${fixed}`, loadout: loadout(), tag: 'BECAUSE YOU FIXED IT', line: inClass(option.label) });
+        btn.classList.add('is-waiting');
+        later(() => {
+          if (!btn.isConnected) return; // already chose
+          btn.classList.replace('is-waiting', 'is-arriving');
+          if (typeof fixed === 'string') playSfx(fixed);
+        }, EARNED_LINE_MS);
+      } else btn.textContent = inClass(option.label);
       // The first feeling this opener meets, for your class: the chip.
       const node = option.opener && scene.npc?.nodes?.[option.opener];
       const mood = node && moodFor(node, loadout());
