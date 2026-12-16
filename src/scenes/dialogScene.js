@@ -14,7 +14,8 @@ import { SO_BLOOM_TEXT, soEmotionLeanText } from '../engine/soRebuttals.js';
 import { FLIP_TEXT, encounterSide } from '../engine/itFindings.js';
 import { fillReadings, hazeFor } from '../engine/lake.js';
 import { recordTrust, shouldUnlockTrust, isTrusted } from '../engine/trust.js';
-import { giftFor } from '../engine/unlocks.js';
+import { giftFor, giftLine, giftTagText, waitingFeelings } from '../engine/unlocks.js';
+import { giftNote, giftTag, placeGiftTag, flyToSlice } from '../ui/feelingGift.js';
 import { STALL_MARKS, FAST_MS, FAST_STREAK, SKIM_STREAK, pressureLine } from '../engine/itPressure.js';
 import { createTypewriter } from '../ui/typewriterText.js';
 import { createFeelzNotification } from '../ui/feelzNotification.js';
@@ -198,7 +199,8 @@ export function mount(stageEl, scene, { run, onComplete }) {
   // Set at the swipe, spent when the reaction lands.
   let pendingImpact = null;
   // A feeling just given, waiting for the wheel to show it (see giveFeeling).
-  let freshFeeling = null;
+  let freshFeeling = null; // { emotion, from } making its entrance on this card's wheel
+  let giftNoted = false;   // this reaction's gift note has already played
   // This NPC just crossed into trusting the player: their connection moment
   // plays after the reaction that tipped it (see showConnection).
   let pendingConnect = false;
@@ -325,15 +327,10 @@ export function mount(stageEl, scene, { run, onComplete }) {
   }
   // What the portrait's signal is doing (ui/portraitGlitch.js), or null.
   function maskLook() {
-    // His tutorial step: his own picture slips, then stays honest for the rest of the call.
-    if (stage === 'outro' && trial?.mask) {
-      const look = { shown: moodHex(trial.mask), real: moodHex(trial.target), onEdge: false };
-      return trial.offAt ? { ...look, mode: 'settle', since: trial.offAt } : { ...look, mode: 'hint' };
-    }
     const node = currentNode();
     if (!mask.wearing || stage === 'outro') return null;
     const look = { shown: moodHex(node.mask), real: moodHex(node.mood), onEdge: drama.onEdge };
-    if (mask.off?.at) return { ...look, mode: 'settle', since: mask.off.at };
+    if (mask.off?.at) return { ...look, mode: 'settle', since: mask.off.at, cracked: !!mask.crackAt };
     return mask.crackAt ? { ...look, mode: 'crack', since: mask.crackAt } : { ...look, mode: 'hint' };
   }
   function crackMask(on) {
@@ -371,11 +368,13 @@ export function mount(stageEl, scene, { run, onComplete }) {
     drama.tension = 0;
     drama.mismatch = false;
     hintedEmotion = null;
+    freshFeeling = waitingFeelings(run.get())[0] ?? null;
+    giftNoted = false;
     // Relaxed by a comforting lie: what they feel now glows on your wheel,
     // the way a friend's read does.
     if (pendingRelax && currentNode()?.mood) hintedEmotion = currentNode().mood;
     pendingRelax = false;
-    // A masked node shows its mask; the real mood flickers under it now and
+    // A masked node shows its mask; the real mood comes through under it now and
     // then on the oscilloscope (the tell), and only the real one syncs.
     mask.wearing = wearsMask(currentNode(), npc.guard ? guardNow() : undefined);
     mask.off = null;
@@ -453,12 +452,11 @@ export function mount(stageEl, scene, { run, onComplete }) {
     answered.add(currentNodeId);
     stage = 'reaction';
     if (mask.off) {
-      // The mask goes as their reaction lands: a breath of static, then the
-      // real feeling's own tone as the picture clears.
+      // The mask goes as their reaction lands; the real feeling's own tone
+      // rings as the picture finishes opening.
       mask.off.at = performance.now();
       drama.under = null;
       drama.cracked = false;
-      audio.playStaticNoise(140);
       const real = currentNode().mood;
       const voices = emotionsForClass(run.get().loadout, run.get().unlocked);
       later(() => audio.strikeEmotionVoice(real, voices.includes(real) ? voices : [...voices, real], harmonicFunction()), SETTLE_MS);
@@ -609,13 +607,10 @@ export function mount(stageEl, scene, { run, onComplete }) {
       if (tryFeel) {
         // Each pick is explained by what it drew: the lesson is in the doing.
         const steps = activeEmotion ? wheelSteps(activeEmotion, trial.target) : null;
-        // Before the little screen is introduced, his picture is the only tell.
-        const maskStep = trial.mask && !isRevealed('scope');
         tapHint.textContent = trial.matched
-          ? (trial.want === 'miss' || maskStep ? '(tap to continue)' : '(a still circle: you found him. Tap to continue)')
+          ? (trial.want === 'miss' ? '(tap to continue)' : '(a still circle: you found him. Tap to continue)')
           : trial.want === 'miss' ? (activeEmotion ? '(try a different one)' : '(pick any feeling)')
-          : maskStep ? (activeEmotion === trial.mask ? "(that's the face he's making. Look for the one under it)" : '(catch the color that slips through his picture)')
-          : steps === null ? '(watch the color flickering under his line, then find it on your wheel)'
+          : steps === null ? '(watch the color of his line, then find it on your wheel)'
           : steps >= 3 ? '(the needle leans left: you two are pulling apart. Try another)'
           : '(a busy shape: close, not there yet. Try another)';
         if (trial.drawn) tapHint.hidden = false; // a re-render after a pick: the line is already up
@@ -627,7 +622,6 @@ export function mount(stageEl, scene, { run, onComplete }) {
         content.insertBefore(said, tapHint);
         pickTypewriter = createTypewriter(said, trial.comment, { onChar: audio.playTypewriterTick, startRevealed: !trial.commentFresh });
         trial.commentFresh = false;
-        if (trial.mask) tapHint.textContent = ''; // he just said it himself
       }
       typewriter = createTypewriter(line, outroBeat.text, {
         onChar: audio.playTypewriterTick,
@@ -636,9 +630,6 @@ export function mount(stageEl, scene, { run, onComplete }) {
         startRevealed: tryFeel && trial.drawn, // re-renders on each pick don't replay the line
       });
       if (outroBeat.kind !== 'hangup') markSpeaking(portrait.el, typewriter);
-
-      if (tryFeel && trial.offAt) content.insertBefore(maskOffNote(trial.mask, trial.target, 'felt', 'truth', trial.noted), tapHint);
-      if (trial?.offAt) trial.noted = true;
 
       // His last exercise: the wheel comes back without a card. Each pick
       // redraws the vectorscope against his feeling; his own feeling closes
@@ -659,18 +650,10 @@ export function mount(stageEl, scene, { run, onComplete }) {
             if (done && !trial.matched) {
               trial.matched = true;
               if (trial.want !== 'miss') audio.playSyncChime();
-              if (trial.mask && trial.want !== 'miss') {
-                trial.offAt = performance.now();
-                drama.under = null;
-                easeMoodTo(trial.target);
-                audio.playStaticNoise(140);
-              }
             }
             if (!done && trial.want !== 'miss') {
               const comment = wheelSteps(emotion, trial.target) >= 3 ? trialComments.far : trialComments.near;
-              // Picked the face he's making: the hint says so, he doesn't.
-              if (trial.mask === emotion) trial.comment = null;
-              else if (comment && comment !== trial.comment) { trial.comment = comment; trial.commentFresh = true; }
+              if (comment && comment !== trial.comment) { trial.comment = comment; trial.commentFresh = true; }
             }
             render();
             placeBody(); // his comment may have moved the wheel
@@ -726,7 +709,18 @@ export function mount(stageEl, scene, { run, onComplete }) {
       reaction.className = 'dx-text dx-reaction';
       speechBubble(content, 'them').appendChild(reaction);
       if (mask.off) content.appendChild(maskOffNote(currentNode().mask, currentNode().mood, mask.off.cause, mask.off.side));
-
+      if (reactionGift) {
+        const after = mask.off ? 2600 : 900; // the mask goes first
+        const note = giftNote({ emotion: reactionGift, line: giftLine(npc.npc, reactionSwipeKey), after, again: giftNoted });
+        content.appendChild(note.el);
+        if (!giftNoted) {
+          const gift = reactionGift;
+          const voices = emotionsForClass(run.get().loadout, run.get().unlocked);
+          requestAnimationFrame(() => note.lift(portrait.el));
+          later(() => { if (note.el.isConnected) audio.strikeEmotionVoice(gift, voices, harmonicFunction()); }, after + 200);
+        }
+        giftNoted = true;
+      }
 
       const tapHint = document.createElement('p');
       tapHint.className = 'dx-text dx-tap-hint';
@@ -841,7 +835,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
       dartboard = createFeelzDartboard({
         loadout: run.get().loadout,
         unlocked: run.get().unlocked,
-        fresh: freshFeeling,
+        fresh: freshFeeling?.emotion ?? null,
         dropTarget: card,
         selected: activeEmotion,
         harmonicFunction: harmonicFunction(),
@@ -855,6 +849,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
         onSelect: (emotion, _source) => {
           choosing = true;
           freshFeeling = null;
+          if (run.get().giftTag?.emotion === emotion) run.set({ giftTag: null }); // used: it's yours now
           // Touching and switching on the wheel are free. A feeling your class
           // isn't used to costs battery only when you commit to it (the swipe:
           // cardEngine.js resolveCard, loadout.js effortCost).
@@ -877,6 +872,16 @@ export function mount(stageEl, scene, { run, onComplete }) {
         },
       });
       interactive.appendChild(dartboard.el);
+      // Who the last new feeling came from, until you use it.
+      const showGiftTag = (arriving) => {
+        const tag = run.get().giftTag;
+        if (!tag || activeEmotion || !giftTagText(tag.from)) return;
+        document.querySelector('.dx-feel-body')?.remove(); // your last answer's line, still fading where this goes
+        dartboard.el.appendChild(giftTag({ emotion: tag.emotion, text: giftTagText(tag.from), arriving }));
+        if (arriving) placeGiftTag(stageEl);
+        else requestAnimationFrame(() => placeGiftTag(stageEl));
+      };
+      if (!freshFeeling) showGiftTag(false);
       if (hintedEmotion) dartboard.hint(hintedEmotion);
 
       // The intake read ({intake} in the prompt): the wheel is up but asleep,
@@ -910,7 +915,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
           drama.tension = 1;
           interactive.hidden = false;
           // A new mechanic here? He calls once the question and the wheel are up.
-          if (!npc.reveal) { const at = currentNodeId; later(() => { if (stage === 'prompt' && currentNodeId === at) nodeCoach(); }, 500); }
+          if (!npc.reveal) { const at = currentNodeId; later(() => { if (stage === 'prompt' && currentNodeId === at) nodeCoach(); }, freshFeeling ? 3400 : 500); } // a new slice lands first
           if (intakeReading) {
             // Any of the class's feelings the read didn't name light now, then it wakes.
             emotionsForClass(run.get().loadout).forEach((e) => dartboard?.light(e));
@@ -923,18 +928,25 @@ export function mount(stageEl, scene, { run, onComplete }) {
           // Wheel and card fade in the first time they appear on a node,
           // not on every re-render a pick triggers.
           if (!wasRevealed) {
+            placeGiftTag(stageEl); // the wheel has a size now
             interactive.classList.add('is-entering');
             startStall();
             // The new slice arrives (feelzDartboard.js `fresh`, ~1.6s): input
             // waits, its own voice rings as it slams in, then the whole chord
             // sounds with it added — the wheel audibly gets bigger.
             if (freshFeeling) {
-              const f = freshFeeling;
+              const { emotion: f, from } = freshFeeling;
               const voices = emotionsForClass(run.get().loadout, run.get().unlocked);
               // A moment of its own (~3s): the screen dims, the wheel lifts to
               // the center at nearly double size, the slice cracks in and slams,
               // its tone rings, the whole chord swells with it, the wheel
               // settles back. Input waits.
+              // The piece that came loose from them flies in, and the slice
+              // opens under it (ui/feelingGift.js).
+              const slice = dartboard.rectOf(f);
+              if (slice) flyToSlice(stageEl, { emotion: f, slice, wheel: dartboard.el, givers: from.length });
+              run.set({ pendingFresh: waitingFeelings(run.get()).slice(1), giftTag: from.length ? { emotion: f, from } : null });
+              showGiftTag(true);
               interactive.classList.add('is-receiving');
               const dim = document.createElement('div');
               dim.className = 'dx-receive-dim';
@@ -942,7 +954,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
               stageEl.appendChild(dim);
               setTimeout(() => { audio.strikeEmotionVoice(f, voices, harmonicFunction()); fx.shake('weak'); }, 1250);
               setTimeout(() => audio.strikeChord(voices, harmonicFunction()), 1700);
-              setTimeout(() => { interactive.classList.remove('is-receiving'); dim.remove(); }, 3000);
+              setTimeout(() => { interactive.classList.remove('is-receiving'); dim.remove(); freshFeeling = null; }, 3000);
             }
             spotlightInteractive();
           }
@@ -1260,8 +1272,8 @@ export function mount(stageEl, scene, { run, onComplete }) {
   }
 
   // A shared moment: the NPC's feeling becomes the player's (engine/
-  // unlocks.js). No announcement: the next time the wheel shows, the new
-  // slice lights up and rings its own tone.
+  // unlocks.js). It comes loose from them as their reaction lands, and flies
+  // into the wheel the next time the wheel shows.
   function giveFeeling() {
     const state = run.get();
     const gift = giftFor(npc.npc, state);
@@ -1269,8 +1281,8 @@ export function mount(stageEl, scene, { run, onComplete }) {
     run.set({
       unlocked: [...(state.unlocked ?? []), gift],
       giftedBy: { ...(state.giftedBy ?? {}), [npc.npc]: gift },
+      pendingFresh: [...waitingFeelings(state), { emotion: gift, from: [npc.npc] }],
     });
-    freshFeeling = gift;
     return gift;
   }
 
@@ -1654,8 +1666,8 @@ export function mount(stageEl, scene, { run, onComplete }) {
       return;
     }
     // Only if they came in wearing one (the line you earned in their room):
-    // his own face slipped in the opening call, so this points back at it.
-    const slipStep = mask.wearing ? [{ say: `And ${facing}'s picture is slipping, like mine did. That's the face, and what's under it. Find the one under it.`, target: 'trace', label: 'TWO COLORS' }] : [];
+    // the first mask of the run, so one step for it here. Samun's round has the whole call.
+    const slipStep = mask.wearing ? [{ say: `See the other color coming through ${facing}'s picture? That's what's under the face. Feel that one with them, and the face comes down.`, target: 'trace', label: 'UNDER THE FACE' }] : [];
     if (npc.npc === 'DEBORAH' && !seenKeys.includes('battle')) {
       startCoach('battle', {
         steps: [
@@ -1729,14 +1741,14 @@ export function mount(stageEl, scene, { run, onComplete }) {
     if (mask.wearing) {
       startCoach('mask', {
         steps: [
-          { say: "It's me. I'm between clients, this'll be quick. Remember my 'fine' face?" },
-          { say: "See the picture slip? Same thing. It's in their line too, behind it. Two colors.", target: 'trace', label: 'THEIR SIGNAL' },
-          { say: inClass("One is what they're showing you. The one that flickers underneath is what's going on inside.", {
-            Guns: "One is the front they're holding. The one that flickers underneath is what's behind it, like a target behind cover.",
-            Bible: "One is the face they bring to church. The one that flickers underneath is what's going on inside.",
-            Crystals: "One is the surface. The one that flickers underneath is the inclusion, the thing inside the stone.",
-          }), target: 'trace', label: 'THE FLICKER' },
-          { say: 'Find the one underneath on your wheel. Feel it with them, then answer.', target: 'wheel', label: 'YOUR WHEEL' },
+          { say: "It's me. I'm between clients, this'll be quick. Something new." },
+          { say: "See the other color coming through the picture? It's in their line too, behind it.", target: 'trace', label: 'THEIR SIGNAL' },
+          { say: inClass("One is what they're showing you. The one that comes through is what's going on inside.", {
+            Guns: "One is the front they're holding. The one that comes through is what's behind it, like a target behind cover.",
+            Bible: "One is the face they bring to church. The one that comes through is what's going on inside.",
+            Crystals: "One is the surface. The one that comes through is the inclusion, the thing inside the stone.",
+          }), target: 'trace', label: 'WHAT\'S UNDER IT' },
+          { say: 'Find that one on your wheel. Feel it with them, then answer, and the face usually comes down by itself.', target: 'wheel', label: 'YOUR WHEEL' },
           { say: 'And watch the little screen while you do. What you make of it is up to you. Okay. Bye.', target: 'scope', label: 'LITTLE SCREEN' },
         ],
         task: { text: 'Try a feeling. Watch the little screen.', target: 'wheel', glow: 'scope', until: ['pick', 'swipe'] },
@@ -1776,7 +1788,6 @@ export function mount(stageEl, scene, { run, onComplete }) {
   // last pick is about glows, the same way a coach line points.
   function trialHighlight() {
     if (stage !== 'outro' || !trial || trial.matched) return null;
-    if (!isRevealed('scope')) return null; // only his picture to go by
     if (!activeEmotion) return 'trace';
     return wheelSteps(activeEmotion, trial.target) >= 3 ? 'needle' : 'scope';
   }
@@ -2476,11 +2487,12 @@ export function mount(stageEl, scene, { run, onComplete }) {
 
   // Two people trust you: the Trust feeling lights up on the wheel for the
   // rest of the run. Said in FEELZ's flat voice, like the homework ping.
-  // Same as every other feeling: no announcement. It's queued on the run
-  // (the encounter is ending) and surfaces with the full entrance the first
-  // time the wheel shows in the next encounter.
+  // It waits on the run (the encounter is ending) and makes its entrance on
+  // the next encounter's wheel: a piece from each of the two who let you in.
   function showTrustUnlock(onDone) {
-    run.set({ unlocked: [...(run.get().unlocked ?? []), 'Trust'], pendingFresh: 'Trust' });
+    const state = run.get();
+    const from = Object.keys(state.bonds ?? {}).filter((k) => isTrusted(state.bonds[k]));
+    run.set({ unlocked: [...(state.unlocked ?? []), 'Trust'], pendingFresh: [...waitingFeelings(state), { emotion: 'Trust', from }] });
     onDone();
   }
 
@@ -2603,15 +2615,13 @@ export function mount(stageEl, scene, { run, onComplete }) {
     }
     if (beat.kind === 'tryfeel') {
       // {feel:X} names the feeling he's in (never shown); his line wears its
-      // color, or {mask:Y}'s. {want:miss} asks for any feeling but his (to see
-      // what apart looks like); otherwise his is the one to find, and a mask
-      // starts flickering his real color underneath, the way it does in battle.
+      // color. {want:miss} asks for any feeling but his (to see
+      // what apart looks like); otherwise his is the one to find.
       const tag = (k) => beat.text.match(new RegExp(`\\{${k}:(\\w+)\\}`))?.[1] ?? null;
-      trial = { target: tag('feel'), mask: tag('mask'), want: tag('want') ?? 'match', matched: false, drawn: false, pickedAt: 0 };
-      beat = { ...beat, text: beat.text.replace(/\{(feel|mask|want):\w+\}/g, '') }; // a copy: the script stays intact for a replay
+      trial = { target: tag('feel'), want: tag('want') ?? 'match', matched: false, drawn: false, pickedAt: 0 };
+      beat = { ...beat, text: beat.text.replace(/\{(feel|want):\w+\}/g, '') }; // a copy: the script stays intact for a replay
       activeEmotion = null;
-      easeMoodTo(trial.mask ?? trial.target);
-      drama.under = trial.mask && trial.want !== 'miss' ? moodHex(trial.target) : null;
+      easeMoodTo(trial.target);
     }
     if (beat.kind === 'it' || beat.kind === 'so') {
       const next = outroQueue[0];
@@ -2665,12 +2675,6 @@ export function mount(stageEl, scene, { run, onComplete }) {
   // restart on every node. Must run before the first enterNode() below,
   // which strikes a chord built on this NPC's tonic and needs to know who's
   // playing. See STAT_MATH.md "Per-NPC leitmotif".
-  // A feeling unlocked at the end of the last encounter (Trust) makes its
-  // entrance on this one's first wheel.
-  if (run.get().pendingFresh) {
-    freshFeeling = run.get().pendingFresh;
-    run.set({ pendingFresh: null });
-  }
   // Time spent paused (a phone held sideways) isn't time spent hesitating.
   const offPause = onPauseChange((paused, forMs) => {
     if (!paused && cardShownAt !== null) cardShownAt += forMs;

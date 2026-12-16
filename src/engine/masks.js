@@ -11,7 +11,7 @@ import { MASK_SLIP_AT } from './delivery.js';
 
 // Every `every` ms the real feeling shows through for `ms` (`edgeMs` if the
 // FEELZ check-in left you on edge, engine/checkIn.js).
-export const MASK_BEAT = { every: 2200, ms: 880, edgeMs: 1320 };
+export const MASK_BEAT = { every: 3800, ms: 1500, edgeMs: 2200 };
 export function maskShowing(now, onEdge = false) {
   return now % MASK_BEAT.every < (onEdge ? MASK_BEAT.edgeMs : MASK_BEAT.ms);
 }
@@ -35,15 +35,6 @@ export function unmaskCause(node, { emotion, guard, guardAfter = guard, caught =
 //   truth / lie   it came off because you felt it with them, by how you answered
 //   pushed  it came off because their guard wore down
 const LINES = {
-  // His tutorial (outro TRYFEEL {mask:}): finding it is all it takes there.
-  THERAPIST: {
-    Happy: {
-      found: "The 'fine' holds. His eyes don't.",
-      truth: "You felt it with him. The 'fine' comes down.",
-      lie: "You felt it with him. The 'fine' comes down.",
-      pushed: "That got past the 'fine'.",
-    },
-  },
   DEBORAH: {
     Happy: {
       found: "The smile holds. Her eyes don't.",

@@ -9,12 +9,13 @@ import { resolveCard, resolveGatedNode, softStep, restAfter, LIE_FOG } from '../
 import { getEndingKey, getEpilogueLine } from '../src/engine/endingEngine.js';
 import { CONTACTS, callFor, voicemailFor, therapistReachable, FOG_WIFI } from '../src/engine/contacts.js';
 import { hazeFor } from '../src/engine/lake.js';
-import { moodFor, withClassMoods, effortCost, emotionsForClass } from '../src/engine/loadout.js';
+import { moodFor, withClassMoods, effortCost } from '../src/engine/loadout.js';
 import { frameAt, durationOf } from '../src/ui/characterAnimator.js';
 import { registerCharacterArt, characterArt, restArt, missingStates, idleGapMs, IDLE_GAP_MS, hatFor, hatForContext, HAT_RULES, THERAPIST_HATS, STATE_NAMES, TUTORIAL_HATS, tutorialHatForBeat } from '../src/engine/characters.js';
 import { buildReckoningDeck, resolveReckoningCard } from '../src/engine/reckoning.js';
 import { wearsMask, unmaskCause, maskLine, hasMaskLines, maskShowing, MASK_BEAT } from '../src/engine/masks.js';
-import { stripsFor, SETTLE_MS } from '../src/ui/portraitGlitch.js';
+import { bandFor, SETTLE_MS } from '../src/ui/portraitGlitch.js';
+import { GIFTS, GIFT_LINES, giftLine, giftTagText, waitingFeelings } from '../src/engine/unlocks.js';
 import { TRINKETS, carriedLineOf } from '../src/ui/carriedLine.js';
 import { hasDelivery, buildDelivery, previewDelivery, previewText, hasAilment, tooTired, WHITE_BUDGET, BAIT_MIN_BARS } from '../src/engine/delivery.js';
 
@@ -183,14 +184,7 @@ check("Rick's shut-down still reachable", shut > 0, `${shut}/5000`);
     const beats = thr.outro.filter((b) => mechanic(b) && applies(b, cls));
     check('tutorial: one try-call and two mechanic lines for ' + (cls ?? 'no class'), beats.filter((b) => b.kind === 'trycall').length === 1 && beats.filter((b) => b.kind === 'line').length === 2);
   }
-  for (const cls of ['Guns', 'Bible', 'Crystals', undefined]) {
-    const mine = thr.outro.filter((b) => applies(b, cls));
-    const step = mine.filter((b) => b.kind === 'tryfeel');
-    const feel = step[0]?.text.match(/\{feel:(\w+)\}/)?.[1];
-    const shown = step[0]?.text.match(/\{mask:(\w+)\}/)?.[1];
-    check('tutorial: one mask step, its feeling on the wheel, then why, then the line you earn, for ' + (cls ?? 'no class'), step.length === 1 && emotionsForClass(cls).includes(feel) && shown !== feel && hasMaskLines('THERAPIST', shown) && mine.filter((b) => /Feel the one underneath/.test(b.text ?? '')).length === 1 && mine.filter((b) => /FEELZ will hand you a line/.test(b.text ?? '')).length === 1);
-  }
-  check('tutorial: the call is short (no watch-outs, no lie trade)', !thr.outro.some((b) => b.watch || /Also\. Tell someone/.test(b.text ?? '')));
+  check('tutorial: the call is short (no exercise, no watch-outs, no lie trade)', !thr.outro.some((b) => b.kind === 'tryfeel' || b.watch || /Also\. Tell someone/.test(b.text ?? '')));
   const edges = Object.values(thr.nodes).flatMap((n) => Object.values(n.swipes ?? {})).filter((e) => e.reactByClass);
   check('tutorial: the meter and lake reactions have all three class versions', edges.length === 4 && edges.every((e) => ['Guns', 'Bible', 'Crystals'].every((c) => e.reactByClass[c])));
 }
@@ -432,6 +426,18 @@ check("Rick's shut-down still reachable", shut > 0, `${shut}/5000`);
   check('stop-motion: every beat loop names a real motif (' + n + ' beats use one)' + (bad.length ? ' bad: ' + bad.join(',') : ''), n > 0 && bad.length === 0);
 }
 
+// ── A feeling someone gives you: why, who from, and waiting its turn ──
+{
+  const NAMES = /\b(anger|angry|fear|afraid|sad|sadness|happy|anxiety|anxious|disgust|surprise|trust)\b/i;
+  for (const npc of Object.keys(GIFTS)) {
+    const nodes = Object.values(JSON.parse(fs.readFileSync(`src/chapters/lake-ulysses/content/${npc.toLowerCase()}.json`, 'utf8')).nodes);
+    const sides = [...new Set(nodes.flatMap((n) => n.bid ?? []))];
+    check(`${npc}: a line for every way you can turn toward them, naming no feeling`, sides.length > 0 && sides.every((s) => GIFT_LINES[npc]?.[s] && !NAMES.test(giftLine(npc, s))));
+  }
+  check('gift: the tag says who, or both for two', giftTagText(['DEBORAH']) === 'FROM DEBORAH' && giftTagText(['DEBORAH', 'RICK']) === 'DEBORAH + RICK LET YOU IN' && giftTagText([]) === '');
+  check('gift: saves from before the queue still read', waitingFeelings({ pendingFresh: 'Trust' })[0].emotion === 'Trust' && waitingFeelings({ pendingFresh: null }).length === 0 && waitingFeelings({}).length === 0);
+}
+
 // ── Masks, the portrait glitch and the line you earn in a room ──
 {
   const n = { mask: 'Happy', mood: 'Fear' };
@@ -452,13 +458,13 @@ check("Rick's shut-down still reachable", shut > 0, `${shut}/5000`);
     const sounds = [...room.matchAll(/sound: '(\w+)'/g)].map((m) => m[1]);
     check(`${key}: every object has a 9x9 picture for the note`, sounds.length === 3 && sounds.every((s) => TRINKETS[`${key}:${s}`]?.length === 9 && TRINKETS[`${key}:${s}`].every((r) => r.length === 9)));
   }
-  const area = (strips) => strips.reduce((a, [t, b]) => a + (b - t), 0);
-  const ticks = [...Array(400)].map((_, i) => i * 20);
-  check('glitch: the hint is clean except on the beat the line slips on', ticks.every((t) => (stripsFor({ mode: 'hint' }, t).length > 0) === maskShowing(t)));
-  check('glitch: a tear covers a fifth of the picture at most and shifts it 3% at most', ticks.slice(0, 24).every((t) => { const s = stripsFor({ mode: 'settle', since: 0 }, t); return area(s) <= 20 && s.every((x) => Math.abs(x[2]) <= 3); }));
-  check('glitch: settled, nothing is left over the picture', ticks.filter((t) => t >= SETTLE_MS).every((t) => stripsFor({ mode: 'settle', since: 0 }, t).length === 0));
-  check('glitch: after the tear, every strip lines up with the drawing', ['hint', 'crack'].every((mode) => ticks.filter((t) => t >= SETTLE_MS).every((t) => stripsFor({ mode, since: 0 }, t).every((x) => x[2] === 0))));
-  check('glitch: Reduce Effects never moves', ['hint', 'crack', 'settle'].every((mode) => new Set(ticks.map((t) => JSON.stringify(stripsFor({ mode, since: 0 }, t, true)))).size === 1));
+  const ticks = [...Array(1000)].map((_, i) => i * 16);
+  const moved = (st, t) => { const a = bandFor(st, t), b = bandFor(st, t + 16); return a && b ? Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])) : 0; };
+  check('glitch: the hint is clean except on the beat the line slips on', ticks.every((t) => !!bandFor({ mode: 'hint' }, t) === maskShowing(t)));
+  check('glitch: the band drifts, never jumps (under 5% of the picture a frame), and never pops in', ['hint', 'crack', 'settle'].every((mode) => ticks.every((t) => moved({ mode, since: 0 }, t) < 5)) && bandFor({ mode: 'hint' }, 0)[0] === 100);
+  check('glitch: cracked, it opens once and then holds still', ticks.filter((t) => t > 500).every((t) => moved({ mode: 'crack', since: 0 }, t) === 0));
+  check('glitch: settled, the whole picture is the real color', ticks.filter((t) => t >= SETTLE_MS).every((t) => bandFor({ mode: 'settle', since: 0 }, t).join() === '0,100'));
+  check('glitch: Reduce Effects never moves', ['hint', 'crack', 'settle'].every((mode) => new Set(ticks.map((t) => JSON.stringify(bandFor({ mode, since: 0 }, t, true)))).size === 1));
   check('mask beat: on edge shows longer, never always', MASK_BEAT.edgeMs > MASK_BEAT.ms && MASK_BEAT.edgeMs < MASK_BEAT.every);
 }
 

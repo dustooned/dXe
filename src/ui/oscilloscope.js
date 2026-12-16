@@ -193,7 +193,8 @@ export function createOscilloscope(
     const under = getDrama?.()?.under;
     // On edge (the FEELZ check-in, engine/checkIn.js): the real color shows longer.
     // Same beat as the portrait's rolling band (engine/masks.js MASK_BEAT).
-    const blink = under && maskShowing(performance.now(), !!getDrama?.()?.onEdge);
+    // Once it's cracked the real line is out beside it, so this one holds still.
+    const blink = under && !getDrama?.()?.cracked && maskShowing(performance.now(), !!getDrama?.()?.onEdge);
     // Cracked: the real line comes out from behind the one they show, and stays.
     if (under && getDrama?.()?.cracked && npcFlat >= 1) {
       ctx2d.strokeStyle = under;

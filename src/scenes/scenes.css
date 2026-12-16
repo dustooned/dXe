@@ -2897,26 +2897,6 @@
   100% { clip-path: inset(0 0 0 0); }
 }
 
-/* ── A mask, as a bad signal (ui/portraitGlitch.js) ────────────
-   Strips of the same frame in the real color, over the portrait. */
-.dx-portrait__glitch { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.dx-portrait__glitch[hidden],
-.dx-portrait__strip[hidden] { display: none; }
-.dx-portrait__strip { position: absolute; inset: 0; isolation: isolate; background: var(--color-black); }
-.dx-portrait__strip i,
-.dx-portrait__strip b { position: absolute; inset: 0; }
-.dx-portrait__strip i {
-  background: var(--mask-url) center / contain no-repeat;
-  image-rendering: pixelated;
-  filter: grayscale(1) contrast(1.05);
-}
-.dx-portrait__strip b {
-  background: var(--real);
-  -webkit-mask: var(--mask-url) center / contain no-repeat;
-  mask: var(--mask-url) center / contain no-repeat;
-  mix-blend-mode: multiply;
-}
-
 /* What they showed, over what was under it, and why it came off. Lands as
    the picture clears. */
 .dx-mask-off {
@@ -2954,3 +2934,48 @@
 .is-reduced-effects .dx-carried.is-arriving,
 .is-reduced-effects .dx-mask-off { animation: none; }
 .is-reduced-effects .dx-mask-off__shown { animation: none; opacity: 0.4; }
+
+/* ── A feeling someone gave you (ui/feelingGift.js) ────────────
+   The note under their reaction, the piece in flight, the tag on your wheel. */
+.dx-gift-note { display: flex; align-items: center; gap: calc(14 * var(--px)); }
+.dx-gift-note__icon {
+  position: relative;
+  z-index: 30; /* over their portrait as it comes loose */
+  flex: none;
+  width: calc(66 * var(--px)); /* lines up with the mask note above it */
+  display: flex;
+  justify-content: center;
+  color: var(--gift);
+}
+.dx-gift-note__icon svg { display: block; width: calc(30 * var(--px)); height: calc(30 * var(--px)); }
+.dx-gift-note__why {
+  margin: 0;
+  font-size: calc(9 * var(--fs));
+  line-height: 1.6;
+  animation: dx-carried-in 0.5s steps(5, end) calc(var(--after) + 1000ms) both;
+}
+.dx-gift-note.is-landed .dx-gift-note__why { animation: none; }
+.dx-gift-fly { position: absolute; left: 0; top: 0; z-index: 46; pointer-events: none; }
+.dx-gift-fly svg { display: block; width: calc(30 * var(--px)); height: calc(30 * var(--px)); }
+.dx-dartboard { position: relative; }
+.dx-gift-tag {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 2 * var(--px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--px));
+  margin: 0;
+  padding: calc(4 * var(--px)) calc(6 * var(--px));
+  border: calc(2 * var(--px)) solid var(--gift);
+  background: var(--color-black);
+  color: var(--gift);
+  font-size: calc(7 * var(--fs));
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dx-gift-tag svg { display: block; flex: none; width: calc(9 * var(--px)); height: calc(9 * var(--px)); }
+.dx-gift-tag.is-up { top: auto; bottom: calc(100% - 4 * var(--px)); }
+.dx-gift-tag.is-arriving { animation: dx-carried-in 0.4s steps(4, end) 2.9s both; }

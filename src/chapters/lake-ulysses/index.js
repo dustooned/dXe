@@ -237,9 +237,10 @@ const initialRunState = {
   giftedBy: {},
   // Which pace comments IT/SO have already made this run ({ fast, skim }).
   pressureSaid: {},
-  // A feeling unlocked as an encounter ended, waiting to make its entrance
-  // on the next encounter's wheel (dialogScene.js).
-  pendingFresh: null,
+  // Feelings waiting to make their entrance on the wheel, and the one whose
+  // tag is still up, unused ({ emotion, from }; engine/unlocks.js).
+  pendingFresh: [],
+  giftTag: null,
   // { [nodeId]: the line the player said } — IT quotes contradictions back.
   said: {},
   unlocked: [],

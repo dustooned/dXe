@@ -147,9 +147,9 @@ NEXT: (end)
 # 2026-10-11): this call teaches only the app itself (FEELZ, the card, the
 # batteries, the lake). Each round then teaches one thing on its first node
 # (dialogScene.js nodeCoach): Deborah the battle, Rwanda the little screen
-# (the exercise on it and the parting watch-outs were cut from here), Samun
-# the lie trade (moved from here), Rick nothing. Masks are shown here once, on
-# his own face, because the line you earn in Deborah's hallway meets one. The
+# (the exercise on it and the parting watch-outs were cut from here),
+# Samun masks and the lie trade (moved from here), Rick nothing. Masks are taught
+# where they first show up, never here (tried here 2026-12-16, cut: too early). The
 # science of the screen still waits for the first time you call him.
 === OUTRO
 LINE [Guns]: "I give everyone homework. Almost nobody does it. Here's yours anyway. You're good at bracing. This week, ask one person about their day, then wait for the answer. You don't have to fix anything. Just listen."
@@ -162,24 +162,6 @@ LINE [Default]: "Practical stuff. Your battery is what you've got left. The trut
 LINE [Guns]: "Practical stuff. Battery's your magazine. The truth usually spends a round. A lie loads one back. Run it low and FEELZ goes dark to save power. Later, people may hand you new feelings. Aiming with them is always free. But the first time you fire one that's the opposite of one of yours, it costs a round. After that it's broken in. Ask me how I know."
 LINE [Bible]: "Practical stuff. Battery's your grace, what's left to give. The truth usually costs some. A lie puts some back. Run low and FEELZ dims to save power. Later, people may give you new feelings. Holding them up to the light is always free. But the first time you answer with one that's the opposite of one of yours, it costs a little grace. After that it's familiar. Ask me how I know."
 LINE [Crystals]: "Practical stuff. Battery's your charge. The truth usually drains some. A lie tops it up. Run low and FEELZ dims to save power. Later, people may give you new feelings. Touching them on the wheel is always free. But the first time you answer with one that's the opposite of one of yours, it drains a little charge. After that you're attuned. Ask me how I know."
-# Masks, by doing (2026-12-16): his own picture slips, the way theirs will.
-# {mask:} is the face he's making, {feel:} what's under it (on every class's
-# wheel, described, never named). Finding it takes the mask off.
-TRYFEEL [Default]: {mask:Happy}{feel:Anxiety}"One more thing. See my picture slip? That's not your signal. I'm doing my 'fine' face. FEELZ keeps showing you the other one. Catch the color that slips through, then find it on your wheel."
-TRYFEEL [Guns]: {mask:Happy}{feel:Sadness}"One more thing. See my picture slip? That's not your signal. I'm doing my 'fine' face. Think of it as cover. FEELZ keeps showing you what's behind it. Catch the color that slips through, then find it on your wheel."
-TRYFEEL [Bible]: {mask:Happy}{feel:Anxiety}"One more thing. See my picture slip? That's not your signal. I'm doing my 'fine' face. My grandmother called it a church face. FEELZ keeps showing you the other one. Catch the color that slips through, then find it on your wheel."
-TRYFEEL [Crystals]: {mask:Happy}{feel:Anxiety}"One more thing. See my picture slip? That's not your signal. I'm doing my 'fine' face. Mom would say my aura's buffering. FEELZ keeps showing you the other one. Catch the color that slips through, then find it on your wheel."
-TRYNEAR: "That's next door to it. Watch my picture again. I'll hold still. I won't."
-TRYFAR: "That one might be yours. Happens to me all day. Watch my picture again."
-LINE [Default]: "Yep. That's the one. I've been doing the face since eight this morning. People show one thing and carry another. You don't have to call them on it. Feel the one underneath with them, then answer, and the face usually comes down by itself."
-LINE [Guns]: "Yep. That's the one. I've been doing the face since eight this morning. People hold a front and carry something behind it. You don't have to breach. Feel the one underneath with them, then answer, and they usually lower it themselves."
-LINE [Bible]: "Yep. That's the one. I've been doing the face since eight this morning. People bring one face and carry another. You don't have to call them on it. Feel the one underneath with them, then answer, and the face usually comes down by itself. Bear one another's burdens. I looked that one up."
-LINE [Crystals]: "Yep. That's the one. I've been doing the face since eight this morning. People show the surface and carry something inside it. You don't have to crack them open. Feel the one underneath with them, then answer, and the face usually comes down by itself."
-# The line you earn by fixing something in a room (ui/carriedLine.js).
-LINE [Default]: "Also. You'll see where people live before you see them. If something there is off and it bugs you, fix it. FEELZ will hand you a line about it for when you meet. People open up to whoever noticed. I straighten pens in waiting rooms. Nobody has ever noticed. Okay. Phone stuff."
-LINE [Guns]: "Also. You'll see where people live before you see them. If something there is out of order and it bugs you, square it away. FEELZ will hand you a line about it for when you meet. People open up to whoever noticed. I straighten pens in waiting rooms. Nobody has ever noticed. Okay. Phone stuff."
-LINE [Bible]: "Also. You'll see where people live before you see them. If something there isn't right and it bugs you, make it right. FEELZ will hand you a line about it for when you meet. People open up to whoever noticed. I straighten pens in waiting rooms. Nobody has ever noticed. Okay. Phone stuff."
-LINE [Crystals]: "Also. You'll see where people live before you see them. If something there feels off and it bugs you, tend to it. FEELZ will hand you a line about it for when you meet. People open up to whoever noticed. I straighten pens in waiting rooms. Nobody has ever noticed. Okay. Phone stuff."
 # TRYCALL: his own contact pops into the dock and waits for a tap. Calling
 # him while he's on the line echoes his "Hello?" back twice (dialogScene.js).
 TRYCALL [Default]: "That's me at the bottom. Tap it."

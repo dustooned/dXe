@@ -324,6 +324,8 @@ export function createFeelzDartboard({ loadout, unlocked = [], fresh = null, dro
       audio.playFeelzSelectTone(emotion, activeEmotionsOrder, harmonicFunction);
       audio.stopFeelzDrone();
     },
+    // Where a slice's picture is on the page (ui/feelingGift.js flies to it).
+    rectOf(emotion) { return segments[emotion]?.label.getBoundingClientRect() ?? null; },
     wake() { wrapper.classList.remove('is-dormant'); },
     // A contact's read on the other person's mood (engine/contacts.js):
     // glow that slice, lit or not, without selecting it.

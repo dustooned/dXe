@@ -39,14 +39,8 @@
   position: absolute;
   inset: 0;
   background: var(--mood-color, transparent);
-  -webkit-mask-image: var(--mask-url);
-  mask-image: var(--mask-url);
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
+  /* No mask: the art is opaque and the frame behind it is black, and black
+     multiplied by anything is black. */
   /* multiply, not color: white art becomes the mood color in full, grays
      become darker shades of it, and black linework stays black. (`color`
      can't tint pure white at all.) */

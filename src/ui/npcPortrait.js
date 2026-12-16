@@ -77,12 +77,10 @@ export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = nul
     img.className = 'dx-portrait__img dx-portrait__art';
     img.alt = npcName;
     el.appendChild(img);
-    // The color layer wears whatever frame the picture is on, every frame
-    // (talk, wait, react): a mask frozen on frame 0 left the tint floating off
-    // the moving art.
+    // The color: one flat layer multiplied over whatever frame is showing.
     maskLayer = document.createElement('div');
     maskLayer.className = 'dx-portrait__mood';
-    const anim = createCharacterAnimator(img, (url) => el.style.setProperty('--mask-url', `url('${url}')`)); // on el: the glitch strips wear it too
+    const anim = createCharacterAnimator(img);
     const art = (state, emotion) => characterArt(npcName, emotion ? `${state}_${emotion}` : state, { hat: hatNow });
     let mood = null;
     let held = null;       // a named state set by setState
@@ -146,7 +144,6 @@ export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = nul
 
     maskLayer = document.createElement('div');
     maskLayer.className = 'dx-portrait__mood';
-    el.style.setProperty('--mask-url', `url('${portraitUrl}')`);
     el.appendChild(maskLayer);
   } else {
     el.textContent = npcName.charAt(0).toUpperCase();
