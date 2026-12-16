@@ -48,6 +48,16 @@
   pointer-events: none;
 }
 
+/* The bad signal (ui/portraitGlitch.js): only its band is ever drawn here. */
+.dx-portrait__signal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
 .dx-nameplate {
   text-align: center;
   font-size: calc(10 * var(--fs));

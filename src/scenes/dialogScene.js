@@ -558,7 +558,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
       else if (stage === 'reaction') putOnHat(TUTORIAL_HATS.reactions[currentNodeId]);
       else if (stage === 'prompt') putOnHat(TUTORIAL_HATS.nodes[currentNodeId]);
     }
-    const portrait = createNpcPortrait(npc.npc, npc.accentColor, npc.portrait, { hat: npc.reveal ? tutorialHat : null, tint: portraitTint });
+    const portrait = createNpcPortrait(npc.npc, npc.accentColor, npc.portrait, { hat: npc.reveal ? tutorialHat : null, tint: portraitTint, lucidity: () => run.get().lucidity ?? 5 });
     livePortrait = portrait;
     // Close while they speak, back while you choose (faceWanted). A redraw
     // rebuilds the face, so it starts in the state the last one left and, if

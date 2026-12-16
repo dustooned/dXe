@@ -14,15 +14,22 @@
 // Edges (user, 2026-12-16): the glitch is hard-edged, a signal breaking in. What
 // your choices do to the color is feathered: the wash, and the mask coming off.
 //
+// Analog (user, 2026-12-16): inside the band the picture is a bad broadcast. Its
+// rows bend sideways, the color slips off the drawing, there's static in it. How
+// bad is how clearly YOU are seeing (Lucidity, the Wi-Fi: lies fog it, truth
+// clears it), see signalNoise. Fogged, the hidden color is partly lost in grey,
+// and a colorless tear rolls through anyone's picture, mask or not. Feeling it
+// with them tunes it in.
+//
 // Calm on purpose (playtest 2026-12-16: torn strips and hard steps read as
-// flicker): one band, one smooth move at a time, never a jump. It is only ever
-// the color layer that changes: the drawing has nothing over it and nothing
-// moves in it. Reduce Effects: no motion, a still band for hint and crack, a
+// flicker): one band, slow bends, never a jump, and the drawing is clean and
+// untouched outside the band and once it settles. Reduce Effects: no motion, a still band for hint and crack, a
 // straight cut for the rest.
 //
 // Stateless on purpose: dialogScene rebuilds the portrait on every redraw, so
 // what shows is worked out from the clock and `since`, never from this element.
 import { maskShowing, MASK_BEAT } from '../engine/masks.js';
+import { isFogged } from '../engine/contacts.js';
 
 export const SETTLE_MS = 900;
 export const WASH_MS = 900;
@@ -69,10 +76,85 @@ export function washAt(age, reduced = false) {
   return [solid, solid - WASH_FEATHER];
 }
 
+// How bad the signal is, 0..1, from your Lucidity: never quite clean (it's a
+// glitch), steadily worse under 8. Holding what they really feel tunes it in.
+export function signalNoise(lucidity = 5, tuned = false) {
+  const n = 0.12 + 0.88 * Math.max(0, Math.min(1, (8 - lucidity) / 8));
+  return tuned ? n * 0.4 : n;
+}
+// How far a row of the picture is pushed sideways, as a share of its width.
+// `y` is the row, 0..1. Slow sines, so it bends like tape and never jumps.
+export const MAX_BEND = 0.1;
+export function bendAt(y, now, noise) {
+  return MAX_BEND * noise * (0.55 * Math.sin(y * 21 + now * 0.0021) + 0.3 * Math.sin(y * 57 - now * 0.0034) + 0.15 * Math.sin(y * 140 + now * 0.005));
+}
+// Fogged: is the real color lost to grey on this row? About half of them.
+export const rowLost = (y, now) => Math.sin(y * 48 + now * 0.0011) + Math.sin(y * 19 - now * 0.0007) > 0.1;
+// Fogged, anyone's picture: the colorless tear, between the mask's own beats.
+const ROLL = { at: 1900, ms: 1700, height: 10 };
+export function rollFor(now, reduced = false) {
+  const t = (now % MASK_BEAT.every) - ROLL.at - 300;
+  if (reduced || t < 0 || t >= ROLL.ms - 100) return null;
+  const top = 100 - (t / (ROLL.ms - 100)) * (100 + ROLL.height);
+  return [top, top + ROLL.height];
+}
+
 // setTint(paint) is the portrait's own color layer (a CSS background);
 // `el` the portrait, to know when it has left the page. `memory` is whatever the
 // scene keeps between redraws, so a wash carries on in the next element.
-export function createPortraitGlitch(el, setTint, memory = {}) {
+// `lucidity()` is yours right now; without it the signal is plain.
+export function createPortraitGlitch(el, setTint, memory = {}, lucidity = null) {
+  const img = el.querySelector('.dx-portrait__img');
+  const canvas = document.createElement('canvas');
+  canvas.className = 'dx-portrait__signal';
+  canvas.setAttribute('aria-hidden', 'true');
+  el.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  let dirty = false;
+
+  // The rows of `band` (%), redrawn badly over the clean picture. `color` is
+  // what's coming through, or null for a tear that carries nothing.
+  function drawSignal(band, color, own, now, noise, fogged) {
+    if (dirty) { ctx.clearRect(0, 0, canvas.width, canvas.height); dirty = false; }
+    if (!band || !img?.complete || !img.naturalWidth) return;
+    // The art's own pixels, so the bends step like the drawing does.
+    const n = Math.min(256, img.naturalWidth);
+    if (canvas.width !== n) canvas.width = canvas.height = n;
+    const sy = img.naturalHeight / n;
+    const from = Math.max(0, Math.round((band[0] / 100) * n));
+    const to = Math.min(n, Math.round((band[1] / 100) * n));
+    if (to <= from) return;
+    dirty = true;
+    ctx.imageSmoothingEnabled = false;
+    ctx.globalCompositeOperation = 'source-over';
+    const bends = [];
+    for (let y = from; y < to; y++) {
+      const bend = Math.round(bendAt(y / n, now, noise) * n);
+      bends.push(bend);
+      ctx.drawImage(img, 0, y * sy, img.naturalWidth, sy, bend, y, n, 1);
+      // Wrap the row, so the bend never opens a black gap at the side.
+      if (bend) ctx.drawImage(img, 0, y * sy, img.naturalWidth, sy, bend > 0 ? bend - n : bend + n, y, n, 1);
+    }
+    // Static, held for a tenth of a second at a time.
+    const tick = Math.floor(now / 110);
+    const specks = Math.round((to - from) * n * 0.05 * noise * noise);
+    let seed = (tick * 7919 + 13) >>> 0;
+    const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+    for (let i = 0; i < specks; i++) {
+      ctx.fillStyle = rnd() < 0.5 ? '#000' : '#fff';
+      ctx.fillRect(Math.floor(rnd() * n), from + Math.floor(rnd() * (to - from)), 1 + Math.floor(rnd() * 3), 1);
+    }
+    ctx.globalCompositeOperation = 'multiply';
+    for (let y = from; y < to; y++) {
+      // The color drags further than the drawing: it slips off its edges.
+      const slip = color ? bends[y - from] * 2 : 0;
+      const paint = !color ? own : fogged && rowLost(y / n, now) ? '#8a8a92' : color;
+      if (slip) { ctx.fillStyle = own; ctx.fillRect(slip > 0 ? 0 : n + slip, y, Math.abs(slip), 1); }
+      ctx.fillStyle = paint;
+      ctx.fillRect(Math.max(0, slip), y, n - Math.abs(slip), 1);
+    }
+  }
+
   let state = null;
   let raf = null;
   let last = '';
@@ -98,7 +180,19 @@ export function createPortraitGlitch(el, setTint, memory = {}) {
       paint = `linear-gradient(transparent ${at(band[0] - f)}, ${state.real} ${at(band[0])} ${at(band[1])}, transparent ${at(band[1] + f)}), ${under}`;
     }
     if (paint !== last) { last = paint; setTint(paint); }
-    return done || (!state && still);
+
+    const luc = lucidity?.();
+    const fogged = luc !== undefined && isFogged({ lucidity: luc });
+    const roll = !state || state.mode === 'hint' ? fogged && rollFor(now, calm()) : null;
+    const at0 = calm() ? 0 : now; // Reduce Effects: bent, but still
+    if (luc === undefined) drawSignal(null);
+    else if (state?.mode === 'settle') {
+      // It locks as it opens: the bend eases out of the band it had.
+      const left = 1 - Math.min(1, (now - state.since) / (SETTLE_MS * 0.4));
+      drawSignal(state.cracked && !calm() && left > 0 ? EYES : null, state.real, state.shown, at0, signalNoise(luc, true) * left, false);
+    } else if (band) drawSignal(band, state.real, state.shown, at0, signalNoise(luc, state.mode === 'crack'), fogged && state.mode === 'hint');
+    else drawSignal(still && roll ? roll : null, null, memory.to, at0, signalNoise(luc), false);
+    return done || (!state && still && !fogged);
   }
   function tick() {
     raf = null;
