@@ -9,8 +9,10 @@
 //           the picture is simply theirs in the real color
 //
 // And with no mask, the plain change from one feeling to the next: the new color
-// washes up the picture (washAt). Every edge is feathered (playtest 2026-12-16:
-// hard cuts between colors felt stark).
+// washes up the picture (washAt).
+//
+// Edges (user, 2026-12-16): the glitch is hard-edged, a signal breaking in. What
+// your choices do to the color is feathered: the wash, and the mask coming off.
 //
 // Calm on purpose (playtest 2026-12-16: torn strips and hard steps read as
 // flicker): one band, one smooth move at a time, never a jump. It is only ever
@@ -33,11 +35,12 @@ const calm = () => document.documentElement.classList.contains('is-reduced-effec
 const ease = (p) => p * p * (3 - 2 * p);
 const part = (age, ms) => ease(Math.max(0, Math.min(1, age / ms)));
 
-// The soft edge outside a band, %: it grows with the band, so a band that opens
-// from nothing starts as nothing.
-export const featherFor = ([top, bottom]) => Math.min(20, (bottom - top) * 0.6);
+// The soft edge outside a band, %. The glitch (hint, crack) has none; a mask
+// coming off starts from that hard band and softens as it opens.
+export const featherFor = ({ mode, cracked = false }, [top, bottom]) => (
+  mode === 'settle' ? Math.min(20, (bottom - top - (cracked ? EYES[1] - EYES[0] : 0)) * 0.6) : 0);
 
-// Where the real color is solid: [top %, bottom %], feathered outside that, or
+// Where the real color is solid: [top %, bottom %], or
 // null for nowhere. [0, 100] is the whole picture. Exported for the tests.
 export function bandFor({ mode, since = 0, onEdge = false, cracked = false }, now, reduced = false) {
   const mid = (EYES[0] + EYES[1]) / 2;
@@ -54,8 +57,7 @@ export function bandFor({ mode, since = 0, onEdge = false, cracked = false }, no
   if (reduced) return [EYES[0], EYES[0] + 6];
   if (!maskShowing(now, onEdge)) return null;
   const p = (now % MASK_BEAT.every) / (onEdge ? MASK_BEAT.edgeMs : MASK_BEAT.ms);
-  const soft = featherFor([0, DRIFT]);
-  const top = 100 + soft - p * (100 + DRIFT + 2 * soft); // from under the picture to over it: it never pops in
+  const top = 100 - p * (100 + DRIFT); // from under the picture to over it: it never pops in
   return [top, top + DRIFT];
 }
 
@@ -92,7 +94,7 @@ export function createPortraitGlitch(el, setTint, memory = {}) {
     let paint = under;
     if (done) paint = state.real;
     else if (band && band[1] - band[0] >= 0.1) {
-      const f = featherFor(band);
+      const f = featherFor(state, band);
       paint = `linear-gradient(transparent ${at(band[0] - f)}, ${state.real} ${at(band[0])} ${at(band[1])}, transparent ${at(band[1] + f)}), ${under}`;
     }
     if (paint !== last) { last = paint; setTint(paint); }
