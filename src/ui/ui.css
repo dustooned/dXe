@@ -48,6 +48,10 @@
   pointer-events: none;
 }
 
+/* Battery in the red: too tired to take them in (engine/sight.js). */
+.dx-portrait.is-tired-of .dx-portrait__img { filter: grayscale(1) contrast(1.05) brightness(0.66); }
+.dx-portrait.is-tired-of .dx-portrait__signal { filter: brightness(0.66); }
+
 /* The bad signal (ui/portraitGlitch.js): only its band is ever drawn here. */
 .dx-portrait__signal {
   position: absolute;

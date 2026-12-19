@@ -23,6 +23,7 @@ import { createItPopup, resolveItText } from '../ui/itPopup.js';
 import { sharpen } from '../engine/itSharpen.js';
 import { createStatusBar } from '../ui/statusBar.js';
 import { CONTACTS, contactsFor, therapistReachable, voicemailFor, callFor } from '../engine/contacts.js';
+import { sightOf, SIGHT_LINES } from '../engine/sight.js';
 import { createNpcPortrait } from '../ui/npcPortrait.js';
 import { characterArt, hatForContext, TUTORIAL_HATS, tutorialHatForBeat } from '../engine/characters.js';
 import { createFeelzDartboard } from '../ui/feelzDartboard.js';
@@ -300,6 +301,24 @@ export function mount(stageEl, scene, { run, onComplete }) {
     if (readToEnd) skimStreak = 0;
   }
 
+  // Your side of how they look (engine/sight.js): your meters, and the color of
+  // the feeling you're holding, or the last one you held with them.
+  let lastHeld = null;
+  const yourSight = () => {
+    const { lucidity, integrity, stability } = run.get();
+    const held = activeEmotion ?? lastHeld;
+    return { lucidity, integrity, stability, mine: held ? moodHex(held) : null };
+  };
+  // The first time each low meter spoils the picture, the card says why.
+  let sightLine = null;
+  function noteSight() {
+    sightLine = null;
+    const kind = npc.reveal || !guideOn() ? null : sightOf(run.get());
+    const seen = run.get().coachSeen ?? [];
+    if (!kind || seen.includes(`sight_${kind}`) || (kind === 'clock' && !lastHeld)) return;
+    run.set({ coachSeen: [...seen, `sight_${kind}`] });
+    sightLine = SIGHT_LINES[kind];
+  }
   const portraitTint = {}; // the color on their picture, kept across redraws (ui/portraitGlitch.js)
   function easeMoodTo(mood) {
     const to = moodHex(mood);
@@ -371,6 +390,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
     hintedEmotion = null;
     freshFeeling = waitingFeelings(run.get())[0] ?? null;
     giftNoted = false;
+    noteSight();
     // Relaxed by a comforting lie: what they feel now glows on your wheel,
     // the way a friend's read does.
     if (pendingRelax && currentNode()?.mood) hintedEmotion = currentNode().mood;
@@ -558,7 +578,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
       else if (stage === 'reaction') putOnHat(TUTORIAL_HATS.reactions[currentNodeId]);
       else if (stage === 'prompt') putOnHat(TUTORIAL_HATS.nodes[currentNodeId]);
     }
-    const portrait = createNpcPortrait(npc.npc, npc.accentColor, npc.portrait, { hat: npc.reveal ? tutorialHat : null, tint: portraitTint, lucidity: () => run.get().lucidity ?? 5 });
+    const portrait = createNpcPortrait(npc.npc, npc.accentColor, npc.portrait, { hat: npc.reveal ? tutorialHat : null, tint: portraitTint, you: yourSight });
     livePortrait = portrait;
     // Close while they speak, back while you choose (faceWanted). A redraw
     // rebuilds the face, so it starts in the state the last one left and, if
@@ -805,7 +825,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
 
       const card = createSwipeCard({
         // Holding the feeling under their mask: the card says what gave.
-        promptText: !activeEmotion ? 'Pick a feeling first.'
+        promptText: !activeEmotion ? sightLine ?? 'Pick a feeling first.'
           : mask.wearing && activeEmotion === currentNode().mood ? maskLine(npc.npc, currentNode().mask, 'found')
           : 'Swipe to respond.',
         delivery: activeEmotion && deliveryOn(currentNode()) ? deliveryPreview : null,
@@ -854,7 +874,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
           // Touching and switching on the wheel are free. A feeling your class
           // isn't used to costs battery only when you commit to it (the swipe:
           // cardEngine.js resolveCard, loadout.js effortCost).
-          activeEmotion = emotion;
+          activeEmotion = lastHeld = emotion;
           activeEmotionColor = emotionColor(emotion);
           justPicked = true;
           const nodeMood = currentNode().mood;
@@ -1453,7 +1473,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
     const cardText = stageEl.querySelector('.dx-swipe-card__text.is-task');
     if (cardText) {
       cardText.classList.remove('is-task');
-      cardText.textContent = activeEmotion ? 'Swipe to respond.' : 'Pick a feeling first.';
+      cardText.textContent = activeEmotion ? 'Swipe to respond.' : sightLine ?? 'Pick a feeling first.';
     }
     stageEl.querySelector('.dx-guide-ghost')?.remove();
     stageEl.querySelectorAll('.dx-dock__contact.is-coached').forEach((b) => b.classList.remove('is-coached'));

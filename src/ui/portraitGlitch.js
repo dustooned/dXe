@@ -19,7 +19,10 @@
 // bad is how clearly YOU are seeing (Lucidity, the Wi-Fi: lies fog it, truth
 // clears it), see signalNoise. Fogged, the hidden color is partly lost in grey,
 // and a colorless tear rolls through anyone's picture, mask or not. Feeling it
-// with them tunes it in.
+// with them tunes it in. Your other meters spoil it their own way, one at a time
+// (engine/sight.js): clock low, your own feeling's color takes rows of the band
+// and rolls through anyone's picture; battery low, everything is dim and the
+// band is faint and sinks back before it gets up the picture.
 //
 // Calm on purpose (playtest 2026-12-16: torn strips and hard steps read as
 // flicker): one band, slow bends, never a jump, and the drawing is clean and
@@ -29,13 +32,15 @@
 // Stateless on purpose: dialogScene rebuilds the portrait on every redraw, so
 // what shows is worked out from the clock and `since`, never from this element.
 import { maskShowing, MASK_BEAT } from '../engine/masks.js';
-import { isFogged } from '../engine/contacts.js';
+import { FOG_WIFI } from '../engine/contacts.js';
+import { sightOf } from '../engine/sight.js';
 
 export const SETTLE_MS = 900;
 export const WASH_MS = 900;
 const OPEN_MS = 500;
 const EYES = [27, 45];   // where a cracked mask stays open, % from the top
 const DRIFT = 14;        // the drifting band's height, %
+const TIRED_CLIMB = 58;  // how far up it gets when you're worn out, %
 const WASH_FEATHER = 45; // how long the wash's soft edge is, %
 
 const calm = () => document.documentElement.classList.contains('is-reduced-effects');
@@ -49,7 +54,7 @@ export const featherFor = ({ mode, cracked = false }, [top, bottom]) => (
 
 // Where the real color is solid: [top %, bottom %], or
 // null for nowhere. [0, 100] is the whole picture. Exported for the tests.
-export function bandFor({ mode, since = 0, onEdge = false, cracked = false }, now, reduced = false) {
+export function bandFor({ mode, since = 0, onEdge = false, cracked = false, tired = false }, now, reduced = false) {
   const mid = (EYES[0] + EYES[1]) / 2;
   if (mode === 'settle') {
     if (reduced) return [0, 100];
@@ -64,6 +69,7 @@ export function bandFor({ mode, since = 0, onEdge = false, cracked = false }, no
   if (reduced) return [EYES[0], EYES[0] + 6];
   if (!maskShowing(now, onEdge)) return null;
   const p = (now % MASK_BEAT.every) / (onEdge ? MASK_BEAT.edgeMs : MASK_BEAT.ms);
+  if (tired) { const up = 100 - Math.sin(p * Math.PI) * TIRED_CLIMB; return [up, up + DRIFT]; }
   const top = 100 - p * (100 + DRIFT); // from under the picture to over it: it never pops in
   return [top, top + DRIFT];
 }
@@ -102,8 +108,10 @@ export function rollFor(now, reduced = false) {
 // setTint(paint) is the portrait's own color layer (a CSS background);
 // `el` the portrait, to know when it has left the page. `memory` is whatever the
 // scene keeps between redraws, so a wash carries on in the next element.
-// `lucidity()` is yours right now; without it the signal is plain.
-export function createPortraitGlitch(el, setTint, memory = {}, lucidity = null) {
+// `you()` is your own state right now, { lucidity, integrity, stability, mine }
+// (`mine`: the color of the feeling you're holding or last held); without it the
+// signal is plain.
+export function createPortraitGlitch(el, setTint, memory = {}, you = null) {
   const img = el.querySelector('.dx-portrait__img');
   const canvas = document.createElement('canvas');
   canvas.className = 'dx-portrait__signal';
@@ -112,9 +120,17 @@ export function createPortraitGlitch(el, setTint, memory = {}, lucidity = null) 
   const ctx = canvas.getContext('2d');
   let dirty = false;
 
+  // Two colors, part way: canvas fillStyle turns any CSS color into #rrggbb.
+  const hex = (color) => { ctx.fillStyle = '#ffffff'; ctx.fillStyle = color; return ctx.fillStyle; };
+  function blend(a, b, t) {
+    const [x, y] = [hex(a), hex(b)].map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+    return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(',')})`;
+  }
+
   // The rows of `band` (%), redrawn badly over the clean picture. `color` is
-  // what's coming through, or null for a tear that carries nothing.
-  function drawSignal(band, color, own, now, noise, fogged) {
+  // what's coming through, or null for a tear that carries nothing; `over` is what
+  // takes some of its rows (grey when fogged, your own color when the clock slips).
+  function drawSignal(band, color, own, now, noise, over = null) {
     if (dirty) { ctx.clearRect(0, 0, canvas.width, canvas.height); dirty = false; }
     if (!band || !img?.complete || !img.naturalWidth) return;
     // The art's own pixels, so the bends step like the drawing does.
@@ -148,7 +164,7 @@ export function createPortraitGlitch(el, setTint, memory = {}, lucidity = null) 
     for (let y = from; y < to; y++) {
       // The color drags further than the drawing: it slips off its edges.
       const slip = color ? bends[y - from] * 2 : 0;
-      const paint = !color ? own : fogged && rowLost(y / n, now) ? '#8a8a92' : color;
+      const paint = over && rowLost(y / n, now) ? over : color ?? own;
       if (slip) { ctx.fillStyle = own; ctx.fillRect(slip > 0 ? 0 : n + slip, y, Math.abs(slip), 1); }
       ctx.fillStyle = paint;
       ctx.fillRect(Math.max(0, slip), y, n - Math.abs(slip), 1);
@@ -171,28 +187,37 @@ export function createPortraitGlitch(el, setTint, memory = {}, lucidity = null) 
   function draw() {
     const now = performance.now();
     const [under, still] = base(now);
-    const band = state && bandFor(state, now, calm());
+    const me = you?.();
+    const sight = me ? sightOf(me) : null;
+    const hinting = !state || state.mode === 'hint';
+    const tired = sight === 'battery';
+    el.classList.toggle('is-tired-of', tired);
+    const band = state && bandFor(tired && hinting ? { ...state, tired } : state, now, calm());
     const done = state?.mode === 'settle' && band[0] <= 0 && band[1] >= 100;
     let paint = under;
     if (done) paint = state.real;
-    else if (band && band[1] - band[0] >= 0.1) {
+    else if (band && band[1] - band[0] >= 0.1 && !(tired && hinting)) { // faint: the canvas mixes it
       const f = featherFor(state, band);
       paint = `linear-gradient(transparent ${at(band[0] - f)}, ${state.real} ${at(band[0])} ${at(band[1])}, transparent ${at(band[1] + f)}), ${under}`;
     }
     if (paint !== last) { last = paint; setTint(paint); }
 
-    const luc = lucidity?.();
-    const fogged = luc !== undefined && isFogged({ lucidity: luc });
-    const roll = !state || state.mode === 'hint' ? fogged && rollFor(now, calm()) : null;
+    // The worst one only: with another meter lower, the fog stays at its edge.
+    const luc = sight === 'fog' ? me.lucidity : Math.max(FOG_WIFI, me?.lucidity ?? 5);
+    const leak = sight === 'clock' ? me.mine : null;
+    const restless = sight === 'fog' || !!leak;
+    const roll = hinting && restless ? rollFor(now, calm()) : null;
     const at0 = calm() ? 0 : now; // Reduce Effects: bent, but still
-    if (luc === undefined) drawSignal(null);
+    if (!me) drawSignal(null);
     else if (state?.mode === 'settle') {
       // It locks as it opens: the bend eases out of the band it had.
       const left = 1 - Math.min(1, (now - state.since) / (SETTLE_MS * 0.4));
-      drawSignal(state.cracked && !calm() && left > 0 ? EYES : null, state.real, state.shown, at0, signalNoise(luc, true) * left, false);
-    } else if (band) drawSignal(band, state.real, state.shown, at0, signalNoise(luc, state.mode === 'crack'), fogged && state.mode === 'hint');
-    else drawSignal(still && roll ? roll : null, null, memory.to, at0, signalNoise(luc), false);
-    return done || (!state && still && !fogged);
+      drawSignal(state.cracked && !calm() && left > 0 ? EYES : null, state.real, state.shown, at0, signalNoise(luc, true) * left);
+    } else if (band) {
+      const color = tired && hinting ? blend(state.shown, state.real, 0.5) : state.real;
+      drawSignal(band, color, state.shown, at0, signalNoise(luc, !hinting), !hinting ? null : sight === 'fog' ? '#8a8a92' : leak);
+    } else drawSignal(still && roll ? roll : null, null, memory.to, at0, signalNoise(luc), leak);
+    return done || (!state && still && !restless);
   }
   function tick() {
     raf = null;

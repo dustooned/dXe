@@ -16,6 +16,7 @@ import { buildReckoningDeck, resolveReckoningCard } from '../src/engine/reckonin
 import { wearsMask, unmaskCause, maskLine, hasMaskLines, maskShowing, MASK_BEAT } from '../src/engine/masks.js';
 import { bandFor, featherFor, washAt, signalNoise, bendAt, rowLost, rollFor, MAX_BEND, SETTLE_MS, WASH_MS } from '../src/ui/portraitGlitch.js';
 import { GIFTS, GIFT_LINES, giftLine, giftTagText, waitingFeelings } from '../src/engine/unlocks.js';
+import { sightOf, SIGHT_LINES } from '../src/engine/sight.js';
 import { TRINKETS, carriedLineOf } from '../src/ui/carriedLine.js';
 import { hasDelivery, buildDelivery, previewDelivery, previewText, hasAilment, tooTired, WHITE_BUDGET, BAIT_MIN_BARS } from '../src/engine/delivery.js';
 
@@ -469,6 +470,10 @@ check("Rick's shut-down still reachable", shut > 0, `${shut}/5000`);
   check('signal: rows bend, never jump (under 1.5% of the picture a frame, even at the worst)', ticks.every((t) => [0.1, 0.35, 0.7].every((y) => Math.abs(bendAt(y, t, 1)) <= MAX_BEND && Math.abs(bendAt(y, t + 16, 1) - bendAt(y, t, 1)) < 0.015)));
   check('signal: fogged, the color is hard to read but never all gone', ticks.every((t) => { const b = bandFor({ mode: 'hint' }, t); if (!b || b[0] < 5 || b[1] > 95) return true; const rows = [...Array(14)].map((_, i) => (b[0] + i) / 100); const lost = rows.filter((y) => rowLost(y, t)).length; return lost < 14; }));
   check('signal: the fog tear never runs over the mask beat', ticks.every((t) => !(rollFor(t) && bandFor({ mode: 'hint' }, t)) ));
+  check('sight: steady meters spoil nothing; each low one has its own way', sightOf({}) === null && sightOf({ lucidity: 4, integrity: 4, stability: 3 }) === null && sightOf({ lucidity: 3 }) === 'fog' && sightOf({ integrity: 3 }) === 'clock' && sightOf({ stability: 2 }) === 'battery');
+  check('sight: one at a time, the lowest', sightOf({ lucidity: 3, integrity: 1, stability: 2 }) === 'clock' && sightOf({ lucidity: 3, integrity: 3, stability: 0 }) === 'battery');
+  check('sight: every kind has its line', ['fog', 'clock', 'battery'].every((k) => SIGHT_LINES[k]));
+  check('sight: tired, the band sinks back before the top, without jumping or popping in', ticks.every((t) => { const st = { mode: 'hint', tired: true }, b = bandFor(st, t); return !b || (b[0] >= 40 && moved(st, t) < 5); }) && bandFor({ mode: 'hint', tired: true }, 0)[0] === 100 && bandFor({ mode: 'hint', tired: true }, MASK_BEAT.ms - 1)[0] > 99);
   check('glitch: Reduce Effects never moves', ['hint', 'crack', 'settle'].every((mode) => new Set(ticks.map((t) => JSON.stringify(bandFor({ mode, since: 0 }, t, true)))).size === 1));
   check('mask beat: on edge shows longer, never always', MASK_BEAT.edgeMs > MASK_BEAT.ms && MASK_BEAT.edgeMs < MASK_BEAT.every);
 }

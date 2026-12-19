@@ -53,9 +53,9 @@ function moodToColor(mood) {
 export const MOUTH_GRACE_MS = 90;
 //
 // setMask(state) is someone wearing a mask: ui/portraitGlitch.js. `tint` is an
-// object the caller keeps (`lucidity()`: how clearly you see them), so a color still changing carries over a redraw.
+// object the caller keeps (`you()`: your own meters, which decide how well you see them), so a color still changing carries over a redraw.
 
-export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = null, tint = {}, lucidity = null } = {}) {
+export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = null, tint = {}, you = null } = {}) {
   const el = document.createElement('div');
   el.className = 'dx-portrait';
   el.style.setProperty('--accent', accentColor || 'var(--color-white)');
@@ -151,7 +151,7 @@ export function createNpcPortrait(npcName, accentColor, portraitUrl, { hat = nul
   }
 
   const setTint = (color) => maskLayer?.style.setProperty('--mood-color', color);
-  if (maskLayer) glitch = createPortraitGlitch(el, setTint, tint, lucidity);
+  if (maskLayer) glitch = createPortraitGlitch(el, setTint, tint, you);
 
   const nameplate = document.createElement('div');
   nameplate.className = 'dx-nameplate';
