@@ -2978,4 +2978,8 @@
 }
 .dx-gift-tag svg { display: block; flex: none; width: calc(9 * var(--px)); height: calc(9 * var(--px)); }
 .dx-gift-tag.is-up { top: auto; bottom: calc(100% - 4 * var(--px)); }
+/* A call on screen (his "they let you in" call rings on the very card the tag
+   first shows): its words and labels sit where the tag is. The tag steps out
+   until the call is over. */
+.dx-stage:has(.dx-call) .dx-gift-tag { visibility: hidden; }
 .dx-gift-tag.is-arriving { animation: dx-carried-in 0.4s steps(4, end) 2.9s both; }
