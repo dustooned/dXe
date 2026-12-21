@@ -17,6 +17,7 @@ import leitmotifNotes from '../chapters/lake-ulysses/content/leitmotifs.json';
 import {
   MAX_HOPS,
   chordFor,
+  feelingPair,
   fifthsSemitoneOffset,
   noteToFrequency,
   tonicFromPhrase,
@@ -234,6 +235,22 @@ export function playIntervalDemo(kind) {
     osc.onended = () => g.disconnect();
   });
   later(() => duckMusic(false, 0.8), 1800);
+}
+
+// The two of you, heard: once an answer has landed, their feeling and the one
+// you picked ring together, `steps` apart on the wheel (harmony.js
+// feelingPair). Their note is their own key in the octave above the chord's
+// root, moved with the beat as the chord is. The same soft triangle for both
+// at every distance: a tritone is a pull, not a buzzer.
+const PAIR_GAIN = 0.045;
+const PAIR_RING_SEC = 1.8;
+export function playFeelingPair(steps, fn = 'tonic') {
+  ensureContext();
+  const { rootFrequency } = chordFor({ tonicNote: tonicForNpc(activeLeitmotifKey), fn });
+  const pair = feelingPair(steps, rootFrequency * 2);
+  if (!pair) return;
+  strikeVoiceAt(pair.theirs, 'triangle', PAIR_GAIN, 0.02, PAIR_RING_SEC);
+  strikeVoiceAt(pair.yours, 'triangle', PAIR_GAIN, 0.025, PAIR_RING_SEC);
 }
 
 // Read-only handle onto the live master mix — see ensureContext's analyser

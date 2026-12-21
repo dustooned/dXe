@@ -8,6 +8,7 @@ import { KEYS as LOOP_KEYS } from '../src/ui/stopMotion.js';
 import { resolveCard, resolveGatedNode, softStep, restAfter, LIE_FOG } from '../src/engine/cardEngine.js';
 import { getEndingKey, getEpilogueLine } from '../src/engine/endingEngine.js';
 import { CONTACTS, callFor, voicemailFor, therapistReachable, FOG_WIFI } from '../src/engine/contacts.js';
+import { WHEEL_RATIOS, feelingPair } from '../src/shell/harmony.js';
 import { hazeFor } from '../src/engine/lake.js';
 import { moodFor, withClassMoods, effortCost } from '../src/engine/loadout.js';
 import { frameAt, durationOf } from '../src/ui/characterAnimator.js';
@@ -476,6 +477,14 @@ check("Rick's shut-down still reachable", shut > 0, `${shut}/5000`);
   check('sight: tired, the band sinks back before the top, without jumping or popping in', ticks.every((t) => { const st = { mode: 'hint', tired: true }, b = bandFor(st, t); return !b || (b[0] >= 40 && moved(st, t) < 5); }) && bandFor({ mode: 'hint', tired: true }, 0)[0] === 100 && bandFor({ mode: 'hint', tired: true }, MASK_BEAT.ms - 1)[0] > 99);
   check('glitch: Reduce Effects never moves', ['hint', 'crack', 'settle'].every((mode) => new Set(ticks.map((t) => JSON.stringify(bandFor({ mode, since: 0 }, t, true)))).size === 1));
   check('mask beat: on edge shows longer, never always', MASK_BEAT.edgeMs > MASK_BEAT.ms && MASK_BEAT.edgeMs < MASK_BEAT.every);
+}
+
+// Two feelings as two notes: the wheel's distance is the interval.
+{
+  const cents = (s) => { const p = feelingPair(s, 262); return Math.round(1200 * Math.log2(p.yours / p.theirs)); };
+  check('pair: unison, fifth, whole tone, third, tritone', [0, 1, 2, 3, 4].map(cents).join() === '0,702,204,386,583', [0, 1, 2, 3, 4].map(cents).join());
+  check('pair: their note is the root at every distance', WHEEL_RATIOS.every((_, s) => feelingPair(s, 262).theirs === 262));
+  check('pair: unknown feeling, no sound', feelingPair(null, 262) === null);
 }
 
 console.log(failed ? `\n${failed} failed, ${passed} passed` : `\nall ${passed} passed`);

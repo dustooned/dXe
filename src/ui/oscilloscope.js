@@ -34,6 +34,7 @@
 // competing for the same line. First use: confrontation cutscenes'
 // otherwise-empty background (scenes/cutsceneScene.js).
 import { getAnalyser, getDissonance } from '../shell/audio.js';
+import { WHEEL_RATIOS as RATIOS } from '../shell/harmony.js';
 import { LITE, LITE_FRAME_MS } from '../shell/perf.js';
 import { maskShowing } from '../engine/masks.js';
 
@@ -83,9 +84,6 @@ const HISTORY_MAX = 10;
 //    settles. Closeness decides how still it holds: drifting when you're far
 //    apart, locked when you're close, a perfect circle at full trust.
 const WHEEL = ['Happy', 'Trust', 'Fear', 'Surprise', 'Sadness', 'Disgust', 'Anger', 'Anxiety'];
-// The tritone is drawn as 7:5 (the just tritone, 583 cents): close to the
-// equal-tempered one, and few enough loops to read as a shape, not a fill.
-const RATIOS = [[1, 1], [2, 3], [8, 9], [4, 5], [5, 7]];
 export function wheelSteps(a, b) {
   const i = WHEEL.indexOf(a);
   const j = WHEEL.indexOf(b);

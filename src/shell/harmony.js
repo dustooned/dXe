@@ -124,6 +124,20 @@ export function chordFor({ tonicNote, fn = 'tonic', resolution = 0, voiceCount =
   return { rootFrequency, voices, hops, dissonance };
 }
 
+// Two feelings as two notes, by how many steps apart they sit on the FEELZ
+// wheel (0 the same .. 4 opposites): unison, fifth, whole tone, major third,
+// tritone. Just ratios, theirs : yours. The scope draws its figure from this
+// same table (ui/oscilloscope.js), so the shape and the sound always agree.
+// The tritone is 7:5 (583 cents): close to the equal-tempered one, and few
+// enough loops to read as a shape, not a fill.
+export const WHEEL_RATIOS = [[1, 1], [2, 3], [8, 9], [4, 5], [5, 7]];
+
+// `root` is their note, in Hz. Null when either feeling is unknown.
+export function feelingPair(steps, root) {
+  const ratio = WHEEL_RATIOS[steps];
+  return ratio ? { theirs: root, yours: root * (ratio[1] / ratio[0]) } : null;
+}
+
 // The pitch class a phrase is actually centred on, by total sounding time —
 // the note the melody spends the most of itself on. Lets an NPC's harmonic
 // root come from the melody a composer already wrote rather than being a

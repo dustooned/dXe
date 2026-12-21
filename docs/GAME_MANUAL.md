@@ -374,6 +374,7 @@ A heart-monitor band runs across the portrait. Their line sits on top, yours und
 
 - **Correlation needle (left):** from − (pulling against each other) through 0 (unrelated) to + (moving as one). It leans by how your feeling sits against theirs, and wanders less the closer you are; full trust with their feeling pins it at +.
 - **Vectorscope (right):** your signal plotted against theirs, a Lissajous figure. The shape is the ratio between your feeling and the one they're really in (not a mask: the line can lie, the shape can't), on Plutchik's wheel (the FEELZ wheel's own order): the same feeling is a circle (1:1), a neighbor a knot (2:3), two apart a weave (8:9), three apart a denser loop (4:5), opposites a tangle that never settles (7:5, the tritone). How still it holds is closeness: drifting when far apart, locked when close, a still glowing circle at full trust. No feeling held, or shut out: a flat line.
+- **The two notes:** just after an answer lands, their real feeling and the one you picked ring quietly together, at the same ratio the vectorscope draws: one shared note, a fifth, a whole tone, a third, or a tritone. Only heard when the vectorscope can be read (not before it's taught, shut out, or on low battery).
 
 **Masks** show one color on their portrait and line, and the real one slips through both about every two seconds; only the real one syncs, and the vectorscope answers to it.
 

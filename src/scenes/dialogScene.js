@@ -489,6 +489,25 @@ export function mount(stageEl, scene, { run, onComplete }) {
     // The lake answers too: a splash pitched by its current quality, once
     // the gauge is on screen (audio.js's playLakeSplash).
     if (isRevealed('debt')) audio.playLakeSplash(run.get().truthDebt);
+    ringFeelings();
+  }
+
+  // Their feeling and yours, struck together after the other sounds of the
+  // landing (and after the mask's own tone, if it came off). It says what the
+  // little screen shows, so it's only heard when that screen can be read: not
+  // before it has been taught, nor shut out, nor on low battery.
+  const PAIR_DELAY_MS = 900;
+  function ringFeelings() {
+    const nodeId = currentNodeId;
+    const steps = wheelSteps(reactionEmotion, currentNode()?.mood);
+    if (steps === null || lowBattery() || scopeNotYet() || !isRevealed('instruments')) return;
+    if (/(_shut_down|_closed|_hard)$/.test(nodeId ?? '')) return;
+    const fn = harmonicFunction();
+    later(() => {
+      // Tapped on already, or left: the moment has passed.
+      if (stage !== 'reaction' || currentNodeId !== nodeId || !livePortrait?.el.isConnected) return;
+      audio.playFeelingPair(steps, fn);
+    }, mask.off ? SETTLE_MS + 900 : PAIR_DELAY_MS);
   }
 
   function render() {
