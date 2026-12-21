@@ -5,7 +5,7 @@
   "bpm": 67,
   "beatsPerBar": 4,
   "tonic": "C",
-  "volume": 0.12,
+  "volume": 0.4,
   "stages": [
     { "id": "guarded", "file": "deborah_1_guarded.ogg", "bars": 8 },
     { "id": "circling", "file": "deborah_2_circling.ogg", "bars": 8 },
