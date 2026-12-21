@@ -156,6 +156,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
   // The kind of reaction their face plays when your answer lands (portrait.react).
   let pendingReact = null;
   let livePortrait = null;
+  let avatarArrives = false; // set by the mind dive: the next portrait drawn arrives
   // The Therapist's hat in his tutorial (engine/characters.js TUTORIAL_HATS): bare to start.
   let tutorialHat = null;
   const putOnHat = (hat) => { if (hat === undefined) return; tutorialHat = hat; livePortrait?.setHat(hat); };
@@ -615,6 +616,8 @@ export function mount(stageEl, scene, { run, onComplete }) {
       });
     }
     shownBig = wantBig;
+    // Just out of their mind: their avatar arrives on the battle page (once).
+    if (avatarArrives) { avatarArrives = false; portrait.el.classList.add('is-arriving'); portrait.nameplate.classList.add('is-arriving'); }
     content.appendChild(portrait.el);
     content.appendChild(portrait.nameplate);
     // render() rebuilds the portrait from scratch every call, so syncing here
@@ -2736,7 +2739,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
   if (npc.reveal || met.includes(npc.npc) || loadSettings().reduceEffects) begin();
   else {
     run.set({ mindsEntered: [...met, npc.npc] });
-    mindDive = createMindDive(stageEl, npc, { onDone: begin });
+    mindDive = createMindDive(stageEl, npc, { onDone: () => { avatarArrives = true; begin(); }, bust: scene.bust });
   }
 
   return function unmount() {

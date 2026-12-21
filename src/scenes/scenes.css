@@ -2159,6 +2159,10 @@
   animation: dx-speaking 0.8s ease-in-out infinite alternate;
 }
 .dx-call__avatar.is-speaking { --accent: var(--contact, #fff); }
+/* Just out of their mind (ui.css .is-arriving): fade in while already talking. */
+.dx-portrait.is-arriving.is-speaking {
+  animation: dx-avatar-arrive 0.7s ease-out both, dx-speaking 0.8s ease-in-out infinite alternate;
+}
 @keyframes dx-speaking {
   from { filter: brightness(1); }
   to { filter: brightness(1.35); }
