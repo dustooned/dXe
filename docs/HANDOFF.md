@@ -412,10 +412,8 @@ been added, so the chapter now matches `DX Bible.md`'s full 4-NPC,
   on top of the confrontation chord for a short tutorial beat that didn't
   need it — removed from `LEITMOTIFS` (`shell/audio.js`) so it only plays
   during the questionnaire now. See `STAT_MATH.md`'s "Per-NPC leitmotif".
-- `ann_01.mp3` (1.2MB) — **not a distinct asset**: byte-identical to
-  `lk_01.mp3` (same MD5). It's an accidental duplicate, not sourced
-  content awaiting a scene. Deleting it is a free 1.2MB off the deploy;
-  if a second ambient track is wanted, it still needs to be sourced.
+- `funky_lantern.mp3` — the pastor's TV in the feed (`shell/feedMusic.js`).
+  The old `ann_01.mp3` (a duplicate of `lk_01.mp3`) has been deleted.
 
 **Shared audio** (`public/assets/shared/audio/`):
 - `snd_inkflo_logo.mp3` (160KB) — logo sting, plays during preloader.
@@ -441,44 +439,44 @@ been added, so the chapter now matches `DX Bible.md`'s full 4-NPC,
   systems could be built and played before real art. Replace them and delete
   the script when real art lands.
 
-**NPC portraits** are still colored initials (`ui/npcPortrait.js`) — no character art yet for dialog scenes.
+**NPC portraits** (`public/assets/lake-ulysses/characters/<npc>/`) — real art for the
+Therapist, Deborah, Rwanda and Gabriel, partial for Rick and Samun. See Known gaps.
+
+**Novel plates** (`public/assets/lake-ulysses/plates/<npc>/`) — Deborah and Samun.
 
 ## Known gaps (not bugs, just not done)
 
-- NPC portrait art — dialog scenes use colored-initial placeholders.
-  `ui/npcPortrait.js` now has an image slot (an NPC's content JSON can carry
-  a `portrait` path, authored via a manuscript's `PORTRAIT:` line) — the
-  placeholder is only a fallback for when that's unset, so real art can
-  drop in with no further code changes. No art exists yet.
-- Placeholder audio — the confrontation chord and hit sounds are oscillator
-  tones in `shell/audio.js`; no real instrumental stems yet. The emotion
-  *drones* are gone: each loaded feeling is now a voice in a struck
-  polychord built on the NPC's own tonic, moving toward unison or the
-  tritone as the encounter resolves (`shell/harmony.js`, and STAT_MATH.md's
-  "Confrontation polychord"). `EMOTION_WAVEFORMS` covers all 8 Plutchik
-  emotions; only the player's *loaded* 3 get voices, since `dialogScene`
-  passes `emotionsForClass()` into `strikeChord`/`strikeEmotionVoice`.
-  Still placeholder timbre — four bare oscillator waveforms — but it's a
-  real harmonic system now rather than eight unrelated fixed pitches.
-- `public/assets/lake-ulysses/audio/ann_01.mp3` — byte-identical duplicate
-  of `lk_01.mp3`, 1.2MB shipped for nothing. Kept deliberately for now.
-- `loadoutScene.js` and the unread `firstPlayScene` registry field were
-  removed from the build; both are preserved verbatim in `ATTIC.md` with
-  restore instructions.
-- Cutscenes have real content (opening quote, Bob Baiter, Prologue). The
-  four mini-games and the four confrontations are **entirely placeholder** —
-  generated vector art, and prose written to exercise the class-variation and
-  opener-branching paths rather than to be read. They are the largest block of
-  placeholder content in the project and the most obvious thing to replace.
-- ~~Per-node `feelzOptions`~~ — removed. The field predated the class
-  system, was read by nothing, and carried no information (all 22 nodes
-  had the identical `[Anger, Fear, Anticipation]`). Wiring it as authored
-  would have soft-locked Bible and Crystals players, whose class emotions
-  aren't in that list — there'd have been nothing selectable. The class
-  loadout is now the only thing deciding which 3 emotions are available,
-  in the code and in the docs. If per-node narrowing is ever wanted, it
-  needs to be a new opt-in field that intersects with the class set and
-  falls back when the intersection is empty.
+_Updated 2026-12-20._ The code is done; what's left is mostly art. The full
+list, with sizes and status per file, is `docs/ASSET_BIBLE.html` (regenerate
+with `npm run asset-bible`).
+
+- **Character art is partial.** `ui/npcPortrait.js` plays real art when it
+  exists and falls back to colored initials when it doesn't.
+  - Done: the Therapist (full set), Deborah (idle / open / squint / talk),
+    Rwanda (idle / squint / talk), Pastor Gabriel (one GIF).
+  - Partial: Rick (talk only), Samun (idle only; talk falls back to idle).
+  - Still missing: reaction faces for most NPCs, and the confrontation busts
+    (`npc_{deborah,rwanda,samun,rick}.svg` are generated placeholders).
+- **Novel plates** exist for Deborah and Samun only (`plates/`). Rwanda and
+  Rick have none yet.
+- **Mini-game rooms are still placeholder.** Backgrounds, objects and close-ups
+  are generated SVGs from `scripts/make-placeholder-room.mjs`. The one
+  exception is the hallway diploma (`hallway_diploma.gif` plus its `_cursed`
+  variant). Replace each SVG with drawn art at the same name; the asset bible
+  counts a drawn `.gif/.png/.webp` as done. Delete the script once every room
+  is drawn.
+- **Music: the artist's own songs only.** No made-up synth melodies.
+  - Rwanda: her FL arrangement (`content/arrangements/`, `shell/encounterMusic.js`).
+  - Samun and Rick: `lk_01.mp3` for now, until their songs exist.
+  - Deborah: still the oscillator leitmotif fallback in `shell/audio.js`.
+  - The confrontation polychord and hit sounds are still bare oscillator
+    tones (`shell/harmony.js`). It's a real harmonic system with placeholder
+    timbre.
+- **Mini-game and confrontation prose** was written to exercise the branching
+  paths, not to be read. The co-writer's pass (see `CLAUDE.md` and
+  `writer-handoff/`) is the place to fix it.
+- `loadoutScene.js` and the unread `firstPlayScene` field were removed from
+  the build. Both are kept verbatim in `docs/ATTIC.md` with restore steps.
 
 ## What's next
 
