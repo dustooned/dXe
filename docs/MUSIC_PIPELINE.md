@@ -23,6 +23,48 @@ as audio.
 
 ---
 
+## Song list (Chapter 1)
+
+Saved 2026-12-21. Moods and tempos are starting points, not rules.
+
+**Character songs, first.** Each person has one melody in two songs: in battle
+it wears armor, in the confession it comes off.
+
+| Who | Battle theme | Confession theme (their story) |
+|---|---|---|
+| **Deborah** | A hymn that's too polite, worry under it. ~85 BPM | *The phone, face-down.* Sparse bells or piano, a note that rings unanswered |
+| **Rwanda** | Exists: `EXP_049_`, 100 BPM. Needs exporting as stems | *The portrait.* Her melody, slow and unpolished |
+| **Samun** | Bouncy, joking, a loop that can't sit still. ~120 BPM | *The kitchen floor.* The same bounce as a broken music box |
+| **Rick** | Low, heavy, blunt, lots of space. ~75 BPM | *The lake.* Almost nothing, far-off singing |
+
+**The finale.** Pastor Gabriel (the reckoning; bells only today), Endings (one
+song, clean to rotten across the four; none today), Morning after (the last
+feed; borrows `lk_01` today).
+
+**Already covered:** title, the lake (`lk_01`), Funky Lantern, the waiting room.
+
+**The player's state bends the song live** (planned; only the underwater effect
+exists). No extra versions to write, and never a verdict on an answer.
+
+| State | What you'd hear |
+|---|---|
+| Low battery (Stability) | Slower, sagging, a dying tape |
+| Weak Wi-Fi (Lucidity) | Thin, radio-like, dropouts |
+| Clock slipping (Integrity) | Echoes land late |
+| Few bars (Trust) | The melody far away; closer as they trust you |
+| Lies piling up | Everything underwater (built: `setHaze`) |
+
+Instruments build with the depth of the conversation, whatever you answer.
+
+**Exports.** Battle: matching 8 or 16 bar loops of drums, bass, melody and
+tension, plus an optional secret layer. Confession: one sparse 60-90 second
+loop, struck and ringing rather than droning, because people are reading. The
+first line of a story stays silent; the theme creeps in after it.
+
+**Where to make them:** `E:\2026\Music\dXe` (its README says how).
+
+---
+
 ## 2. Battle music: the stem pipeline (decided, not built yet)
 
 ### What you export, per NPC
