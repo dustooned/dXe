@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { createClock, rampBpm } from '../src/engine/arrangementClock.js';
 import { createTempoDirector } from '../src/engine/tempoDirector.js';
+import { barSeconds, nextBarTime, loopOffset, stageFor, secretWanted } from '../src/engine/stemClock.js';
 
 const data0 = JSON.parse(readFileSync(new URL('../src/chapters/lake-ulysses/content/arrangements/rwanda.json', import.meta.url), 'utf8'));
 
@@ -172,6 +173,23 @@ function run(clock, seconds, { step = 0.025, horizon = 0.12, at } = {}) {
   clock.pump(0, 0.12, (e) => ev.push(e));
   clock.pump(30, 0.12, (e) => ev.push(e));
   check('after a long stall the clock resumes near "now"', ev.every((e) => e.when < 31) && ev.filter((e) => e.when > 5).length < 12, `${ev.length} events`);
+}
+
+// ── Stem music (engine/stemClock.js) ────────────────────────────────────────
+{
+  const bar = barSeconds(67);
+  check('a 67 BPM bar is 3.58 s', near(bar, 240 / 67));
+  const deb = JSON.parse(readFileSync(new URL('../src/chapters/lake-ulysses/content/stems/deborah.json', import.meta.url), 'utf8'));
+  check('Deborah has four stages and a secret layer', deb.stages.length === 4 && !!deb.secret?.file);
+  const t0 = 10;
+  check('a stage change waits for the next bar line', near(nextBarTime(t0, t0 + 1, bar), t0 + bar));
+  check('a change right at a bar line still gets scheduling time', near(nextBarTime(t0, t0 + bar - 0.01, bar), t0 + 2 * bar));
+  check('before the loops start, changes land on their start', near(nextBarTime(t0, t0 - 0.5, bar), t0));
+  check('bar lines stay exact after many loops', near(loopOffset(t0, nextBarTime(t0, t0 + 1000, bar), 8 * bar) % bar, 0, 1e-6) || near(loopOffset(t0, nextBarTime(t0, t0 + 1000, bar), 8 * bar) % bar, bar, 1e-6));
+  check('loop position wraps at 8 bars', near(loopOffset(t0, t0 + 8 * bar + 1, 8 * bar), 1));
+  check('stages: start at 1, one per answer, hold at the last', [0, 1, 2, 3, 9].map((a) => stageFor(a, 4)).join() === '0,1,2,3,3');
+  check('secret joins at 0.6', secretWanted(false, 0.6, 0.6, 0.15) && !secretWanted(false, 0.59, 0.6, 0.15));
+  check('secret stays through a small dip, leaves on a big one', secretWanted(true, 0.5, 0.6, 0.15) && !secretWanted(true, 0.44, 0.6, 0.15));
 }
 
 console.log(failed ? `\n${failed} FAILED` : '\nall passed');

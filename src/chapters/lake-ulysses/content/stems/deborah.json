@@ -1,0 +1,16 @@
+{
+  "id": "deborah",
+  "source": "E:/2026/Music/dXe/Music/Deborah/Battle/Session/Deborah_Battle_Full.scraft",
+  "dir": "/assets/lake-ulysses/music/deborah/",
+  "bpm": 67,
+  "beatsPerBar": 4,
+  "tonic": "C",
+  "volume": 0.12,
+  "stages": [
+    { "id": "guarded", "file": "deborah_1_guarded.ogg", "bars": 8 },
+    { "id": "circling", "file": "deborah_2_circling.ogg", "bars": 8 },
+    { "id": "engaged", "file": "deborah_3_engaged.ogg", "bars": 8 },
+    { "id": "cracking", "file": "deborah_4_cracking.ogg", "bars": 8 }
+  ],
+  "secret": { "file": "deborah_secret.ogg", "joinsAt": 0.6, "hysteresis": 0.15, "fadeSec": 2 }
+}

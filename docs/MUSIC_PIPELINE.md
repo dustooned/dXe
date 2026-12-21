@@ -65,7 +65,7 @@ first line of a story stays silent; the theme creeps in after it.
 
 ---
 
-## 2. Battle music: the stem pipeline (decided, not built yet)
+## 2. Battle music: the stem pipeline (built; Deborah uses it)
 
 ### What you export, per NPC
 
@@ -140,6 +140,17 @@ the player is built):
 ---
 
 ## 3. What exists today (until stems replace it)
+
+- **Deborah:** stems. Her four stage loops and secret layer are in
+  `public/assets/lake-ulysses/music/deborah/`, her settings in
+  `src/chapters/lake-ulysses/content/stems/deborah.json`, played by
+  `shell/stemMusic.js` (bar math in `engine/stemClock.js`, tested by
+  `npm run test:music`). One answer moves one stage on; the next loop comes in
+  on the next bar line where the song already is. Stems win over an
+  arrangement or a leitmotif for the same NPC (`shell/encounterMusic.js`).
+  How the loops were made: `E:\2026\Music\dXe` (README). Settings live with
+  the chapter's content (not beside the audio), so the game picks a set up by
+  just adding the file. No `nudge` yet.
 
 - **Rwanda:** her FL project is read directly (`scripts/lib/flp.mjs`,
   `npm run build:arrangement`) into `content/arrangements/rwanda.json`, and

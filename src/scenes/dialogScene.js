@@ -2724,7 +2724,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
   function begin() {
     mindDive = null;
     // A baked arrangement carries the battle if the NPC has one; otherwise the leitmotif.
-    if (encounterMusic.engage(npc.npc)) audio.beginEncounter(npc.npc, encounterMusic.current()?.player.data.tonic);
+    if (encounterMusic.engage(npc.npc)) audio.beginEncounter(npc.npc, encounterMusic.tonic());
     else audio.startLeitmotif(npc.npc);
     enterNode();
   }
