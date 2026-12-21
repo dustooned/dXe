@@ -33,7 +33,7 @@ it wears armor, in the confession it comes off.
 | Who | Battle theme | Confession theme (their story) |
 |---|---|---|
 | **Deborah** | A hymn that's too polite, worry under it. ~85 BPM | *The phone, face-down.* Sparse bells or piano, a note that rings unanswered |
-| **Rwanda** | Exists: `EXP_049_`, 100 BPM. Needs exporting as stems | *The portrait.* Her melody, slow and unpolished |
+| **Rwanda** | Done: reworked from `EXP_049_`, 100 BPM, four stage loops in `content/stems/rwanda.json` (no secret layer yet) | *The portrait.* Her melody, slow and unpolished |
 | **Samun** | Bouncy, joking, a loop that can't sit still. ~120 BPM | *The kitchen floor.* The same bounce as a broken music box |
 | **Rick** | Low, heavy, blunt, lots of space. ~75 BPM | *The lake.* Almost nothing, far-off singing |
 

@@ -2,7 +2,7 @@
 // Checks the battle-tempo rules (src/engine/tempoDirector.js) and the
 // arrangement clock (src/engine/arrangementClock.js) with a fake audio clock.
 // Run: node scripts/test-music.mjs
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { createClock, rampBpm } from '../src/engine/arrangementClock.js';
 import { createTempoDirector } from '../src/engine/tempoDirector.js';
 import { barSeconds, nextBarTime, loopOffset, stageFor, secretWanted } from '../src/engine/stemClock.js';
@@ -190,6 +190,9 @@ function run(clock, seconds, { step = 0.025, horizon = 0.12, at } = {}) {
   check('stages: start at 1, one per answer, hold at the last', [0, 1, 2, 3, 9].map((a) => stageFor(a, 4)).join() === '0,1,2,3,3');
   check('secret joins at 0.6', secretWanted(false, 0.6, 0.6, 0.15) && !secretWanted(false, 0.59, 0.6, 0.15));
   check('secret stays through a small dip, leaves on a big one', secretWanted(true, 0.5, 0.6, 0.15) && !secretWanted(true, 0.44, 0.6, 0.15));
+  const rw = JSON.parse(readFileSync(new URL('../src/chapters/lake-ulysses/content/stems/rwanda.json', import.meta.url), 'utf8'));
+  check('Rwanda has four 8-bar stages at 100 BPM', rw.stages.length === 4 && rw.stages.every((s) => s.bars === 8) && rw.bpm === 100);
+  check('every stem file named in a settings file exists', [deb, rw].every((m) => [...m.stages, ...(m.secret ? [m.secret] : [])].every((s) => existsSync(new URL(`../public${m.dir}${s.file}`, import.meta.url)))));
 }
 
 console.log(failed ? `\n${failed} FAILED` : '\nall passed');

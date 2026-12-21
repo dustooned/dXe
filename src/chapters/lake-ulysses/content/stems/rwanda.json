@@ -1,0 +1,15 @@
+{
+  "id": "rwanda",
+  "source": "E:/2026/Music/dXe/Music/Rwanda/Battle/Session/Rwanda_Battle.scraft",
+  "dir": "/assets/lake-ulysses/music/rwanda/",
+  "bpm": 100,
+  "beatsPerBar": 4,
+  "tonic": "C",
+  "volume": 0.3,
+  "stages": [
+    { "id": "guarded", "file": "rwanda_1_guarded.ogg", "bars": 8 },
+    { "id": "circling", "file": "rwanda_2_circling.ogg", "bars": 8 },
+    { "id": "engaged", "file": "rwanda_3_engaged.ogg", "bars": 8 },
+    { "id": "cracking", "file": "rwanda_4_cracking.ogg", "bars": 8 }
+  ]
+}
