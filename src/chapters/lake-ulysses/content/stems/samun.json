@@ -1,0 +1,15 @@
+{
+  "id": "samun",
+  "source": "E:/2026/Music/dXe/Music/Samun/Battle/Session/Samun_Battle_v9.scraft",
+  "dir": "/assets/lake-ulysses/music/samun/",
+  "bpm": 126,
+  "beatsPerBar": 4,
+  "tonic": "Bb",
+  "volume": 0.3,
+  "stages": [
+    { "id": "guarded", "file": "samun_1_guarded.ogg", "bars": 8 },
+    { "id": "circling", "file": "samun_2_circling.ogg", "bars": 8 },
+    { "id": "engaged", "file": "samun_3_engaged.ogg", "bars": 8 },
+    { "id": "cracking", "file": "samun_4_cracking.ogg", "bars": 8 }
+  ]
+}

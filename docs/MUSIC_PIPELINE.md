@@ -34,7 +34,7 @@ it wears armor, in the confession it comes off.
 |---|---|---|
 | **Deborah** | A hymn that's too polite, worry under it. ~85 BPM | *The phone, face-down.* Sparse bells or piano, a note that rings unanswered |
 | **Rwanda** | Done: reworked from `EXP_049_`, 100 BPM, four stage loops in `content/stems/rwanda.json` (no secret layer yet) | *The portrait.* Her melody, slow and unpolished |
-| **Samun** | Bouncy, joking, a loop that can't sit still. ~120 BPM | *The kitchen floor.* The same bounce as a broken music box |
+| **Samun** | Done: rebuilt from `BigGulpGasPump` (FL `Project_4retro`), 126 BPM, four stage loops in `content/stems/samun.json` (bass alone, then sparse swung drums, stab, lead hint, full). No secret layer yet | *The kitchen floor.* The same bounce as a broken music box |
 | **Rick** | Low, heavy, blunt, lots of space. ~75 BPM | *The lake.* Almost nothing, far-off singing |
 
 **The finale.** Pastor Gabriel (the reckoning; bells only today), Endings (one

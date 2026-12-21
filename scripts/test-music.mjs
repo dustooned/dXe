@@ -192,7 +192,9 @@ function run(clock, seconds, { step = 0.025, horizon = 0.12, at } = {}) {
   check('secret stays through a small dip, leaves on a big one', secretWanted(true, 0.5, 0.6, 0.15) && !secretWanted(true, 0.44, 0.6, 0.15));
   const rw = JSON.parse(readFileSync(new URL('../src/chapters/lake-ulysses/content/stems/rwanda.json', import.meta.url), 'utf8'));
   check('Rwanda has four 8-bar stages at 100 BPM', rw.stages.length === 4 && rw.stages.every((s) => s.bars === 8) && rw.bpm === 100);
-  check('every stem file named in a settings file exists', [deb, rw].every((m) => [...m.stages, ...(m.secret ? [m.secret] : [])].every((s) => existsSync(new URL(`../public${m.dir}${s.file}`, import.meta.url)))));
+  const sm = JSON.parse(readFileSync(new URL('../src/chapters/lake-ulysses/content/stems/samun.json', import.meta.url), 'utf8'));
+  check('Samun has four 8-bar stages at 126 BPM', sm.stages.length === 4 && sm.stages.every((s) => s.bars === 8) && sm.bpm === 126);
+  check('every stem file named in a settings file exists', [deb, rw, sm].every((m) => [...m.stages, ...(m.secret ? [m.secret] : [])].every((s) => existsSync(new URL(`../public${m.dir}${s.file}`, import.meta.url)))));
 }
 
 console.log(failed ? `\n${failed} FAILED` : '\nall passed');
