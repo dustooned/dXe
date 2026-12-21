@@ -1815,3 +1815,45 @@ svg .is-hinted path {
 }
 .dx-runcard__card .dx-lake { align-self: stretch; }
 .dx-runcard__kicker { margin: 0; font-size: calc(7 * var(--fs)); letter-spacing: 0.15em; opacity: 0.6; }
+
+/* Into their mind (ui/mindDive.js): the bust holds, then the camera punches in
+   through the forehead, in hard steps, while square frames rush past. */
+.dx-mind {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-black);
+}
+.dx-portrait.dx-mind__bust {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(240 * var(--px));
+  height: calc(240 * var(--px));
+  margin: calc(-120 * var(--px)) 0 0 calc(-120 * var(--px));
+  font-size: calc(120 * var(--px));
+  transform-origin: 50% 28%;
+  animation: dx-mind-in var(--mind-dive, 0.8s) steps(12, end) var(--mind-hold, 0.45s) both;
+}
+.dx-mind__frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(40 * var(--px));
+  height: calc(40 * var(--px));
+  margin: calc(-73 * var(--px)) 0 0 calc(-20 * var(--px));
+  border: calc(2 * var(--px)) solid var(--accent, var(--color-white));
+  pointer-events: none;
+  opacity: 0;
+  animation: dx-mind-frame 0.4s steps(8, end);
+}
+@keyframes dx-mind-in {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.6); }
+  70% { transform: scale(4.5); }
+  100% { transform: scale(14); }
+}
+@keyframes dx-mind-frame {
+  from { transform: scale(0.5); opacity: 1; }
+  to { transform: scale(22); opacity: 1; }
+}

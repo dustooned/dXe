@@ -35,6 +35,7 @@ import { lakeMarks } from '../engine/firstMarks.js';
 import { wearsMask, unmaskCause, maskLine } from '../engine/masks.js';
 import { iconHtml, placeBody } from '../ui/feelingIcons.js';
 import { SETTLE_MS } from '../ui/portraitGlitch.js';
+import { createMindDive } from '../ui/mindDive.js';
 import { createOscilloscope, wheelSteps } from '../ui/oscilloscope.js';
 import { createSpotlight } from '../ui/spotlight.js';
 import { loadSettings } from '../shell/settings.js';
@@ -2719,13 +2720,27 @@ export function mount(stageEl, scene, { run, onComplete }) {
   const offPause = onPauseChange((paused, forMs) => {
     if (!paused && cardShownAt !== null) cardShownAt += forMs;
   });
-  // A baked arrangement carries the battle if the NPC has one; otherwise the leitmotif.
-  if (encounterMusic.engage(npc.npc)) audio.beginEncounter(npc.npc, encounterMusic.current()?.player.data.tonic);
-  else audio.startLeitmotif(npc.npc);
   audio.preloadTypewriterTick();
-  enterNode();
+  function begin() {
+    mindDive = null;
+    // A baked arrangement carries the battle if the NPC has one; otherwise the leitmotif.
+    if (encounterMusic.engage(npc.npc)) audio.beginEncounter(npc.npc, encounterMusic.current()?.player.data.tonic);
+    else audio.startLeitmotif(npc.npc);
+    enterNode();
+  }
+  // The first time you face them this run, the camera goes in through their
+  // forehead and cuts to the battle (ui/mindDive.js); the confrontation's music
+  // carries under it. Not the Therapist: he's a voice on the phone.
+  let mindDive = null;
+  const met = run.get().mindsEntered ?? [];
+  if (npc.reveal || met.includes(npc.npc) || loadSettings().reduceEffects) begin();
+  else {
+    run.set({ mindsEntered: [...met, npc.npc] });
+    mindDive = createMindDive(stageEl, npc, { onDone: begin });
+  }
 
   return function unmount() {
+    mindDive?.destroy();
     livePortrait?.destroy();
     unmounted = true;
     opfx?.destroy();

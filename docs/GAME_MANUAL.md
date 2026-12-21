@@ -122,6 +122,8 @@ the same note lands after the other options, marked BECAUSE YOU FIXED IT, with
 that object's sound. Using it opens on their first feeling already glowing on
 your wheel, and their mask is already cracked.
 
+**Into their mind.** The first time each run you face Deborah, Rwanda, Samun or Rick, their bust holds for a beat, the camera punches in through the forehead, and it cuts hard to the battle (about 1.3 seconds; a tap skips it). Reduce Effects goes straight to the battle.
+
 **Why every NPC is explore → confront → encounter.** The walk builds
 atmosphere and place before a face ever appears; the confrontation is
 where the player picks *how* they're arriving (guarded, warm, or already

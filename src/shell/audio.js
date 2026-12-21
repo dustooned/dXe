@@ -2400,6 +2400,8 @@ const SFX = {
   bark: (t) => { sfxTone(t, { f0: 330, f1: 170, dur: 0.11, gain: 0.1, lp: 1400 }); sfxTone(t + 0.18, { f0: 360, f1: 180, dur: 0.12, gain: 0.1, lp: 1400 }); },
   whir: (t) => sfxTone(t, { type: 'sawtooth', f0: 70, f1: 170, dur: 0.6, gain: 0.07, lp: 600, attack: 0.08 }),
   bump: (t) => thud(t, 95, 0.2),
+  // Into their mind (ui/mindDive.js): a rush that climbs, then the drop.
+  mindDive: (t) => { sfxNoise(t, { dur: 0.75, f0: 260, f1: 3200, q: 1.2, gain: 0.12, hold: 4, attack: 0.5 }); sfxTone(t, { type: 'sine', f0: 70, f1: 210, dur: 0.75, gain: 0.1, attack: 0.4 }); thud(t + 0.78, 80, 0.2); },
   // People and places
   knock: (t) => { [0, 0.16, 0.32].forEach((dt) => thud(t + dt, 150, 0.15)); },
   street: (t) => sfxNoise(t, { dur: 1.1, filter: 'lowpass', f0: 220, f1: 900, gain: 0.12, hold: 3, attack: 0.4 }),

@@ -202,6 +202,9 @@ const initialRunState = {
   // explained the little screen on a call yet.
   coachSeen: [],
   scopeExplained: false,
+  // Whose minds you've been into: the zoom into their bust plays once each
+  // (ui/mindDive.js).
+  mindsEntered: [],
   // How many of IT/SO's co-conspirator lines this run has used.
   cozySaid: 0,
   ledger: [],
