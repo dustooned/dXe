@@ -6,6 +6,10 @@ import { PALETTES, majorEmotion } from '../src/roam/palettes.js';
 import { kid, SAY, REACT, BODY, TOYS, FRIENDS, join } from '../src/engine/kidVoice.js';
 import { composeSay } from '../src/engine/sayTone.js';
 import { EMOTION_ORDER, emotionsForClass } from '../src/engine/loadout.js';
+import { TITLE_TUNE, TOY_TUNE } from '../src/shell/toyTunes.js';
+import { noteToFrequency } from '../src/shell/harmony.js';
+import { CHAPTERS, chapterStatus, featuredChapter } from '../src/chapters/registry.js';
+import { MODELS } from '../src/roam/models.js';
 import { WORLD } from '../src/chapters/flamingo-express/world.js';
 
 let failed = 0; let passed = 0;
@@ -105,8 +109,8 @@ check('story: the house opens on the narrator', s.talk?.id === 'story:house' && 
 s.endTalk(); s.step({}); check('story: only once', !s.talk);
 s.step({ act: true }); const k1 = s.talk?.lines; s.endTalk(); s.step({ act: true });
 check('keychain: A with nothing near talks to IT and SO, with something new next time', k1?.some((l) => l.who === 'IT') && s.talk.lines !== k1);
-const who = new Set(['NARRATOR', 'THE GIRL', 'IT', 'SO', 'FISH', 'RADIO', 'RABBIT']);
-const spoken = Object.values(WORLD.rooms).flatMap((r) => [r.story, ...r.keychain, ...r.things.flatMap((t) => [t.lines, t.after ?? [], t.joins ?? []])]).flat();
+const who = new Set(['NARRATOR', 'THE GIRL', 'IT', 'SO', 'FISH', 'RADIO', 'RABBIT', 'PHONE']);
+const spoken = Object.values(WORLD.rooms).flatMap((r) => [r.story, ...r.keychain, ...r.things.flatMap((t) => [t.lines, t.after ?? [], t.joins ?? [], t.fix ? [t.fix.hint, t.fix.done, ...t.fix.after] : []])]).flat();
 check('lines: every speaker is known, and it fits the box', spoken.every((l) => who.has(l.who) && l.text.length <= (l.who === 'NARRATOR' ? 130 : 84)), JSON.stringify(spoken.find((l) => !who.has(l.who) || l.text.length > (l.who === 'NARRATOR' ? 130 : 84))));
 for (const [n, t] of Object.entries({ SAY, REACT })) check(`kid voice: ${n} covers every feeling both ways`, EMOTION_ORDER.every((e) => t[e]?.truth && t[e]?.lie));
 check('kid voice: a body line for every feeling', EMOTION_ORDER.every((e) => BODY[e]));
@@ -126,6 +130,31 @@ const fish = JSON.parse(readFileSync(new URL('../src/chapters/flamingo-express/c
 check('palette: the fish is mostly afraid', majorEmotion(fish) === 'Fear');
 check('palette: the most common mood wins', majorEmotion({ nodes: { a: { mood: 'Fear' }, b: { mood: 'Anger' }, c: { mood: 'Anger' } } }) === 'Anger');
 check('palette: all eight feelings, four shades each', EMOTION_ORDER.every((e) => PALETTES[e]?.length === 4));
+
+// Fixing: offered once, remembered, and the fish mentions it.
+const yard = WORLD.rooms.yard.things; const floaty = yard.find((t) => t.id === 'float'); const fishy = yard.find((t) => t.id === 'fish');
+s = createRoam(WORLD);
+const quiet = s.linesOf(fishy).length;
+check('fix: the float can be fixed, the mailbox has nothing wrong', s.canFix(floaty) && !s.canFix(yard.find((t) => t.id === 'mailbox')));
+s.fix(floaty);
+s = createRoam(WORLD, { state: s.snapshot() });
+check('fix: stays fixed, with new words', !s.canFix(floaty) && s.linesOf(floaty)[0] === floaty.fix.after[0]);
+check('fix: the fish saw', s.linesOf(fishy).length === quiet + 1);
+// The models: every thing she can look at has one, built from known shapes.
+check('demo: the fish joining leads to the crash, and she has the phone before the fight', fishy.then === 'crash' && WORLD.rooms.house.things.find((t) => t.id === 'rabbit').lines.some((l) => /phone/.test(l.text)) && fishy.lines.some((l) => l.who === 'PHONE'));
+const lookable = Object.values(WORLD.rooms).flatMap((r) => r.things).filter((t) => !t.battle);
+check('models: every object has a close-up', lookable.every((t) => MODELS[t.art]?.length));
+check('models: every fixable one looks different fixed', lookable.filter((t) => t.fix).every((t) => MODELS[t.art].some((m) => m.when === 'fixed') && MODELS[t.art].some((m) => m.when === 'broken')));
+check('models: shapes and numbers make sense', Object.values(MODELS).flat().every((m) => ['box', 'tube', 'ring', 'gem', 'cone'].includes(m.shape) && m.size.every((n) => n > 0) && m.at.length === 3 && m.shade >= 0 && m.shade <= 1));
+
+// The tunes: both hands the same length, and every note is one we can play.
+for (const [n, t] of Object.entries({ TITLE_TUNE, TOY_TUNE })) {
+  check(`music: ${n} parts line up`, t.parts.every((p) => p.beats === t.beats), t.parts.map((p) => p.beats).join());
+  check(`music: ${n} notes are real`, t.parts.flat().every((x) => noteToFrequency(x.note) > 50));
+}
+// The card.
+check('card: the beta can be played and says BETA', !CHAPTERS['flamingo-express'].soon && chapterStatus('flamingo-express', { chaptersCompleted: [] }, null) === 'BETA');
+check('card: a new player still starts with Chapter 1', featuredChapter({ chaptersCompleted: [] }, null) === 'lake-ulysses');
 
 // The shape of the screen.
 const l = layout();

@@ -27,8 +27,9 @@ const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
 // Swap the four greys on a canvas for `palette`. `darker` drops every pixel
 // that many shades: how these screens faded out.
-export function recolor(g, palette = GREY, darker = 0) {
-  if (palette === GREY && !darker) return;
+// `squash`: the picture isn't in the four greys yet; bring it down to them.
+export function recolor(g, palette = GREY, darker = 0, squash = false) {
+  if (palette === GREY && !darker && !squash) return;
   const { width, height } = g.canvas;
   const img = g.getImageData(0, 0, width, height);
   const to = palette.map(rgb);

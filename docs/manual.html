@@ -135,7 +135,7 @@ mark { background: var(--mark); color: var(--fg); }
 <nav class="sidebar" id="sidebar">
   <div class="brand">
     <h1>Dream Xtreme</h1>
-    <p>Project manual · 23 documents</p>
+    <p>Project manual · 24 documents</p>
   </div>
   <button class="menu-toggle" id="menuToggle" aria-expanded="true">Menu</button>
   <div class="search-wrap">
@@ -166,7 +166,7 @@ mark { background: var(--mark); color: var(--fg); }
       </div><div class="nav-group">
         <h2>Unsorted</h2>
         <p class="nav-blurb">Not yet placed in a group in scripts/build-manual.mjs.</p>
-        <ul><li><a class="nav-doc" href="#doc-phase_11" data-doc="doc-phase_11">PHASE_11</a></li></ul>
+        <ul><li><a class="nav-doc" href="#doc-phase_11" data-doc="doc-phase_11">PHASE_11</a></li><li><a class="nav-doc" href="#doc-roam" data-doc="doc-roam">ROAM</a></li></ul>
       </div></div>
 </nav>
 <main id="main"><article class="doc" id="doc-game_manual" data-title="Game Manual" data-file="GAME_MANUAL.md" hidden>
@@ -234,7 +234,7 @@ check-in answers come back at the very end, set against what actually
 happened (§3, &quot;The ending&quot;). The Therapist (§5) is the human voice behind
 the app.</p>
 <h3 id="doc-game_manual--front-door-title-and-chapters"><a class="anchor" href="#doc-game_manual--front-door-title-and-chapters" aria-label="Link to this section">#</a>Front door: title and chapters</h3>
-<p>Every visit starts on the title: the dithered lake pans behind the DREAM XTREME logo, which arrives split (top half from the left, bottom from the right), slams together and strobes. ENTER: a first-timer goes straight into the story; a returning player goes to chapter select. Each chapter is a banner card with its own panning art; hovering it (mouse) fills the screen with that art in black and white, magnified with a drifting echo, and plays the chapter&#39;s motif, then its ambience crossfades in. Picking a chapter you have played asks SKIP STORY / FROM THE START; on touch, a tap asks &quot;Ready to play?&quot; first. Chapters are numbered, and the one to play next is drawn big; one that isn&#39;t out yet is a dashed COMING SOON slot. A chapter left partway says IN PROGRESS and offers CONTINUE. Finishing a chapter returns to chapter select; quitting returns to the title.</p>
+<p>Every visit starts on the title: the dithered lake pans behind the DREAM XTREME logo, which arrives split (top half from the left, bottom from the right), slams together and strobes. ENTER: a first-timer goes straight into the story; a returning player goes to chapter select. Each chapter is a banner card with its own panning art; hovering it (mouse) fills the screen with that art in black and white, magnified with a drifting echo, and plays the chapter&#39;s motif, then its ambience crossfades in. Picking a chapter you have played asks SKIP STORY / FROM THE START; on touch, a tap asks &quot;Ready to play?&quot; first. Chapters are numbered, and the one to play next is drawn big; one that isn&#39;t out yet is a dashed COMING SOON slot, and an unfinished one you can already play says BETA and opens on a page explaining that. A chapter left partway says IN PROGRESS and offers CONTINUE. Finishing a chapter returns to chapter select; quitting returns to the title.</p>
 <h3 id="doc-game_manual--the-loop-at-chapter-scale"><a class="anchor" href="#doc-game_manual--the-loop-at-chapter-scale" aria-label="Link to this section">#</a>The loop, at chapter scale</h3>
 <p>Chapter 1 has one fixed shape, and every future chapter is expected to
 reuse it:</p>
@@ -1185,6 +1185,7 @@ split, boot sequence), <a class="doc-ref" href="#doc-scene_types" data-doc="doc-
 <p>Two collaborator packs live outside <code>docs/</code>, written for people who don&#39;t
 touch code: <code>writer-handoff/</code> (dialog and prose) and <code>sound-handoff/</code>
 (music, MIDI leitmotifs, audio assets). Send those rather than this file.</p>
+<p><strong>Chapter 2, first slice (2026-12-30):</strong> Flamingo Express opens at <code>#/chapter/flamingo-express</code>; players reach it from its card, marked BETA. See <code>docs/ROAM.md</code>.</p>
 <h2 id="doc-handoff--what-dream-xtreme-is"><a class="anchor" href="#doc-handoff--what-dream-xtreme-is" aria-label="Link to this section">#</a>What Dream Xtreme is</h2>
 <p>An episodic interactive zine hosted as a static site on GitHub Pages.
 Each chapter is a self-contained short story/game played with a swipe,
@@ -1647,7 +1648,7 @@ the build. Both are kept verbatim in <code>docs/ATTIC.md</code> with restore ste
 <h2 id="doc-handoff--what39s-next"><a class="anchor" href="#doc-handoff--what39s-next" aria-label="Link to this section">#</a>What&#39;s next</h2>
 <p><strong>Chapter select and per-chapter saves (2026-12-30).</strong> Groundwork for Chapter 2.</p>
 <ul>
-<li><strong>Registry:</strong> <code>src/chapters/registry.js</code> holds <code>CHAPTERS</code> (moved out of <code>main.js</code>), the card status (NEW / UP NEXT / IN PROGRESS / PLAYED / COMING SOON) and which card is drawn big. <code>soon: true</code> = a slot, not a button; <code>chapter-2</code> is that placeholder until the chapter is decided.</li>
+<li><strong>Registry:</strong> <code>src/chapters/registry.js</code> holds <code>CHAPTERS</code> (moved out of <code>main.js</code>), the card status (NEW / UP NEXT / IN PROGRESS / PLAYED / BETA / COMING SOON) and which card is drawn big. <code>soon: true</code> = a slot, not a button; <code>beta: true</code> = playable, marked BETA.</li>
 <li><strong>Saves (<code>shell/save.js</code>):</strong> endings, last run and checkpoint are per chapter. Chapter 1&#39;s endings stay bare keys (<code>CLEAN_CUT</code>), so old saves and run codes still work; later chapters&#39; are <code>chapter-id:KEY</code>. Use <code>hasEnding</code> / <code>loadLastRun(id)</code> / <code>loadCheckpoint(id)</code>; the title&#39;s CONTINUE uses <code>latestCheckpoint()</code>.</li>
 <li>A finished run exits to chapter select, not the title.</li>
 <li><strong>Still tied to Chapter 1:</strong> the character and plate art folders (<code>engine/characters.js</code>, <code>markerScene.js</code>), the DEBUG page (<code>hud.js</code>), <code>runCode.js</code> NPC initials, the run card and FEELZ record&#39;s LAKE ULYSSES labels.</li>
@@ -2336,7 +2337,8 @@ scene sequencer, or not).</li>
 <li>Add content JSON under <code>src/chapters/&lt;id&gt;/content/</code> if it uses the
 card/dialog schema (see <a class="doc-ref" href="#doc-content_schema" data-doc="doc-content_schema"><code>CONTENT_SCHEMA.md</code></a>).</li>
 <li>Register it in <code>CHAPTERS</code> in <code>src/chapters/registry.js</code> (list order is
-play order and the number on its card). <code>soon: true</code> shows a COMING SOON
+play order and the number on its card). <code>beta: true</code> is playable
+but marked BETA. <code>soon: true</code> shows a COMING SOON
 slot for a chapter that can&#39;t be played yet.</li>
 </ol>
 <p>That&#39;s the whole integration surface.</p>
@@ -10366,13 +10368,170 @@ Item numbers match the review. Ordered by dependency and size, not by review num
 
       <nav class="pager">
         <a href="#doc-attic" data-doc="doc-attic"><span>Previous</span>Attic</a>
+        <a class="next" href="#doc-roam" data-doc="doc-roam"><span>Next</span>ROAM</a>
+      </nav>
+    </article>
+<article class="doc" id="doc-roam" data-title="ROAM" data-file="ROAM.md" hidden>
+      <p class="doc-source">Unsorted · <code>docs/ROAM.md</code></p>
+      
+      <h1 id="doc-roam--walking-around-flamingo-express"><a class="anchor" href="#doc-roam--walking-around-flamingo-express" aria-label="Link to this section">#</a>Walking around (Flamingo Express)</h1>
+<p>The first slice of Chapter 2, playable as a BETA from its card (<code>beta: true</code> in
+<code>src/chapters/registry.js</code>) or at <code>#/chapter/flamingo-express</code>. It opens on a page
+saying it&#39;s unfinished and where the way out is. Nothing in it is saved yet.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Speeds, door timing, screen math</td>
+<td><code>src/roam/config.js</code></td>
+</tr>
+<tr>
+<td>Rules (no DOM; <code>npm run test:roam</code>)</td>
+<td><code>src/roam/roam.js</code></td>
+</tr>
+<tr>
+<td>Palettes: grey, and one per feeling</td>
+<td><code>src/roam/palettes.js</code></td>
+</tr>
+<tr>
+<td>Sprites and tiles, as text</td>
+<td><code>src/roam/art.js</code></td>
+</tr>
+<tr>
+<td>Rooms, things, doors, small talk</td>
+<td><code>src/chapters/flamingo-express/world.js</code></td>
+</tr>
+<tr>
+<td>The fish fight&#39;s words</td>
+<td><code>src/chapters/flamingo-express/manuscript/fish.txt</code></td>
+</tr>
+<tr>
+<td>Opening: bootleg emulator, title; the rabbit&#39;s toys (FEELZ)</td>
+<td><code>emulatorScene.js</code>, <code>titleScene.js</code>, <code>feelzScene.js</code> there</td>
+</tr>
+<tr>
+<td>Kid wording for the battle&#39;s stock lines, IT/SO, the toys, the party</td>
+<td><code>src/engine/kidVoice.js</code></td>
+</tr>
+<tr>
+<td>Close-up models, spin speed, tilt</td>
+<td><code>src/roam/models.js</code> (drawn by <code>closeup.js</code>)</td>
+</tr>
+<tr>
+<td>Music: the tunes, the instruments, the player</td>
+<td><code>src/shell/toyTunes.js</code>, <code>toyVoices.js</code>, <code>toyMusic.js</code></td>
+</tr>
+<tr>
+<td>The chapter card&#39;s art</td>
+<td><code>scripts/make-flamingo-banner.mjs</code></td>
+</tr>
+<tr>
+<td>Drawing, pad, keys, cinema bars</td>
+<td><code>src/scenes/roamScene.js</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Color.</strong> Everything is drawn in four greys. A room with an opponent is
+recolored to their main feeling (the MOOD most of their nodes have), and goes
+grey again once they&#39;ve left with her.</li>
+<li><strong>Size.</strong> 160 pixels across 390 = 2.4375 each, square. Rooms are 10 tiles wide
+and up to 14 tall; the rest is for thumbs. Talking closes black bars in to the
+10x8 screen.</li>
+<li><strong>Timing.</strong> Values marked MEASURED come from the ScrollLab research as quoted
+in the brief. They have <strong>not</strong> been checked against its CSVs.</li>
+<li><strong>Fights</strong> are ordinary <code>dialog</code> scenes. A thing with <code>battle: &#39;&lt;scene id&gt;&#39;</code>
+starts one after its lines, and she comes back to where she stood.</li>
+<li><strong>Party.</strong> The three toys from the rabbit, plus everyone she has fought: each
+joins as a stuffed animal with their main feeling, which goes on her wheel. It
+happens however the fight went. To add one: a 9x9 drawing in <code>FRIENDS</code>, and
+<code>joins</code> lines on the thing in <code>world.js</code>.</li>
+<li><strong>Kid voice.</strong> <code>kid.set()</code> while the chapter is mounted; Chapter 1 never sees it.</li>
+<li><strong>Close-ups.</strong> Looking at a thing shows it in a square frame: a three.js model
+drawn 64 pixels wide, squashed to the area&#39;s four shades. three.js (about 136 kB
+zipped) loads the first time one is needed. Without WebGL2 the sprite is shown.</li>
+<li><strong>Music.</strong> Title: a child&#39;s piano. Walking: the toy box plays once, then Chapter
+1&#39;s lake ambience comes in; the box starts again after a while. Placeholder tunes.</li>
+<li><strong>Fixing.</strong> A thing with <code>fix</code> in <code>world.js</code> can be put right from its close-up,
+like the rooms before a Chapter 1 fight. A line marked <code>ifFixed: &#39;&lt;thing id&gt;&#39;</code>
+is only said if she did.</li>
+<li><strong>The phone.</strong> She carries her father&#39;s old phone; a fight&#39;s FEELZ screen is what it
+shows. The rabbit hands it over, it buzzes before the fight, it&#39;s in the backpack.</li>
+<li><strong>The end of the demo.</strong> Once the fish has joined, the console crashes, fails to
+restart and lands back on the title with nothing remembered.</li>
+</ul>
+<h2 id="doc-roam--changing-things"><a class="anchor" href="#doc-roam--changing-things" aria-label="Link to this section">#</a>Changing things</h2>
+<p>Run <code>npm run dev</code>, edit, save, and it updates. <code>npm run test:roam</code> catches a
+typo in a room, a sprite, a model or a tune.</p>
+<table>
+<thead>
+<tr>
+<th>To change</th>
+<th>Edit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What someone says, or where a thing stands</td>
+<td><code>world.js</code>: the <code>lines</code> and the <code>at(column, row)</code></td>
+</tr>
+<tr>
+<td>A room&#39;s shape</td>
+<td><code>world.js</code>: the <code>map</code>, one letter per tile</td>
+</tr>
+<tr>
+<td>A new thing to look at</td>
+<td>a <code>things</code> entry in <code>world.js</code>, a sprite in <code>art.js</code> (<code>ART</code>), a model in <code>models.js</code></td>
+</tr>
+<tr>
+<td>A 3D model</td>
+<td><code>models.js</code>: each part is a shape, a size, a place and a shade</td>
+</tr>
+<tr>
+<td>How fast models turn, their tilt and chunkiness</td>
+<td><code>models.js</code>: <code>CLOSEUP</code></td>
+</tr>
+<tr>
+<td>A sprite</td>
+<td><code>art.js</code>: one character is one pixel, 0 dark to 3 light</td>
+</tr>
+<tr>
+<td>The white backpack</td>
+<td><code>art.js</code>: <code>backpack()</code> and <code>PACK</code></td>
+</tr>
+<tr>
+<td>A feeling&#39;s colors</td>
+<td><code>palettes.js</code>: four colors, dark to light</td>
+</tr>
+<tr>
+<td>A tune</td>
+<td><code>toyTunes.js</code>: <code>E5:1</code> is a note and its beats</td>
+</tr>
+<tr>
+<td>Kid wording in fights, the animals</td>
+<td><code>kidVoice.js</code></td>
+</tr>
+<tr>
+<td>The crash that ends the demo</td>
+<td><code>crashScene.js</code> (timing, words), <code>src/shell/toyCrash.js</code> (noises). To let the story go on instead, take <code>then: &#39;crash&#39;</code> off the fish in <code>world.js</code></td>
+</tr>
+<tr>
+<td>The beta page, or taking BETA off</td>
+<td><code>betaScene.js</code>; <code>beta: true</code> in <code>registry.js</code> and the <code>beta</code> line in the chapter&#39;s <code>index.js</code></td>
+</tr>
+</tbody></table>
+
+      <nav class="pager">
+        <a href="#doc-phase_11" data-doc="doc-phase_11"><span>Previous</span>PHASE_11</a>
         <span></span>
       </nav>
     </article></main>
 
 <script>
 (function () {
-  var ORDER = ["doc-game_manual","doc-handoff","doc-architecture","doc-scene_types","doc-asset_sizes","doc-character_art","doc-art_guide","doc-asset_guidelines","doc-asset_manifest","doc-script_key","doc-script_format","doc-content_schema","doc-stat_math","doc-music_pipeline","doc-jobs","doc-it_design","doc-gm_build","doc-dx-bible","doc-dx_demo_build_spec","doc-dx-mechanics","doc-dreamxtreme-game-development-demo-doc","doc-attic","doc-phase_11"];
+  var ORDER = ["doc-game_manual","doc-handoff","doc-architecture","doc-scene_types","doc-asset_sizes","doc-character_art","doc-art_guide","doc-asset_guidelines","doc-asset_manifest","doc-script_key","doc-script_format","doc-content_schema","doc-stat_math","doc-music_pipeline","doc-jobs","doc-it_design","doc-gm_build","doc-dx-bible","doc-dx_demo_build_spec","doc-dx-mechanics","doc-dreamxtreme-game-development-demo-doc","doc-attic","doc-phase_11","doc-roam"];
   var docs = ORDER.map(function (id) { return document.getElementById(id); }).filter(Boolean);
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-doc'));
   var search = document.getElementById('search');

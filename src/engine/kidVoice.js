@@ -173,3 +173,18 @@ export const partyToy = ({ emotion, friend }) => (friend ? FRIENDS[friend] : TOY
 export const join = (party, friend, emotion) => (
   party.some((p) => p.friend === friend) ? party : [...party, { emotion, friend }]
 );
+
+// Also in the backpack: what she holds up in a fight (the battle screen is its).
+export const PHONE = {
+  ...toy('DADDY’S OLD PHONE', `
+.#######.
+.#.....#.
+.#.#.#.#.
+.#.....#.
+.#.#.#.#.
+.#..#..#.
+.#.....#.
+.###.###.
+.#######.`),
+  about: 'it can’t call. it still knows faces',
+};

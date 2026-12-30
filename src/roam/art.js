@@ -212,6 +212,25 @@ const RABBIT = `
 .02220000002220.
 .00000....00000.`;
 
+// Daddy's old phone. The FEELZ screen in a fight is this one.
+const PHONE = `
+................
+...0000000000...
+...0333333330...
+...0300000030...
+...0302222030...
+...0302002030...
+...0302222030...
+...0320220230...
+...0302002030...
+...0302222030...
+...0300000030...
+...0333333330...
+...0333003330...
+...0333333330...
+...0000000000...
+................`;
+
 const cache = new Map();
 
 // A sprite as a canvas, `flip` = mirrored left to right.
@@ -232,7 +251,7 @@ function sprite(key, text, flip = false) {
   return c;
 }
 
-const ART = { bed: BED, radio: RADIO, mat: MAT, mailbox: MAILBOX, it: IT, so: SO, rabbit: RABBIT, float: FLOAT, fish: FISH };
+export const ART = { bed: BED, radio: RADIO, mat: MAT, mailbox: MAILBOX, it: IT, so: SO, rabbit: RABBIT, phone: PHONE, float: FLOAT, fish: FISH };
 export const thing = (name) => sprite(name, ART[name]);
 
 // Two frames: stand and step, the step mirrored every other time.
@@ -244,13 +263,57 @@ export function girl(facing, frame = 0) {
   return sprite(`girl:${side ? 'side' : facing}:${stepping}`, body + legs, side ? facing === 'left' : frame === 3);
 }
 
-// A toy (engine/kidVoice.js) in one color.
+// A toy (engine/kidVoice.js) in one color, with a black outline and black
+// filled in behind its eyes and gaps, so it reads on white. 11x11.
 export function toyIcon(toy, color) {
+  const N = toy.rows.length + 2;
   const c = document.createElement('canvas');
-  c.width = 9; c.height = 9;
+  c.width = N; c.height = N;
   const g = c.getContext('2d');
-  g.fillStyle = color;
-  toy.rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === '#') g.fillRect(x, y, 1, 1); }));
+  const solid = (x, y) => toy.rows[y - 1]?.[x - 1] === '#';
+  // Everything you can reach from the corner without crossing the toy is outside.
+  const outside = new Set();
+  const todo = [[0, 0]];
+  while (todo.length) {
+    const [x, y] = todo.pop();
+    const key = y * N + x;
+    if (x < 0 || y < 0 || x >= N || y >= N || solid(x, y) || outside.has(key)) continue;
+    outside.add(key);
+    todo.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+  }
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      const edge = solid(x + 1, y) || solid(x - 1, y) || solid(x, y + 1) || solid(x, y - 1);
+      if (!solid(x, y) && outside.has(y * N + x) && !edge) continue;
+      g.fillStyle = solid(x, y) ? color : GREY[0];
+      g.fillRect(x, y, 1, 1);
+    }
+  }
+  return c;
+}
+
+// Her backpack, white, with everyone stacked in the front: four to a
+// row, room for all eight feelings. More than that and the rows squeeze up.
+export const PACK = { w: 54, h: 49, perRow: 4, left: 5, bottom: 45, room: 24 };
+export function backpack(icons) {
+  const c = document.createElement('canvas');
+  c.width = PACK.w; c.height = PACK.h;
+  const g = c.getContext('2d');
+  const box = (shade, x, y, w, h) => { g.fillStyle = GREY[shade]; g.fillRect(x, y, w, h); };
+  box(3, 20, 0, 14, 2); box(3, 20, 2, 2, 4); box(3, 32, 2, 2, 4);     // the loop to hang it by
+  // A round top, straight sides.
+  [[14, 26], [10, 34], [8, 38], [6, 42], [5, 44]].forEach(([x, w], y) => box(3, x, 4 + y, w, 1));
+  box(3, 4, 9, 46, 38); box(3, 5, 47, 44, 1); box(3, 7, 48, 40, 1);
+  box(3, 0, 26, 3, 17); box(3, 51, 26, 3, 17);                         // side pockets
+  box(1, 13, 10, 28, 1); box(1, 11, 11, 2, 3); box(1, 41, 11, 2, 3);   // the zip, over the top
+  box(1, 33, 11, 2, 4);                                                // and its pull
+  box(2, 5, 19, 44, 1); box(2, 6, 46, 42, 1);                          // the front pocket
+  const rows = Math.ceil(icons.length / PACK.perRow);
+  const step = Math.min(12, PACK.room / Math.max(1, rows));
+  for (let i = icons.length - 1; i >= 0; i--) {                        // back row first
+    const row = Math.floor(i / PACK.perRow);
+    g.drawImage(icons[i], PACK.left + (i % PACK.perRow) * 11, Math.round(PACK.bottom - 11 - row * step));
+  }
   return c;
 }
 

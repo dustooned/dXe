@@ -11,8 +11,10 @@ import './roam.css';
 import { createRoam, createClock } from '../roam/roam.js';
 import { ROAM, layout, cinemaBars } from '../roam/config.js';
 import { GREY, PALETTES, recolor } from '../roam/palettes.js';
-import { toyIcon, drawTile, thing as thingArt, girl } from '../roam/art.js';
-import { BODY, partyToy } from '../engine/kidVoice.js';
+import { toyIcon, backpack, drawTile, thing as thingArt, girl } from '../roam/art.js';
+import { BODY, PHONE, partyToy } from '../engine/kidVoice.js';
+import { hasCloseup, showCloseup, disposeCloseups } from '../roam/closeup.js';
+import { loadSettings } from '../shell/settings.js';
 import { createTypewriter } from '../ui/typewriterText.js';
 import { quoteSpeech } from '../ui/speech.js';
 import { isPaused } from '../shell/pauseBus.js';
@@ -24,7 +26,11 @@ const KEYS = {
   Enter: 'act', ' ': 'act', z: 'act', x: 'act',
 };
 const T = ROAM.tile;
+const NO_QUOTES = new Set(['IT', 'SO', 'PHONE']);
 const NARRATOR = 'NARRATOR'; // reads from the page at the top, not the dialog box
+
+// The last picture shown, for whatever comes next (the crash).
+export let lastFrame = null;
 
 export function mount(stageEl, scene, { run, onComplete }) {
   preloadTypewriterTick();
@@ -38,24 +44,67 @@ export function mount(stageEl, scene, { run, onComplete }) {
   el.className = 'dx-roam';
   el.innerHTML = `
     <div class="dx-roam__view"><canvas></canvas><div class="dx-roam__bar"></div><div class="dx-roam__bar dx-roam__bar--foot"></div>
+      <div class="dx-roam__closeup" hidden><canvas></canvas><span hidden>ALL BETTER</span></div>
       <div class="dx-roam__page" hidden><b></b><p></p></div></div>
     <div class="dx-roam__controls">
       <div class="dx-roam__pad" aria-label="Move"><span></span><span></span></div>
       <div class="dx-roam__side"><button type="button" class="dx-roam__pack" aria-label="Open the backpack"></button><button type="button" class="dx-roam__a" aria-label="Look or talk">A</button></div>
     </div>
     <div class="dx-roam__bag" hidden></div>
-    <div class="dx-roam__talk" hidden><img class="dx-roam__face" alt=""><div class="dx-roam__words"><p class="dx-roam__who"></p><p class="dx-text dx-roam__line"></p></div></div>`;
+    <div class="dx-roam__talk" hidden><img class="dx-roam__face" alt=""><div class="dx-roam__words"><p class="dx-roam__who"></p><p class="dx-text dx-roam__line"></p><div class="dx-roam__fix" hidden><button type="button" class="dx-btn">FIX IT</button><button type="button" class="dx-btn">LEAVE IT</button></div></div></div>`;
   stageEl.appendChild(el);
   const canvas = el.querySelector('.dx-roam__view canvas');
   const packEl = el.querySelector('.dx-roam__pack');
   const bagEl = el.querySelector('.dx-roam__bag');
   const party = run.get().party ?? [];
   packEl.hidden = !party.length;
-  for (const p of party) packEl.appendChild(toyIcon(partyToy(p), PALETTES[p.emotion][2]));
+  packEl.appendChild(backpack(party.map((p) => toyIcon(partyToy(p), PALETTES[p.emotion][2]))));
   const [barTop, barFoot] = el.querySelectorAll('.dx-roam__bar');
   const controls = el.querySelector('.dx-roam__controls');
   const pad = el.querySelector('.dx-roam__pad');
   const talkEl = el.querySelector('.dx-roam__talk');
+  const closeEl = el.querySelector('.dx-roam__closeup');
+  let endCloseup = () => {};
+  // What she's looking at, up close, in the middle of the picture.
+  function openCloseup() {
+    const t = sim.talk;
+    if (!t.art || !hasCloseup(t.art)) return;
+    endCloseup();
+    closeEl.style.top = `${((barsAt.top + barsAt.open / 2) / H) * 100}%`;
+    closeEl.hidden = false;
+    closeEl.querySelector('span').hidden = !sim.isFixed(t);
+    endCloseup = showCloseup(closeEl.querySelector('canvas'), t.art, { palette: palette(), still: loadSettings().reduceEffects, fixed: sim.isFixed(t) });
+  }
+  function hideCloseup() { endCloseup(); endCloseup = () => {}; closeEl.hidden = true; }
+
+  // Something here is wrong and she can put it right (world.js `fix`), the way
+  // Chapter 1's rooms let you. Tapping the picture does it too.
+  const fixEl = el.querySelector('.dx-roam__fix');
+  const [fixBtn, leaveBtn] = fixEl.querySelectorAll('button');
+  let offered = false;
+  function offerFix() {
+    offered = true;
+    queue = [sim.talk.fix.hint];
+    showLine();
+    fixEl.hidden = false;
+    closeEl.classList.add('is-fixable');
+    fixBtn.focus({ preventScroll: true });
+  }
+  function endOffer() { fixEl.hidden = true; closeEl.classList.remove('is-fixable'); document.activeElement?.blur?.(); }
+  function fixIt(e) {
+    e?.stopPropagation();
+    if (fixEl.hidden) return;
+    endOffer();
+    sim.fix(sim.talk);
+    playSfx('clunk');
+    openCloseup();
+    queue = [sim.talk.fix.done];
+    openedAt = performance.now();
+    showLine();
+  }
+  fixBtn.addEventListener('click', fixIt);
+  closeEl.addEventListener('click', (e) => { if (!fixEl.hidden) fixIt(e); });
+  leaveBtn.addEventListener('click', (e) => { e.stopPropagation(); endOffer(); nextLine(); });
   const pageEl = el.querySelector('.dx-roam__page');
   const lineEl = el.querySelector('.dx-roam__line');
 
@@ -86,6 +135,10 @@ export function mount(stageEl, scene, { run, onComplete }) {
     // Settings and the like have their own keys; a focused button keeps Enter.
     if (!k || held() || e.target.closest?.('input, .dx-hud-btn')) return;
     e.preventDefault();
+    if (!fixEl.hidden) { // choosing: left and right move, A picks
+      if (k === 'act') { if (!e.repeat) (document.activeElement === leaveBtn ? leaveBtn : fixBtn).click(); } else (document.activeElement === leaveBtn ? fixBtn : leaveBtn).focus({ preventScroll: true });
+      return;
+    }
     if (k === 'act') { if (!e.repeat) press(); } else keys.add(k);
   }
   const onKeyUp = (e) => keys.delete(KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key]);
@@ -130,7 +183,8 @@ export function mount(stageEl, scene, { run, onComplete }) {
     const offset = (H - sim.room().map.length * T) / 2;
     const them = t.y === undefined ? sim.player.y + 8 : t.y + t.h / 2;
     // With a narrator the whole view drops, so the page has the space above it.
-    const focus = queue.some((l) => l.who === NARRATOR) ? H : (sim.player.y + 8 + them) / 2 + offset;
+    const paged = queue.some((l) => l.who === NARRATOR) || t.fix?.done.who === NARRATOR;
+    const focus = paged ? H : (sim.player.y + 8 + them) / 2 + offset;
     barsAt = cinemaBars(maxRows, focus);
     openedAt = performance.now();
     letGo();
@@ -139,6 +193,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
   }
   function showLine() {
     const { who, text } = queue.shift();
+    if (who === 'PHONE') playSfx('vibrate');
     typewriter?.destroy();
     if (who === NARRATOR) { // a storybook page: the first letter big, the rest typed
       talkEl.hidden = true;
@@ -156,7 +211,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
     if (face) img.src = face;
     talkEl.querySelector('.dx-roam__who').textContent = who;
     lineEl.innerHTML = '';
-    typewriter = createTypewriter(lineEl, who === 'IT' || who === 'SO' ? text : quoteSpeech(text), { onChar: playTypewriterTick });
+    typewriter = createTypewriter(lineEl, NO_QUOTES.has(who) ? text : quoteSpeech(text), { onChar: playTypewriterTick });
   }
   // The backpack: everyone in it, and how each one feels in the body.
   function openBag() {
@@ -165,13 +220,14 @@ export function mount(stageEl, scene, { run, onComplete }) {
     openedAt = performance.now();
     letGo();
     bagEl.innerHTML = '<p class="dx-roam__who">BACKPACK</p>';
-    for (const p of party) {
+    for (const p of [PHONE, ...party]) {
       const row = document.createElement('div');
       const words = document.createElement('p');
       const name = document.createElement('b');
-      name.textContent = partyToy(p).name;
-      words.append(name, BODY[p.emotion]);
-      row.append(toyIcon(partyToy(p), PALETTES[p.emotion][2]), words);
+      const toy = p.name ? p : partyToy(p);
+      name.textContent = toy.name;
+      words.append(name, p.about ?? BODY[p.emotion]);
+      row.append(toyIcon(toy, p.emotion ? PALETTES[p.emotion][2] : GREY[2]), words);
       bagEl.appendChild(row);
     }
     bagEl.hidden = false;
@@ -184,8 +240,14 @@ export function mount(stageEl, scene, { run, onComplete }) {
     if (!bagEl.hidden) { bagEl.hidden = true; sim.endTalk(); return; }
     if (typewriter && !typewriter.isDone()) { typewriter.finish(); return; }
     if (queue.length) { showLine(); return; }
+    if (!fixEl.hidden) return; // the two buttons answer this one
+    if (sim.talk.art && !offered && sim.canFix(sim.talk)) { offerFix(); return; }
+    offered = false;
     typewriter?.destroy();
     typewriter = null;
+    if (sim.talk.then && !battle) { // not the talk before the fight
+      onComplete({ jumpTo: sim.talk.then }); return;
+    }
     if (battle) {
       // Their fight counts as had once it's begun; her place is kept.
       sim.flags[sim.talk.id] = true;
@@ -193,6 +255,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
       onComplete({ jumpTo: battle });
       return;
     }
+    hideCloseup();
     sim.endTalk();
     talkEl.hidden = true;
     pageEl.hidden = true;
@@ -260,7 +323,11 @@ export function mount(stageEl, scene, { run, onComplete }) {
       act = false;
       sim.step(input);
       bars = Math.max(0, Math.min(1, bars + (sim.talk?.lines ? 1 : -1) / ROAM.barTicks));
-      if (waiting && bars === 1) { waiting = false; showLine(); }
+      if (waiting && bars === 1) {
+        waiting = false;
+        openCloseup();
+        showLine();
+      }
       for (const e of sim.events) {
         if (e.type === 'talk') openTalk();
         else if (e.type === 'door') playSfx('doorOpen');
@@ -273,13 +340,17 @@ export function mount(stageEl, scene, { run, onComplete }) {
   const { joined } = run.get();
   if (joined) {
     run.set({ joined: null });
-    sim.say({ id: `joined:${joined}`, lines: sim.room().things.find((t) => t.battle === joined).joins });
+    const { joins, then } = sim.room().things.find((t) => t.battle === joined);
+    sim.say({ id: `joined:${joined}`, lines: joins, then });
     openTalk();
   }
   if (import.meta.env.DEV) window.__roam = sim;
 
   return function unmount() {
     cancelAnimationFrame(raf);
+    lastFrame = small;
+    hideCloseup();
+    disposeCloseups();
     window.removeEventListener('keydown', onKey);
     window.removeEventListener('keyup', onKeyUp);
     window.removeEventListener('blur', letGo);

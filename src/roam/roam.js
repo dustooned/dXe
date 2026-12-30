@@ -6,7 +6,10 @@
 //   story:  lines for the first time she's here (the narrator's page),
 //   keychain: [lines, lines...] what IT and SO say when A finds nothing else,
 //   things: [{ id, x, y, w, h, art, lines?, battle?, after?, solid?,
-//              hideIf?: gone once this flag is set, joins?: lines as they join her }],
+//              fix?: { hint, done, after },  something wrong she can put right: the
+//                line offering it, the line when it's done, and what's said from then on
+//              hideIf?: gone once this flag is set, joins?: lines as they join her,
+//              then?: the scene after those }],
 //   doors:  [{ id, x, y, w, h, approach, kind: 'enter'|'exit', to, spawn: {x, y, facing},
 //              needs?: a thing's id that must come first, wait?: lines until then }] } } }
 import { ROAM } from './config.js';
@@ -163,7 +166,13 @@ export function createRoam(world, { cfg = ROAM, state = null } = {}) {
   };
 
   // What they say now: `after` once their battle has been had.
-  sim.linesOf = (thing) => (thing.after && sim.flags[thing.id] ? thing.after : thing.lines);
+  // A line with `ifFixed: id` is only said if she put that thing right.
+  const isFixed = (thing) => !!sim.flags[`fixed:${thing.id}`];
+  sim.linesOf = (thing) => (isFixed(thing) ? thing.fix.after : thing.after && sim.flags[thing.id] ? thing.after : thing.lines)
+    .filter((l) => !l.ifFixed || sim.flags[`fixed:${l.ifFixed}`]);
+  sim.isFixed = isFixed;
+  sim.canFix = (thing) => !!thing.fix && !isFixed(thing);
+  sim.fix = (thing) => { sim.flags[`fixed:${thing.id}`] = true; };
   // A thing's own scene (its fight, or the rabbit's toys), once.
   sim.battleOf = (thing) => (sim.flags[thing.id] ? null : thing.battle ?? null);
   sim.say = talk;

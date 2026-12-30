@@ -1,7 +1,7 @@
 // Chapter 2, first slice: the bootleg emulator it opens in, its title screen, her house, the rabbit and the toys (FEELZ),  the flooded yard, and
 // one fight. Walking is scenes/roamScene.js; the fight is Chapter 1's dialog
-// scene untouched, with a pixel-art portrait. Not listed as playable yet
-// (chapters/registry.js `soon`): open it at #/chapter/flamingo-express.
+// scene untouched, with a pixel-art portrait. Playable as a BETA
+// (chapters/registry.js), with a page up front that says so.
 // Nothing here is saved, so it can't disturb a Chapter 1 run.
 import { createStore } from '../../shell/state.js';
 import { createSceneSequencer } from '../../engine/sceneSequencer.js';
@@ -12,6 +12,9 @@ import * as audio from '../../shell/audio.js';
 import { kid, join, FRIENDS } from '../../engine/kidVoice.js';
 import * as dialogScene from '../../scenes/dialogScene.js';
 import * as roamScene from '../../scenes/roamScene.js';
+import { playToyMusic, stopToyMusic } from '../../shell/toyMusic.js';
+import * as betaScene from './betaScene.js';
+import * as crashScene from './crashScene.js';
 import * as emulatorScene from './emulatorScene.js';
 import * as titleScene from './titleScene.js';
 import * as feelzScene from './feelzScene.js';
@@ -54,11 +57,13 @@ const toys = {
 };
 
 const scenes = () => [
+  { type: 'beta', id: 'beta' },
   { type: 'emulator', id: 'emulator' },
   { type: 'title', id: 'title' },
-  { type: 'roam', id: 'roam', world: WORLD, moods: { fish: fishMood }, avatars: { 'THE GIRL': girlFace, FISH: fishFace, IT: charm('it'), SO: charm('so'), RABBIT: charm('rabbit') } },
+  { type: 'roam', id: 'roam', world: WORLD, moods: { fish: fishMood }, avatars: { 'THE GIRL': girlFace, FISH: fishFace, IT: charm('it'), SO: charm('so'), RABBIT: charm('rabbit'), PHONE: charm('phone') } },
   { type: 'feelz', id: 'feelz', face: charm('rabbit') },
   { type: 'battle', id: 'fish', npc: { ...fish, portrait: fishFace() }, bust: portraitUrl(thing('fish'), { paper: null, palette: PALETTES[fishMood] }) },
+  { type: 'crash', id: 'crash' },
 ];
 
 // What Chapter 1's battle expects a run to hold. Her wheel is
@@ -75,16 +80,27 @@ const startState = {
   roam: null, // where she is (roam/roam.js snapshot)
 };
 
+// The demo's end: back to the title as if none of it happened.
+const crash = {
+  mount: (el, scene, ctx) => crashScene.mount(el, scene, {
+    ...ctx,
+    onComplete: () => { ctx.run.set(startState); kid.carry([]); kid.joined = {}; forgetMeters(); ctx.onComplete({ jumpTo: 'title' }); },
+  }),
+};
+
+// The fight has its own sound; the phone has none.
+const MUSIC = { title: 'title', roam: 'walk', feelz: 'walk' };
+
 export function mount(stageEl, { exit, restart, startSceneId }) {
   forgetMeters();
   kid.set({ it: charm('it')(), so: charm('so')() });
   const sequencer = createSceneSequencer({
     scenes: scenes(),
-    handlers: { emulator: emulatorScene, title: titleScene, feelz: toys, roam: roamScene, battle },
+    handlers: { beta: betaScene, crash, emulator: emulatorScene, title: titleScene, feelz: toys, roam: roamScene, battle },
     context: { run: createStore(startState), exit, chapterId: id },
     transitionFn: playStaticTransition,
     startSceneId,
-    onSceneChange: () => hud.setSkip(null),
+    onSceneChange: (scene) => { hud.setSkip(null); playToyMusic(MUSIC[scene.type] ?? null); },
   });
   hud.setChapterActive({ onRestart: restart, getLedger: () => [] });
   sequencer.mount(stageEl);
@@ -92,6 +108,7 @@ export function mount(stageEl, { exit, restart, startSceneId }) {
     hud.setChapterActive(null);
     sequencer.unmount();
     audio.stopLeitmotif();
+    stopToyMusic();
     kid.clear();
   };
 }

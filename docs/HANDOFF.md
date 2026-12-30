@@ -15,7 +15,7 @@ touch code: `writer-handoff/` (dialog and prose) and `sound-handoff/`
 (music, MIDI leitmotifs, audio assets). Send those rather than this file.
 
 
-**Chapter 2, first slice (2026-12-30):** Flamingo Express opens at `#/chapter/flamingo-express`; players only see a COMING SOON card. See `docs/ROAM.md`.
+**Chapter 2, first slice (2026-12-30):** Flamingo Express opens at `#/chapter/flamingo-express`; players reach it from its card, marked BETA. See `docs/ROAM.md`.
 
 ## What Dream Xtreme is
 
@@ -484,7 +484,7 @@ with `npm run asset-bible`).
 ## What's next
 
 **Chapter select and per-chapter saves (2026-12-30).** Groundwork for Chapter 2.
-- **Registry:** `src/chapters/registry.js` holds `CHAPTERS` (moved out of `main.js`), the card status (NEW / UP NEXT / IN PROGRESS / PLAYED / COMING SOON) and which card is drawn big. `soon: true` = a slot, not a button; `chapter-2` is that placeholder until the chapter is decided.
+- **Registry:** `src/chapters/registry.js` holds `CHAPTERS` (moved out of `main.js`), the card status (NEW / UP NEXT / IN PROGRESS / PLAYED / BETA / COMING SOON) and which card is drawn big. `soon: true` = a slot, not a button; `beta: true` = playable, marked BETA.
 - **Saves (`shell/save.js`):** endings, last run and checkpoint are per chapter. Chapter 1's endings stay bare keys (`CLEAN_CUT`), so old saves and run codes still work; later chapters' are `chapter-id:KEY`. Use `hasEnding` / `loadLastRun(id)` / `loadCheckpoint(id)`; the title's CONTINUE uses `latestCheckpoint()`.
 - A finished run exits to chapter select, not the title.
 - **Still tied to Chapter 1:** the character and plate art folders (`engine/characters.js`, `markerScene.js`), the DEBUG page (`hud.js`), `runCode.js` NPC initials, the run card and FEELZ record's LAKE ULYSSES labels.

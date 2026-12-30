@@ -156,7 +156,8 @@ types; not required.
 2. Add content JSON under `src/chapters/<id>/content/` if it uses the
    card/dialog schema (see `CONTENT_SCHEMA.md`).
 3. Register it in `CHAPTERS` in `src/chapters/registry.js` (list order is
-   play order and the number on its card). `soon: true` shows a COMING SOON
+   play order and the number on its card). `beta: true` is playable
+   but marked BETA. `soon: true` shows a COMING SOON
    slot for a chapter that can't be played yet.
 
 That's the whole integration surface.

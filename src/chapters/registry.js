@@ -2,6 +2,9 @@
 // one card per entry; its place in this list is its number on the card.
 // Adding a chapter is one entry here. `soon: true` is a card for a chapter
 // that isn't out yet: it needs only a title.
+import { TOY_MOTIF } from '../shell/toyTunes.js';
+import { boxNote } from '../shell/toyVoices.js';
+
 export const CHAPTERS = {
   'lake-ulysses': {
     title: 'Truth Debt: Lake Ulysses',
@@ -18,9 +21,17 @@ export const CHAPTERS = {
     // Hovering its card: the lake's ambience, low, and a few watery notes.
     ambience: { src: '/assets/lake-ulysses/audio/lk_01.mp3' },
   },
-  // In the works, name included. The card can't be tapped yet; what exists so
-  // far opens at #/chapter/flamingo-express. Drop `soon` to release it.
-  'flamingo-express': { title: 'Flamingo Express', soon: true, load: () => import('./flamingo-express/index.js') },
+  // Playable but unfinished: `beta` marks the card, and the chapter opens on a
+  // page that says so.
+  'flamingo-express': {
+    title: 'Flamingo Express',
+    beta: true,
+    load: () => import('./flamingo-express/index.js'),
+    // scripts/make-flamingo-banner.mjs. PLACEHOLDER.
+    banner: { src: '/assets/flamingo-express/card_bg.png', frames: 7, tile: [500, 288], tint: '#f070a8' },
+    // Hovering its card: the toy box's first bars, then the lake.
+    ambience: { src: '/assets/lake-ulysses/audio/lk_01.mp3', motif: TOY_MOTIF, voice: boxNote },
+  },
 };
 
 // The title's ENTER / NEW GAME starts here.
@@ -30,6 +41,7 @@ export const FIRST_CHAPTER = Object.keys(CHAPTERS)[0];
 // first playable chapter not finished yet, once anything has been finished.
 export function chapterStatus(chapterId, save, checkpoint, chapters = CHAPTERS) {
   if (chapters[chapterId].soon) return 'COMING SOON';
+  if (chapters[chapterId].beta) return 'BETA';
   if (checkpoint) return 'IN PROGRESS';
   if (save.chaptersCompleted.includes(chapterId)) return 'PLAYED';
   const next = Object.keys(chapters).find((id) => !chapters[id].soon && !save.chaptersCompleted.includes(id));
