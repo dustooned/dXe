@@ -10451,7 +10451,7 @@ happens however the fight went. To add one: a 9x9 drawing in <code>FRIENDS</code
 <code>joins</code> lines on the thing in <code>world.js</code>.</li>
 <li><strong>Kid voice.</strong> <code>kid.set()</code> while the chapter is mounted; Chapter 1 never sees it.</li>
 <li><strong>Close-ups.</strong> Looking at a thing shows it in a square frame: a three.js model
-drawn 64 pixels wide, squashed to the area&#39;s four shades. three.js (about 136 kB
+drawn 64 pixels wide, dithered down to the area&#39;s four shades. three.js (about 136 kB
 zipped) loads the first time one is needed. Without WebGL2 the sprite is shown.</li>
 <li><strong>Music.</strong> Title: a child&#39;s piano. Walking: the toy box plays once, then Chapter
 1&#39;s lake ambience comes in; the box starts again after a while. Placeholder tunes.</li>
@@ -10490,7 +10490,7 @@ typo in a room, a sprite, a model or a tune.</p>
 <td><code>models.js</code>: each part is a shape, a size, a place and a shade</td>
 </tr>
 <tr>
-<td>How fast models turn, their tilt and chunkiness</td>
+<td>How fast models turn, their tilt, chunkiness and dither</td>
 <td><code>models.js</code>: <code>CLOSEUP</code></td>
 </tr>
 <tr>

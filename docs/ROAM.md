@@ -35,7 +35,7 @@ saying it's unfinished and where the way out is. Nothing in it is saved yet.
   `joins` lines on the thing in `world.js`.
 - **Kid voice.** `kid.set()` while the chapter is mounted; Chapter 1 never sees it.
 - **Close-ups.** Looking at a thing shows it in a square frame: a three.js model
-  drawn 64 pixels wide, squashed to the area's four shades. three.js (about 136 kB
+  drawn 64 pixels wide, dithered down to the area's four shades. three.js (about 136 kB
   zipped) loads the first time one is needed. Without WebGL2 the sprite is shown.
 - **Music.** Title: a child's piano. Walking: the toy box plays once, then Chapter
   1's lake ambience comes in; the box starts again after a while. Placeholder tunes.
@@ -58,7 +58,7 @@ typo in a room, a sprite, a model or a tune.
 | A room's shape | `world.js`: the `map`, one letter per tile |
 | A new thing to look at | a `things` entry in `world.js`, a sprite in `art.js` (`ART`), a model in `models.js` |
 | A 3D model | `models.js`: each part is a shape, a size, a place and a shade |
-| How fast models turn, their tilt and chunkiness | `models.js`: `CLOSEUP` |
+| How fast models turn, their tilt, chunkiness and dither | `models.js`: `CLOSEUP` |
 | A sprite | `art.js`: one character is one pixel, 0 dark to 3 light |
 | The white backpack | `art.js`: `backpack()` and `PACK` |
 | A feeling's colors | `palettes.js`: four colors, dark to light |

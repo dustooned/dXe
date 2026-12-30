@@ -2,7 +2,7 @@
 import { createRoam, createClock } from '../src/roam/roam.js';
 import { ROAM, layout, cinemaBars } from '../src/roam/config.js';
 import { readFileSync } from 'node:fs';
-import { PALETTES, majorEmotion } from '../src/roam/palettes.js';
+import { PALETTES, majorEmotion, ditherShade } from '../src/roam/palettes.js';
 import { kid, SAY, REACT, BODY, TOYS, FRIENDS, join } from '../src/engine/kidVoice.js';
 import { composeSay } from '../src/engine/sayTone.js';
 import { EMOTION_ORDER, emotionsForClass } from '../src/engine/loadout.js';
@@ -159,6 +159,11 @@ check('models: shapes and numbers make sense', Object.values(MODELS).flat().ever
   seq.mount({ innerHTML: '' }); seq.next(); seq.unmount(); afterStatic();
   check('sequencer: nothing mounts after quitting mid-transition', mounted.join() === 'one', mounted.join());
 }
+
+// The dither: flat black and white stay flat, halfway is half dots.
+const dots = (v, k) => { let n = 0; for (let i = 0; i < 16; i++) n += ditherShade(v, i % 4, i >> 2, k); return n; };
+check('dither: the four greys stay solid', [0, 88, 168, 240].every((v, i) => dots(v) === i * 16) && dots(255) === 48);
+check('dither: halfway is a checker, and 0 turns it off', dots(44) === 8 && dots(60, 0) === 16 && dots(30, 0) === 0);
 
 // The tunes: both hands the same length, and every note is one we can play.
 for (const [n, t] of Object.entries({ TITLE_TUNE, TOY_TUNE })) {

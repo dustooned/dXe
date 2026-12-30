@@ -1,10 +1,10 @@
 // A thing she's looking at, close up: a very low-poly three.js model turning in
-// a square frame, drawn 64 pixels wide and squashed to the area's four shades,
+// a square frame, drawn 64 pixels wide and dithered down to the area's four shades,
 // so it belongs with the sprites. three.js is only fetched the first time
 // something is looked at. No WebGL2 (iPads before iOS 15) or no download: the
 // flat sprite fills the frame instead.
 // The models and how they turn: models.js.
-import { GREY, recolor } from './palettes.js';
+import { GREY, dither, recolor } from './palettes.js';
 import { thing } from './art.js';
 import { MODELS, CLOSEUP } from './models.js';
 
@@ -79,10 +79,12 @@ export function showCloseup(canvas, art, { palette = GREY, still = false, fixed 
       model.add(mesh);
       made.push(geometry, material);
     }
-    scene.add(model, new T.AmbientLight(0xffffff, 1.3));
-    const sun = new T.DirectionalLight(0xffffff, 2.6);
-    sun.position.set(2, 3, 2.5);
-    scene.add(sun);
+    scene.add(model, new T.AmbientLight(0xffffff, 0.9));
+    // A lamp close by, not a sun: the light falls off across each face, and the
+    // dots thin out with it.
+    const lamp = new T.PointLight(0xffffff, 4.4, 0, 0);
+    lamp.position.set(1.4, 2.2, 2);
+    scene.add(lamp);
     const camera = new T.PerspectiveCamera(34, 1, 0.1, 20);
     camera.position.set(0, Math.sin(rad(CLOSEUP.tilt)) * CLOSEUP.distance, Math.cos(rad(CLOSEUP.tilt)) * CLOSEUP.distance);
     camera.lookAt(0, 0, 0);
@@ -94,7 +96,8 @@ export function showCloseup(canvas, art, { palette = GREY, still = false, fixed 
       renderer.render(scene, camera);
       paper();
       g.drawImage(renderer.domElement, 0, 0);
-      recolor(g, palette, 0, true);
+      dither(g, CLOSEUP.dither);
+      recolor(g, palette);
       canvas.dataset.drawn = '3d';
       turn += (Math.PI * 2 * CLOSEUP.stepMs) / (CLOSEUP.secondsPerTurn * 1000); // all the way round
     };

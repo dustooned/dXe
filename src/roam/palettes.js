@@ -42,3 +42,26 @@ export function recolor(g, palette = GREY, darker = 0, squash = false) {
   }
   g.putImageData(img, 0, 0);
 }
+
+// Bring a grey picture down to the four greys with a checker of dots between
+// them. strength 0 = hard edges, 1 = the full pattern.
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const LEVELS = GREY.map((hex) => rgb(hex)[0]);
+export function ditherShade(value, x, y, strength = 1) {
+  let low = 0;
+  while (low < 2 && value >= LEVELS[low + 1]) low += 1;
+  const between = (value - LEVELS[low]) / (LEVELS[low + 1] - LEVELS[low]);
+  const dot = 0.5 + ((BAYER[(y % 4) * 4 + (x % 4)] + 0.5) / 16 - 0.5) * strength;
+  return between > dot ? low + 1 : low;
+}
+export function dither(g, strength = 1) {
+  const { width, height } = g.canvas;
+  const img = g.getImageData(0, 0, width, height);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const n = i / 4;
+    const v = LEVELS[ditherShade(d[i], n % width, Math.floor(n / width), strength)];
+    d[i] = v; d[i + 1] = v; d[i + 2] = v;
+  }
+  g.putImageData(img, 0, 0);
+}
