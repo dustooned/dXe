@@ -20,9 +20,19 @@ const SHAPES = {
 };
 export const hasCloseup = (art) => art in MODELS;
 
-let stage = null; // one renderer for the visit; browsers only allow a few
-async function getStage() {
-  if (stage) return stage;
+// One renderer for the visit; browsers only allow a few. Held as a promise, so
+// two quick looks share it. A phone can take the 3D away in the background:
+// then the next look makes a new one.
+let stage = null;
+function getStage() {
+  stage ??= makeStage();
+  return stage.then((s) => {
+    if (!s.renderer.getContext().isContextLost()) return s;
+    stage = makeStage();
+    return stage;
+  });
+}
+async function makeStage() {
   const T = await import('./three.js');
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, preserveDrawingBuffer: true });
@@ -31,8 +41,7 @@ async function getStage() {
   const renderer = new T.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: false });
   renderer.outputColorSpace = T.LinearSRGBColorSpace;
   renderer.setSize(SIZE, SIZE, false);
-  stage = { T, renderer };
-  return stage;
+  return { T, renderer };
 }
 
 // Draws `art` on `canvas` until the returned function is called.
@@ -80,6 +89,7 @@ export function showCloseup(canvas, art, { palette = GREY, still = false, fixed 
     clear = () => made.forEach((m) => m.dispose());
     let turn = -0.6;
     const draw = () => {
+      if (renderer.getContext().isContextLost()) { clearInterval(timer); flat(); return; }
       model.rotation.y = turn;
       renderer.render(scene, camera);
       paper();
@@ -96,7 +106,6 @@ export function showCloseup(canvas, art, { palette = GREY, still = false, fixed 
 }
 
 export function disposeCloseups() {
-  stage?.renderer.dispose();
-  stage?.renderer.forceContextLoss();
+  stage?.then(({ renderer }) => { renderer.dispose(); renderer.forceContextLoss(); }).catch(() => {});
   stage = null;
 }

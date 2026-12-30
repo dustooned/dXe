@@ -1,5 +1,6 @@
-// Chapter 2, first slice: the bootleg emulator it opens in, its title screen, her house, the rabbit and the toys (FEELZ),  the flooded yard, and
-// one fight. Walking is scenes/roamScene.js; the fight is Chapter 1's dialog
+// Chapter 2, first slice: the bootleg emulator it opens in, its title
+// screen, her house, the rabbit and the toys (FEELZ), the flooded yard, one
+// fight, and the crash that ends the demo. Walking is scenes/roamScene.js; the fight is Chapter 1's dialog
 // scene untouched, with a pixel-art portrait. Playable as a BETA
 // (chapters/registry.js), with a page up front that says so.
 // Nothing here is saved, so it can't disturb a Chapter 1 run.
@@ -78,6 +79,8 @@ const startState = {
   itLastSide: null, giftTag: null, whiteBonus: 0, onEdge: false,
   party: [], joined: null, // her backpack, and who has just climbed in (kidVoice.js)
   roam: null, // where she is (roam/roam.js snapshot)
+  // Left behind by a fight; named here so the demo's restart clears them too.
+  pendingConnected: null, lastParting: null, lastHat: null, itLastLean: null, didCall: false,
 };
 
 // The demo's end: back to the title as if none of it happened.

@@ -35,14 +35,16 @@ export function playToyMusic(name) {
   // Book the next half second of notes, five times a second.
   const book = () => {
     while (current === me && start + notes[i].at * beat < ctx.currentTime + 0.5) {
-      song.voice(ctx, bus, noteToFrequency(notes[i].note), Math.max(ctx.currentTime, start + notes[i].at * beat));
+      // Notes missed while the tab was asleep are skipped, not played all at once.
+      const at = start + notes[i].at * beat;
+      if (at > ctx.currentTime - 0.1) song.voice(ctx, bus, noteToFrequency(notes[i].note), Math.max(ctx.currentTime, at));
       i += 1;
       if (i === notes.length) { i = 0; start += song.tune.beats * beat + song.rest; }
     }
     // Once the box has wound down the first time, the lake is there under it.
     if (song.ambient && !ambientOn && start > ctx.currentTime + 1 && i === 0 && ctx.currentTime > start - song.rest) {
       ambientOn = true;
-      startAmbient(song.ambient);
+      startAmbient(song.ambient).catch(() => {}); // no file: just the toy box
     }
   };
   me.timer = setInterval(book, 200);

@@ -104,7 +104,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
   }
   fixBtn.addEventListener('click', fixIt);
   closeEl.addEventListener('click', (e) => { if (!fixEl.hidden) fixIt(e); });
-  leaveBtn.addEventListener('click', (e) => { e.stopPropagation(); endOffer(); nextLine(); });
+  leaveBtn.addEventListener('click', (e) => { e.stopPropagation(); endOffer(); typewriter?.finish(); nextLine(); });
   const pageEl = el.querySelector('.dx-roam__page');
   const lineEl = el.querySelector('.dx-roam__line');
 
@@ -340,9 +340,11 @@ export function mount(stageEl, scene, { run, onComplete }) {
   const { joined } = run.get();
   if (joined) {
     run.set({ joined: null });
-    const { joins, then } = sim.room().things.find((t) => t.battle === joined);
-    sim.say({ id: `joined:${joined}`, lines: joins, then });
-    openTalk();
+    const friend = sim.room().things.find((t) => t.battle === joined);
+    if (friend?.joins) {
+      sim.say({ id: `joined:${joined}`, lines: friend.joins, then: friend.then });
+      openTalk();
+    }
   }
   if (import.meta.env.DEV) window.__roam = sim;
 

@@ -9,6 +9,7 @@ import { EMOTION_ORDER, emotionsForClass } from '../src/engine/loadout.js';
 import { TITLE_TUNE, TOY_TUNE } from '../src/shell/toyTunes.js';
 import { noteToFrequency } from '../src/shell/harmony.js';
 import { CHAPTERS, chapterStatus, featuredChapter } from '../src/chapters/registry.js';
+import { createSceneSequencer } from '../src/engine/sceneSequencer.js';
 import { MODELS } from '../src/roam/models.js';
 import { WORLD } from '../src/chapters/flamingo-express/world.js';
 
@@ -146,6 +147,18 @@ const lookable = Object.values(WORLD.rooms).flatMap((r) => r.things).filter((t) 
 check('models: every object has a close-up', lookable.every((t) => MODELS[t.art]?.length));
 check('models: every fixable one looks different fixed', lookable.filter((t) => t.fix).every((t) => MODELS[t.art].some((m) => m.when === 'fixed') && MODELS[t.art].some((m) => m.when === 'broken')));
 check('models: shapes and numbers make sense', Object.values(MODELS).flat().every((m) => ['box', 'tube', 'ring', 'gem', 'cone'].includes(m.shape) && m.size.every((n) => n > 0) && m.at.length === 3 && m.shade >= 0 && m.shade <= 1));
+
+// Quitting during the static between scenes: the next scene must not turn up after.
+{
+  const mounted = []; let afterStatic;
+  const seq = createSceneSequencer({
+    scenes: [{ type: 'a', id: 'one' }, { type: 'a', id: 'two' }], context: {},
+    handlers: { a: { mount: (el, scene, ctx) => { mounted.push(scene.id); seq.next = ctx.onComplete; } } },
+    transitionFn: (el, done) => { afterStatic = done; },
+  });
+  seq.mount({ innerHTML: '' }); seq.next(); seq.unmount(); afterStatic();
+  check('sequencer: nothing mounts after quitting mid-transition', mounted.join() === 'one', mounted.join());
+}
 
 // The tunes: both hands the same length, and every note is one we can play.
 for (const [n, t] of Object.entries({ TITLE_TUNE, TOY_TUNE })) {
