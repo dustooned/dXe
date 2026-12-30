@@ -30,6 +30,7 @@
 // commits (see shell/audio.js's "FEELZ wheel hover/select tones").
 import { EMOTIONS, EMOTION_ORDER, CLASSES } from '../engine/loadout.js';
 import * as audio from '../shell/audio.js';
+import { kid } from '../engine/kidVoice.js';
 import { iconCells, iconHtml, showBody, feel, burst } from './feelingIcons.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -90,7 +91,7 @@ function isOverEl(el, x, y) {
 // lights the class's slices one at a time with light(), echoing the FEELZ
 // profile screen, before the wheel wakes for the first pick.
 export function createFeelzDartboard({ loadout, unlocked = [], fresh = null, dropTarget, onSelect, onUse, selected, harmonicFunction = 'tonic', dormant = false, lit = [], exhausted = null }) {
-  const activeEmotions = new Set([...(CLASSES[loadout]?.emotions ?? []), ...unlocked]);
+  const activeEmotions = new Set(kid.wheel ?? [...(CLASSES[loadout]?.emotions ?? []), ...unlocked]);
   // Same order engine/loadout.js's emotionsForClass() returns (Set preserves
   // insertion order) — has to match dialogScene.js's own ordering exactly,
   // since it's this order that decides which chord voice index each emotion

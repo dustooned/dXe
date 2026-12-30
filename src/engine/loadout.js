@@ -6,6 +6,8 @@
 // specific stat's swing by ×1.5. Lucidity is deliberately never amplified —
 // it stays a pure signal of how honest the actual swipe choice was.
 
+import { kid } from './kidVoice.js';
+
 export const EMOTIONS = {
   Anger:        { symbol: '▲', color: 'var(--color-feelz-anger)',        amplifies: 'stability' },
   Fear:         { symbol: '◉', color: 'var(--color-feelz-fear)',         amplifies: 'integrity' },
@@ -65,6 +67,7 @@ export function emotionAmplifies(emotion) {
 // should have audio stems running. Falls back to all 8 if the class is
 // unknown.
 export function emotionsForClass(loadout, unlocked = []) {
+  if (kid.wheel) return kid.wheel; // Flamingo Express: whoever is in her backpack
   const base = CLASSES[loadout]?.emotions;
   if (!base) return EMOTION_ORDER;
   return [...base, ...unlocked.filter((e) => !base.includes(e))];
@@ -127,6 +130,7 @@ export function forClass(text, loadout) {
 export const CLASH_COST = 1;
 export const USED_TO = 1;
 export function effortCost(emotion, loadout, counts = {}) {
+  if (kid.wheel) return 0;
   const own = CLASSES[loadout]?.emotions;
   if (!emotion || !own || own.includes(emotion) || emotion === 'Trust') return 0;
   if ((counts[emotion] ?? 0) >= USED_TO) return 0;

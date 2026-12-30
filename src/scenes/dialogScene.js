@@ -7,6 +7,7 @@ import { resolveCard, resolveGatedNode, restAfter, LOW_BATTERY, EMPTY_BATTERY } 
 import { later, cancelLater, onPauseChange } from '../shell/pauseBus.js';
 import { composeReaction } from '../engine/reactions.js';
 import { composeSay } from '../engine/sayTone.js';
+import { kid } from '../engine/kidVoice.js';
 import { checkBloomTriggers } from '../engine/debtEngine.js';
 import { BLOOM_IT_TEXT } from '../engine/itBlooms.js';
 import { emotionLeanText } from '../engine/itEmotionLean.js';
@@ -848,7 +849,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
 
       const card = createSwipeCard({
         // Holding the feeling under their mask: the card says what gave.
-        promptText: !activeEmotion ? sightLine ?? 'Pick a feeling first.'
+        promptText: !activeEmotion ? sightLine ?? kid.on ? 'Pick a toy first.' : 'Pick a feeling first.'
           : mask.wearing && activeEmotion === currentNode().mood ? maskLine(npc.npc, currentNode().mask, 'found')
           : 'Swipe to respond.',
         delivery: activeEmotion && deliveryOn(currentNode()) ? deliveryPreview : null,
@@ -1496,7 +1497,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
     const cardText = stageEl.querySelector('.dx-swipe-card__text.is-task');
     if (cardText) {
       cardText.classList.remove('is-task');
-      cardText.textContent = activeEmotion ? 'Swipe to respond.' : sightLine ?? 'Pick a feeling first.';
+      cardText.textContent = activeEmotion ? 'Swipe to respond.' : sightLine ?? kid.on ? 'Pick a toy first.' : 'Pick a feeling first.';
     }
     stageEl.querySelector('.dx-guide-ghost')?.remove();
     stageEl.querySelectorAll('.dx-dock__contact.is-coached').forEach((b) => b.classList.remove('is-coached'));
@@ -2337,6 +2338,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
   // sharpen as the lake worsens (engine/itSharpen.js) — except their
   // co-conspirator lines (opts.cozy), which stay warm all the way down.
   function sayIt(opts) {
+    if (kid.on) return createItPopup(stageEl, { ...opts, text: kid.thought(opts.voice ?? 'it') });
     const resolved = resolveItText(opts.text, run.get().loadout);
     const text = opts.cozy ? resolved : sharpen(resolved, opts.voice ?? 'it', run.get().truthDebt);
     return createItPopup(stageEl, { ...opts, text });

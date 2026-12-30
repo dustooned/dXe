@@ -1,7 +1,7 @@
 // Every chapter, in play order. The chapter select (main.js renderMenu) draws
 // one card per entry; its place in this list is its number on the card.
 // Adding a chapter is one entry here. `soon: true` is a card for a chapter
-// that can't be played yet: it needs only a title.
+// that isn't out yet: it needs only a title.
 export const CHAPTERS = {
   'lake-ulysses': {
     title: 'Truth Debt: Lake Ulysses',
@@ -18,8 +18,9 @@ export const CHAPTERS = {
     // Hovering its card: the lake's ambience, low, and a few watery notes.
     ambience: { src: '/assets/lake-ulysses/audio/lk_01.mp3' },
   },
-  // Not named until the chapter is decided. Rename the key to its real id then.
-  'chapter-2': { title: '???', soon: true },
+  // In the works, name included. The card can't be tapped yet; what exists so
+  // far opens at #/chapter/flamingo-express. Drop `soon` to release it.
+  'flamingo-express': { title: 'Flamingo Express', soon: true, load: () => import('./flamingo-express/index.js') },
 };
 
 // The title's ENTER / NEW GAME starts here.

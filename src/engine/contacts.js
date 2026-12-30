@@ -302,6 +302,7 @@ export function therapistReachable(state) {
 
 // Contacts shown while facing `current` (never the person you're facing).
 export function contactsFor(state, current) {
+  if (state.noPhone) return []; // Flamingo Express: nobody to call
   const people = Object.entries(state.bonds ?? {})
     .filter(([npc, entry]) => npc !== current && isTrusted(entry) && CONTACTS[npc])
     .map(([npc]) => npc);

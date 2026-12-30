@@ -1,3 +1,5 @@
+import { kid, REACT as KID_REACT } from './kidVoice.js';
+
 // Composes the text shown after a swipe: the node's authored npcReaction plus
 // one short coda drawn from a per-NPC table, keyed by the FEELZ emotion the
 // player picked and by which side they swiped.
@@ -297,6 +299,6 @@ export function reactionCoda(npcKey, emotion, swipeKey, loadout) {
 // Falls back to the authored line alone when no emotion was in play, so a
 // scene that doesn't use the dartboard reads exactly as it did before.
 export function composeReaction(npcKey, npcReaction, emotion, swipeKey, loadout) {
-  const coda = reactionCoda(npcKey, emotion, swipeKey, loadout);
+  const coda = kid.on ? KID_REACT[emotion]?.[swipeKey] : reactionCoda(npcKey, emotion, swipeKey, loadout);
   return coda ? `${npcReaction}\n\n${coda}` : npcReaction;
 }

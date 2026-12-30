@@ -14,6 +14,9 @@ Two collaborator packs live outside `docs/`, written for people who don't
 touch code: `writer-handoff/` (dialog and prose) and `sound-handoff/`
 (music, MIDI leitmotifs, audio assets). Send those rather than this file.
 
+
+**Chapter 2, first slice (2026-12-30):** Flamingo Express opens at `#/chapter/flamingo-express`; players only see a COMING SOON card. See `docs/ROAM.md`.
+
 ## What Dream Xtreme is
 
 An episodic interactive zine hosted as a static site on GitHub Pages.
