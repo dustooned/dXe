@@ -2145,7 +2145,7 @@ function motifNote(bus, f, at, dur, peak) {
 
 // The motif plays first; the ambience waits for it, then crossfades in
 // under the motif's last echo.
-export async function startChapterPreview({ src, motif = [] } = {}) {
+export async function startChapterPreview({ src, motif = [], voice } = {}) {
   stopChapterPreview();
   const generation = ++previewGeneration;
   const audioCtx = ensureContext();
@@ -2157,8 +2157,11 @@ export async function startChapterPreview({ src, motif = [] } = {}) {
   let at = t + 0.15;
   for (const [note, ms] of motif) {
     const f = noteToFrequency(note);
-    motifNote(motifBus, f, at, (ms / 1000) * 0.9, 0.025);
-    motifNote(motifBus, f, at + 0.32, (ms / 1000) * 0.8, 0.01);
+    if (voice) voice(audioCtx, motifBus, f, at); // a chapter's own instrument
+    else {
+      motifNote(motifBus, f, at, (ms / 1000) * 0.9, 0.025);
+      motifNote(motifBus, f, at + 0.32, (ms / 1000) * 0.8, 0.01);
+    }
     at += ms / 1000;
   }
   const motifEnd = at;

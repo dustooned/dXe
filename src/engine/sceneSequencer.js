@@ -33,12 +33,14 @@ export function createSceneSequencer({ scenes, handlers, context, transitionFn, 
   let stageEl = null;
   let unmountCurrent = null;
   let skipHandler = null;
+  let gone = false; // left the chapter: a transition still running must not mount its scene
 
   function findIndexById(id) {
     return scenes.findIndex((s) => s.id === id);
   }
 
   function renderCurrent() {
+    if (gone) return;
     unmountCurrent?.();
     unmountCurrent = null;
 
@@ -82,9 +84,11 @@ export function createSceneSequencer({ scenes, handlers, context, transitionFn, 
   return {
     mount(el) {
       stageEl = el;
+      gone = false;
       renderCurrent();
     },
     unmount() {
+      gone = true;
       unmountCurrent?.();
       unmountCurrent = null;
     },

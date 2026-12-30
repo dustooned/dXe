@@ -135,7 +135,7 @@ mark { background: var(--mark); color: var(--fg); }
 <nav class="sidebar" id="sidebar">
   <div class="brand">
     <h1>Dream Xtreme</h1>
-    <p>Project manual · 23 documents</p>
+    <p>Project manual · 24 documents</p>
   </div>
   <button class="menu-toggle" id="menuToggle" aria-expanded="true">Menu</button>
   <div class="search-wrap">
@@ -166,7 +166,7 @@ mark { background: var(--mark); color: var(--fg); }
       </div><div class="nav-group">
         <h2>Unsorted</h2>
         <p class="nav-blurb">Not yet placed in a group in scripts/build-manual.mjs.</p>
-        <ul><li><a class="nav-doc" href="#doc-phase_11" data-doc="doc-phase_11">PHASE_11</a></li></ul>
+        <ul><li><a class="nav-doc" href="#doc-phase_11" data-doc="doc-phase_11">PHASE_11</a></li><li><a class="nav-doc" href="#doc-roam" data-doc="doc-roam">ROAM</a></li></ul>
       </div></div>
 </nav>
 <main id="main"><article class="doc" id="doc-game_manual" data-title="Game Manual" data-file="GAME_MANUAL.md" hidden>
@@ -234,7 +234,7 @@ check-in answers come back at the very end, set against what actually
 happened (§3, &quot;The ending&quot;). The Therapist (§5) is the human voice behind
 the app.</p>
 <h3 id="doc-game_manual--front-door-title-and-chapters"><a class="anchor" href="#doc-game_manual--front-door-title-and-chapters" aria-label="Link to this section">#</a>Front door: title and chapters</h3>
-<p>Every visit starts on the title: the dithered lake pans behind the DREAM XTREME logo, which arrives split (top half from the left, bottom from the right), slams together and strobes. ENTER: a first-timer goes straight into the story; a returning player goes to chapter select. Each chapter is a banner card with its own panning art; hovering it (mouse) fills the screen with that art in black and white, magnified with a drifting echo, and plays the chapter&#39;s motif, then its ambience crossfades in. Picking a chapter you have played asks SKIP STORY / FROM THE START; on touch, a tap asks &quot;Ready to play?&quot; first. Finishing or quitting a chapter returns to the title.</p>
+<p>Every visit starts on the title: the dithered lake pans behind the DREAM XTREME logo, which arrives split (top half from the left, bottom from the right), slams together and strobes. ENTER: a first-timer goes straight into the story; a returning player goes to chapter select. Each chapter is a banner card with its own panning art; hovering it (mouse) fills the screen with that art in black and white, magnified with a drifting echo, and plays the chapter&#39;s motif, then its ambience crossfades in. Picking a chapter you have played asks SKIP STORY / FROM THE START; on touch, a tap asks &quot;Ready to play?&quot; first. Chapters are numbered, and the one to play next is drawn big; one that isn&#39;t out yet is a dashed COMING SOON slot, and an unfinished one you can already play says BETA and opens on a page explaining that. A chapter left partway says IN PROGRESS and offers CONTINUE. Finishing a chapter returns to chapter select; quitting returns to the title.</p>
 <h3 id="doc-game_manual--the-loop-at-chapter-scale"><a class="anchor" href="#doc-game_manual--the-loop-at-chapter-scale" aria-label="Link to this section">#</a>The loop, at chapter scale</h3>
 <p>Chapter 1 has one fixed shape, and every future chapter is expected to
 reuse it:</p>
@@ -267,8 +267,13 @@ feel differently toward their kin or their foe). The captions are your class&#39
 perception of them, never a verdict. Open every object, and the one your class
 can restore starts blinking; open it again for a hint in your class&#39;s voice and
 tap the picture to see to it (Guns square it away, Bible make it right, Crystals
-attune to it). Restore something and a fifth, secret option appears in the
-confrontation, opening on their first feeling already glowing on your wheel.</p>
+attune to it). Restore something and a note prints in your class&#39;s color, with
+a little picture of the thing you fixed: NEW THING TO SAY, and the line you
+earned. It stays at the foot of the room until you leave. In the confrontation
+the same note lands after the other options, marked BECAUSE YOU FIXED IT, with
+that object&#39;s sound. Using it opens on their first feeling already glowing on
+your wheel, and their mask is already cracked.</p>
+<p><strong>Into their mind.</strong> The first time each run you face Deborah, Rwanda, Samun or Rick, their bust holds for a beat, the camera punches in through the forehead, and it cuts hard to the battle (about 1.3 seconds; a tap skips it). Reduce Effects goes straight to the battle.</p>
 <p><strong>Why every NPC is explore → confront → encounter.</strong> The walk builds
 atmosphere and place before a face ever appears; the confrontation is
 where the player picks <em>how</em> they&#39;re arriving (guarded, warm, or already
@@ -445,19 +450,20 @@ in the lake. <strong>His entrance:</strong> in the dark, the death clock ticks
 Storm Lord&#39;s opening; SID-style ring modulation and a 4-bit noise hammer),
 tuned to you: the first two strike your two most-picked feelings at the
 pitch each holds in your FEELZ chord, the third strikes your top three
-together, and each flashes its feeling&#39;s color. His bust (placeholder pixel sprite: halo, clerical
-collar, dark wings) fades in slow and stepped, and he greets you in his
+together, and each flashes its feeling&#39;s color. His portrait (the artist&#39;s 1-bit
+bust, the lake behind him) fades in slow and stepped, and he greets you in his
 SAM voice (&quot;Welcome, child.&quot;). His nameplate reads &quot;???&quot; until he says
 his name. A tap skips the entrance. The lake gauge doesn&#39;t appear until he
 asks for your first confession. During the confessions he answers in his
 voice: &quot;Amen.&quot; on a confession, &quot;Shame.&quot; on a double-down, and &quot;Samael.&quot;
-when his real name comes out. He puts up to three of their most recent logged lies to
-them. Each one: <strong>Confess</strong> (clears about half of what that lie added, 1 to 3,
+when his real name comes out. He puts their logged lies to them, newest first:
+up to four as their own cards, and every older one together on a fifth card
+that names them all. Each one: <strong>Confess</strong> (clears about half of what that lie added, 1 to 3,
 live on screen) or <strong>Double Down</strong> (adds 1, or 2 for the bigger lies).
 Confession is never quite enough for him: it can&#39;t take the lake below a
 third of where it stood when the altar call began, so a full lake tops out
-at a functional mask, while a shallow one can still go clean. Three taps shift
-the ending a tier or so; they don&#39;t decide it (<code>engine/reckoning.js</code>).
+at a functional mask, while a shallow one can still go clean. A handful of
+taps shift the ending a tier or so; they don&#39;t decide it (<code>engine/reckoning.js</code>).
 Then IT and SO, as his hellhound gatekeepers, walk the player into the
 water, and he holds them under at the lake&#39;s final level: the screen
 sinks into clear blue or swamp green. Even a player with nothing to
@@ -525,8 +531,13 @@ scales with how far their TRU and STB moved.</p>
 <ul>
 <li><strong>Correlation needle (left):</strong> from − (pulling against each other) through 0 (unrelated) to + (moving as one). It leans by how your feeling sits against theirs, and wanders less the closer you are; full trust with their feeling pins it at +.</li>
 <li><strong>Vectorscope (right):</strong> your signal plotted against theirs, a Lissajous figure. The shape is the ratio between your feeling and the one they&#39;re really in (not a mask: the line can lie, the shape can&#39;t), on Plutchik&#39;s wheel (the FEELZ wheel&#39;s own order): the same feeling is a circle (1:1), a neighbor a knot (2:3), two apart a weave (8:9), three apart a denser loop (4:5), opposites a tangle that never settles (7:5, the tritone). How still it holds is closeness: drifting when far apart, locked when close, a still glowing circle at full trust. No feeling held, or shut out: a flat line.</li>
+<li><strong>The two notes:</strong> just after an answer lands, their real feeling and the one you picked ring quietly together, at the same ratio the vectorscope draws: one shared note, a fifth, a whole tone, a third, or a tritone. Only heard when the vectorscope can be read (not before it&#39;s taught, shut out, or on low battery).</li>
 </ul>
-<p><strong>Masks</strong> show one color on their line and flicker the real one underneath (about every two seconds); only the real one syncs, and the vectorscope answers to it.</p>
+<p><strong>Masks</strong> show one color on their portrait and line, and the real one slips through both about every two seconds; only the real one syncs, and the vectorscope answers to it.</p>
+<p><strong>Getting a new feeling.</strong> When you turn toward someone, one of their feelings comes loose from their picture, with a line saying why. On the next question it flies into your wheel as a new slice, tagged with who it came from until you use it. Trust comes from two people letting you in, so two pieces fly in.</p>
+<p><strong>Masks are taught where they first show up.</strong> The opening call says nothing about them. If the first mask you meet is Deborah&#39;s or Rwanda&#39;s, the Therapist&#39;s tip call there has one line about it; Samun&#39;s round has the full lesson. On the picture, the color underneath drifts up as one hard-edged band; feel it with them and the band opens across their eyes and stays; when the mask comes off it opens all the way.</p>
+<p><strong>How clearly you see people depends on you.</strong> That band is an analog signal, and your Wi-Fi (Lucidity) is the reception. Truth keeps it steady. Lies make it bend, smear and fill with static; under 4 arcs part of the hidden color is lost to grey, and even people with no mask get a tear rolling through their picture. Feeling it with them tunes it in.</p>
+<p>Your other meters get in the way too, one at a time, whichever is lowest. <strong>Clock under 4:</strong> you lose track of what&#39;s yours, and the color of the feeling you last held leaks into their picture. <strong>Battery in the red:</strong> you&#39;re too tired to take people in; they go dim, and the hidden color is faint and sinks back. The card tells you the first time each one happens.</p>
 <p><strong>How it&#39;s taught (2026-10-09: by doing).</strong> The Therapist&#39;s find-me exercise reacts to each pick: a hint names what it drew and he comments in his class voice, until the shape closes. In battles, short gold coach lines (never popups) appear the first time something matters (a mask, a new friend, the first busy shape or needle-left) and wait for the action; gold lines under the first reactions say what each answer moved. The science comes on your first call to him. Settings &gt; TIPS turns his tip calls and lesson highlights on or off (calling him yourself always works). On a repeat playthrough he picks up already holding your last run&#39;s file, asks whether you want him to check in (that sets TIPS) and whether to run the exercise again. He is an early-game coach only: his new-friend call happens once, in the first three encounters (never on Rick), and a first friend who arrives later just pulses quietly in the dock. FEELZ tip popups are off for now. (Earlier, 2026-10-04:) The Therapist&#39;s last exercise has two parts. First he asks you to pick any feeling but his (his line wears a &quot;fine&quot; mask) and names what apart looks like: a busier shape, the needle leaning left. Then his real color starts to flicker under his line and you find it: a still circle. &quot;My line said fine. The shape doesn&#39;t lie.&quot; In real encounters, a <strong>FEELZ tip</strong> (<code>ui/feelzTip.js</code>) slides up above the lake the first time each piece does something (a mask, a busy shape, the needle left, a clean circle, the pick blocks), once a run, with a tiny picture of the thing, while the scope frames that piece in a pulsing gold box (<code>getHighlight</code>). It never blocks and stays up until you tap it closed (✕). Tips only show while your Wi-Fi is 4 or more (two arcs); every lie fogs the Wi-Fi by 1 (not in the tutorial), so a liar loses them (and the Therapist&#39;s call) until the truth clears things up.</p>
 <p><strong>Meters push back at the edges (2026-10-04).</strong> Inside 3 to 7 every point moves a meter a full step; past that, moving further out costs two points per step, so meters rarely pin at 0 or 10. After each encounter a short beat shows the battery charging back: +3 if they let you in, otherwise up to +2 toward 5 (never down). Calling the Therapist when he can&#39;t be reached rings out to his voicemail, which says whether your bars or your Wi-Fi is too low. </p>
 <p><strong>Meters you can see move (2026-10-04).</strong> When a status-bar meter rises, its new cells charge in one by one with a gold flash and pixel sparks float off the icon; when it drops, the icon glitches (shake, red/blue split) and the lost cells flicker red and go dark. The small words under the bar stay, but you don&#39;t need them.</p>
@@ -774,12 +785,18 @@ whether people can rely on you, and it&#39;s built three ways:</p>
 <li><strong>Attunement.</strong> Every NPC moment has a mood (one of the 8 feelings),
 shown as the oscilloscope&#39;s color. Pick the matching feeling and the
 waves sync.</li>
-<li><strong>Masks (Samun and Rick).</strong> On their first two questions they show a
-feeling that isn&#39;t the real one: Samun&#39;s grin (Happy, or Anger when
+<li><strong>Masks (Samun and Rick; Deborah and Rwanda on the line you earn in their
+room).</strong> On their first two questions Samun and Rick show a feeling that
+isn&#39;t the real one: Samun&#39;s grin (Happy, or Anger when
 pushed), Rick&#39;s Anger. The screen and oscilloscope wear the mask; only the
 real feeling syncs. Tells: the colored word in their line is the real
-feeling; every few seconds the oscilloscope blinks the real color; picking
-the mask grinds. A contact on a call reads the real mood (more reliably
+feeling; every couple of seconds the real color slips through the portrait
+(a rolling band, like a bad TV signal) and the oscilloscope together;
+picking the mask grinds. Hold the real feeling and the mask cracks: the
+real color stays across their eyes and the card says what gave. Answer and
+it comes off, for good, if you felt it with them or wore their guard down;
+the reaction shows the feeling they wore sliding off the real one, and why.
+Anything else and it simply holds. A contact on a call reads the real mood (more reliably
 the closer you are). The masks drop on questions 3 and 4. The therapist
 plants it in his outro: &quot;People wear their weather on the outside. Listen
 for the word that doesn&#39;t match the face.&quot;</li>
@@ -1168,6 +1185,7 @@ split, boot sequence), <a class="doc-ref" href="#doc-scene_types" data-doc="doc-
 <p>Two collaborator packs live outside <code>docs/</code>, written for people who don&#39;t
 touch code: <code>writer-handoff/</code> (dialog and prose) and <code>sound-handoff/</code>
 (music, MIDI leitmotifs, audio assets). Send those rather than this file.</p>
+<p><strong>Chapter 2, first slice (2026-12-30):</strong> Flamingo Express opens at <code>#/chapter/flamingo-express</code>; players reach it from its card, marked BETA. See <code>docs/ROAM.md</code>.</p>
 <h2 id="doc-handoff--what-dream-xtreme-is"><a class="anchor" href="#doc-handoff--what-dream-xtreme-is" aria-label="Link to this section">#</a>What Dream Xtreme is</h2>
 <p>An episodic interactive zine hosted as a static site on GitHub Pages.
 Each chapter is a self-contained short story/game played with a swipe,
@@ -1558,10 +1576,8 @@ Used to double as the Therapist&#39;s dialog-scene leitmotif too, stacking
 on top of the confrontation chord for a short tutorial beat that didn&#39;t
 need it — removed from <code>LEITMOTIFS</code> (<code>shell/audio.js</code>) so it only plays
 during the questionnaire now. See <a class="doc-ref" href="#doc-stat_math" data-doc="doc-stat_math"><code>STAT_MATH.md</code></a>&#39;s &quot;Per-NPC leitmotif&quot;.</li>
-<li><code>ann_01.mp3</code> (1.2MB) — <strong>not a distinct asset</strong>: byte-identical to
-<code>lk_01.mp3</code> (same MD5). It&#39;s an accidental duplicate, not sourced
-content awaiting a scene. Deleting it is a free 1.2MB off the deploy;
-if a second ambient track is wanted, it still needs to be sourced.</li>
+<li><code>funky_lantern.mp3</code> — the pastor&#39;s TV in the feed (<code>shell/feedMusic.js</code>).
+The old <code>ann_01.mp3</code> (a duplicate of <code>lk_01.mp3</code>) has been deleted.</li>
 </ul>
 <p><strong>Shared audio</strong> (<code>public/assets/shared/audio/</code>):</p>
 <ul>
@@ -1589,55 +1605,68 @@ regenerating causes no git churn). They exist so the walk and confrontation
 systems could be built and played before real art. Replace them and delete
 the script when real art lands.</li>
 </ul>
-<p><strong>NPC portraits</strong> are still colored initials (<code>ui/npcPortrait.js</code>) — no character art yet for dialog scenes.</p>
+<p><strong>NPC portraits</strong> (<code>public/assets/lake-ulysses/characters/&lt;npc&gt;/</code>) — real art for the
+Therapist, Deborah, Rwanda and Gabriel, partial for Rick and Samun. See Known gaps.</p>
+<p><strong>Novel plates</strong> (<code>public/assets/lake-ulysses/plates/&lt;npc&gt;/</code>) — Deborah and Samun.</p>
 <h2 id="doc-handoff--known-gaps-not-bugs-just-not-done"><a class="anchor" href="#doc-handoff--known-gaps-not-bugs-just-not-done" aria-label="Link to this section">#</a>Known gaps (not bugs, just not done)</h2>
+<p><em>Updated 2026-12-20.</em> The code is done; what&#39;s left is mostly art. The full
+list, with sizes and status per file, is <code>docs/ASSET_BIBLE.html</code> (regenerate
+with <code>npm run asset-bible</code>).</p>
 <ul>
-<li>NPC portrait art — dialog scenes use colored-initial placeholders.
-<code>ui/npcPortrait.js</code> now has an image slot (an NPC&#39;s content JSON can carry
-a <code>portrait</code> path, authored via a manuscript&#39;s <code>PORTRAIT:</code> line) — the
-placeholder is only a fallback for when that&#39;s unset, so real art can
-drop in with no further code changes. No art exists yet.</li>
-<li>Placeholder audio — the confrontation chord and hit sounds are oscillator
-tones in <code>shell/audio.js</code>; no real instrumental stems yet. The emotion
-<em>drones</em> are gone: each loaded feeling is now a voice in a struck
-polychord built on the NPC&#39;s own tonic, moving toward unison or the
-tritone as the encounter resolves (<code>shell/harmony.js</code>, and STAT_MATH.md&#39;s
-&quot;Confrontation polychord&quot;). <code>EMOTION_WAVEFORMS</code> covers all 8 Plutchik
-emotions; only the player&#39;s <em>loaded</em> 3 get voices, since <code>dialogScene</code>
-passes <code>emotionsForClass()</code> into <code>strikeChord</code>/<code>strikeEmotionVoice</code>.
-Still placeholder timbre — four bare oscillator waveforms — but it&#39;s a
-real harmonic system now rather than eight unrelated fixed pitches.</li>
-<li><code>public/assets/lake-ulysses/audio/ann_01.mp3</code> — byte-identical duplicate
-of <code>lk_01.mp3</code>, 1.2MB shipped for nothing. Kept deliberately for now.</li>
-<li><code>loadoutScene.js</code> and the unread <code>firstPlayScene</code> registry field were
-removed from the build; both are preserved verbatim in <a class="doc-ref" href="#doc-attic" data-doc="doc-attic"><code>ATTIC.md</code></a> with
-restore instructions.</li>
-<li>Cutscenes have real content (opening quote, Bob Baiter, Prologue). The
-four mini-games and the four confrontations are <strong>entirely placeholder</strong> —
-generated vector art, and prose written to exercise the class-variation and
-opener-branching paths rather than to be read. They are the largest block of
-placeholder content in the project and the most obvious thing to replace.</li>
-<li><del>Per-node <code>feelzOptions</code></del> — removed. The field predated the class
-system, was read by nothing, and carried no information (all 22 nodes
-had the identical <code>[Anger, Fear, Anticipation]</code>). Wiring it as authored
-would have soft-locked Bible and Crystals players, whose class emotions
-aren&#39;t in that list — there&#39;d have been nothing selectable. The class
-loadout is now the only thing deciding which 3 emotions are available,
-in the code and in the docs. If per-node narrowing is ever wanted, it
-needs to be a new opt-in field that intersects with the class set and
-falls back when the intersection is empty.</li>
+<li><strong>Character art is partial.</strong> <code>ui/npcPortrait.js</code> plays real art when it
+exists and falls back to colored initials when it doesn&#39;t.<ul>
+<li>Done: the Therapist (full set), Deborah (idle / open / squint / talk),
+Rwanda (idle / squint / talk), Pastor Gabriel (one GIF).</li>
+<li>Partial: Rick (talk only), Samun (idle only; talk falls back to idle).</li>
+<li>Still missing: reaction faces for most NPCs, and the confrontation busts
+(<code>npc_{deborah,rwanda,samun,rick}.svg</code> are generated placeholders).</li>
+</ul>
+</li>
+<li><strong>Novel plates</strong> exist for Deborah and Samun only (<code>plates/</code>). Rwanda and
+Rick have none yet.</li>
+<li><strong>Mini-game rooms are still placeholder.</strong> Backgrounds, objects and close-ups
+are generated SVGs from <code>scripts/make-placeholder-room.mjs</code>. The one
+exception is the hallway diploma (<code>hallway_diploma.gif</code> plus its <code>_cursed</code>
+variant). Replace each SVG with drawn art at the same name; the asset bible
+counts a drawn <code>.gif/.png/.webp</code> as done. Delete the script once every room
+is drawn.</li>
+<li><strong>Music: the artist&#39;s own songs only.</strong> No made-up synth melodies.<ul>
+<li>Rwanda: her FL arrangement (<code>content/arrangements/</code>, <code>shell/encounterMusic.js</code>).</li>
+<li>Samun and Rick: <code>lk_01.mp3</code> for now, until their songs exist.</li>
+<li>Deborah: still the oscillator leitmotif fallback in <code>shell/audio.js</code>.</li>
+<li>The confrontation polychord and hit sounds are still bare oscillator
+tones (<code>shell/harmony.js</code>). It&#39;s a real harmonic system with placeholder
+timbre.</li>
+</ul>
+</li>
+<li><strong>Mini-game and confrontation prose</strong> was written to exercise the branching
+paths, not to be read. The co-writer&#39;s pass (see <code>CLAUDE.md</code> and
+<code>writer-handoff/</code>) is the place to fix it.</li>
+<li><code>loadoutScene.js</code> and the unread <code>firstPlayScene</code> field were removed from
+the build. Both are kept verbatim in <code>docs/ATTIC.md</code> with restore steps.</li>
 </ul>
 <h2 id="doc-handoff--what39s-next"><a class="anchor" href="#doc-handoff--what39s-next" aria-label="Link to this section">#</a>What&#39;s next</h2>
+<p><strong>Chapter select and per-chapter saves (2026-12-30).</strong> Groundwork for Chapter 2.</p>
+<ul>
+<li><strong>Registry:</strong> <code>src/chapters/registry.js</code> holds <code>CHAPTERS</code> (moved out of <code>main.js</code>), the card status (NEW / UP NEXT / IN PROGRESS / PLAYED / BETA / COMING SOON) and which card is drawn big. <code>soon: true</code> = a slot, not a button; <code>beta: true</code> = playable, marked BETA.</li>
+<li><strong>Saves (<code>shell/save.js</code>):</strong> endings, last run and checkpoint are per chapter. Chapter 1&#39;s endings stay bare keys (<code>CLEAN_CUT</code>), so old saves and run codes still work; later chapters&#39; are <code>chapter-id:KEY</code>. Use <code>hasEnding</code> / <code>loadLastRun(id)</code> / <code>loadCheckpoint(id)</code>; the title&#39;s CONTINUE uses <code>latestCheckpoint()</code>.</li>
+<li>A finished run exits to chapter select, not the title.</li>
+<li><strong>Still tied to Chapter 1:</strong> the character and plate art folders (<code>engine/characters.js</code>, <code>markerScene.js</code>), the DEBUG page (<code>hud.js</code>), <code>runCode.js</code> NPC initials, the run card and FEELZ record&#39;s LAKE ULYSSES labels.</li>
+</ul>
 <p><strong>Phase 11 (2026-10-16), from the JT &amp; Sarina playtest.</strong> Plan and open questions: <code>docs/PHASE_11.md</code>.</p>
 <ul>
 <li><strong>Colorblind mode:</strong> Settings &gt; COLOR cycles NORMAL / RED-GREEN / BLUE-YELLOW (<code>settings.colorVision</code>, classes <code>is-colorblind</code> + <code>is-cvd-*</code> on <code>&lt;html&gt;</code>). Each set re-tints the eight <code>--color-feelz-*</code> tokens (worst-case simulated gap between two feelings goes from ~13 to 33 CIELAB dE), and every <code>{color:X}</code> word gets its feeling&#39;s symbol in front (<code>.dx-cb-mark</code>, from <code>loadout.js</code> EMOTIONS; always emitted, shown only in the mode, so pagination doesn&#39;t shift). <strong>Rule from now on: color never carries meaning alone.</strong></li>
 <li><strong>Toback quote:</strong> narration over animated art (<code>dx-cutscene-screen--over-art</code>) gets a flat black stroke behind each glyph.</li>
 <li><strong>The demo is the tutorial.</strong> The opening call teaches only the app (FEELZ, the card, the four batteries, the lake, his contact): his find-my-feeling exercise, the lie trade and the parting watch-outs are cut from it. Each round teaches one thing on its first node, as a Therapist tip call (<code>dialogScene.js nodeCoach</code>): Deborah <code>battle</code> (wheel &gt; card &gt; batteries &gt; lake), Rwanda <code>scope</code> (the little screen), Samun <code>delivery</code> then <code>mask</code>, Rick none.</li>
 <li><strong>FEELZ install + the feed (step 5, phase 1).</strong> After the prologue&#39;s buzz: <code>feelz-install</code> (a cutscene: HOLD TO INSTALL, three permission screens, pick a username into <code>run.handle</code>, the FEELZ boot logo, moved here from <code>feelz_launch.json</code>), then <code>feed</code> (<code>scenes/feedScene.js</code>, new scene type): live channels on one shared clock, stacked like a phone feed (2026-10-17): drag and the next channel follows your finger in from below, a short pull springs back, and every ~5 s the screen bounces up to show the top of the next one with its name (and &quot;N MORE&quot; on the first run) until you have flipped once / found them all; arrows only for a mouse (and Reduced Effects, which drops the bounce), keys and the mouse wheel flip too, a scrubber per channel, comments that arrive with each beat (tap to heart). Channels: Bob Baiter LIVE (<code>bob_baiter.json</code> word for word, comments in <code>feed.json</code> bobComments), a FEELZ ad, and the Widow&#39;s Grade documentary (fictional road; Caleb named, nothing from Deborah&#39;s STORY). First run: CLOSE APP appears once every channel has been visited (&quot;ALL 3 CHANNELS FOUND&quot;), and the HUD skip flips to an unseen channel until then; repeat runs skip as usual (<code>sceneSequencer</code> <code>setSkipHandler</code>). Beat timing: <code>engine/feedClock.js</code>. Rule for new channels: show the surface of an NPC&#39;s world, never their STORY. Phase 2 added four more (7 in all): THE LIVING WATER HOUR (Pastor Gabriel&#39;s public-access show with Brother Bubbles), BAR LOT (a stranger&#39;s phone video of Rick&#39;s fight in the lot), WALL WORK (Rwanda painting her mural), SAMUN FIXES ANYTHING (his repair stream; his layers of shirts and pants, from the original design doc). Pictures are PLACEHOLDER: a channel with no art shows its name on black; <code>plate: samun</code> plays his chapter plate. Phase 3, the morning after: the ending&#39;s button is THE NEXT MORNING, then a FEELZ notification card, then the same channels (<code>morning-feed</code>), each in the variant the run earned (<code>content/feed_epilogue.json</code>, picked by <code>engine/feedEpilogue.js</code>: the ending, who trusted you, whose story you heard, Rick shutting you out, Samun&#39;s guard breaking, your baptism answers, your lie count). No visit-all rule; CLOSE APP goes to the title; no checkpoint is saved there.</li>
+<li><strong>Battery rebalance (2026-10-17).</strong> The battery wasn&#39;t a threat: an honest run hit empty in 9-47% of simulated runs, and the empty battery blocked 0% of key moments; liars never saw it. Now the battery is the energy to say hard things: at battery 1 or less you can&#39;t push all the way (<code>delivery.js tooTired</code>; the strip says TOO TIRED TO PUSH and a full push plays as the short one), a harsh truth costs 1 more battery than authored, a bait costs 1, rest after each person is +1 (+2 if they trust you; was +2/+3), and a lie refills at most +1 (<code>cardEngine.js LIE_REFILL_MAX</code>, after the feeling&#39;s lean). Sim (<code>scripts/balance-sim.mjs</code>, now playing soft/harsh/white/bait on Samun and Rick), 80%-attuned player, honest runs hitting empty: Guns 27 &gt; 54%, Bible 9 &gt; 41%, Crystals 47 &gt; 60%; half-and-half stays 1-2% (a refill of 0 would bring them to 6-14%, not done); liars 0%. Trust reach unchanged within a few points.</li>
+<li><strong>Delivery spectrum on every round (2026-11-02):</strong> Deborah and Rwanda now have it too (written lines, guard 6, cracks, bounce lines), by the user&#39;s call, so it is no longer Samun&#39;s lesson alone: the delivery coach call now lands on Deborah&#39;s second card and names whoever you face. This retires the one-mechanic-per-round teaching for delivery.</li>
 <li><strong>Samun&#39;s delivery spectrum</strong> (<code>engine/delivery.js</code>, format in <code>docs/SCRIPT_FORMAT.md</code>): push distance picks SOFT TRUTH / HARSH TRUTH / WHITE LIE / BAIT (full push starts at 55% of the card&#39;s width). Each is built as an ordinary card edge, so bids, contradictions, the lake and the ledger work unchanged; bait is never a bid. A strip under the card shows the answer and its real numbers (after soft caps, lean and effort) and his GUARD; low battery, fogged Wi-Fi, clock &lt;= 2 or being shut out show &quot;? ? ?&quot; instead. White lies: 2 an encounter, the 3rd is the full authored lie. Bait bounces with bars under 4. GUARD 6: mask slips at 3, STORY at 0 (opened by CRACK, once; a later connection doesn&#39;t replay it). His tip call <code>delivery</code> replaced <code>trade</code>. Checked: engine tests, balance check, a headless Samun run (harsh, bait, soft strips and numbers; guard 6 &gt; 0 played the story). Not yet seen live: the 3rd white lie, the hidden strip.</li>
 <li><strong>Rick&#39;s delivery spectrum (2026-10-17):</strong> same system as Samun (GUARD 6, CRACK per class, BAITFAIL) on every node but <code>rick_shut_down</code>. Every new line is <code>TK:</code> in <code>manuscript/rick.txt</code> (placeholders, user&#39;s call); no tip call on Rick (on your own).</li>
 <li><strong>First choices that matter (step 6, 2026-10-17, <code>engine/firstMarks.js</code>):</strong> the install stores <code>permFace</code> / <code>permVoice</code> (ALLOW / DON&#39;T ALLOW) and the username; the intake counts <code>intakeLean</code> { still, move } (left vs right answers). They mark the run: the lake gauge gets classes (<code>lakeMarks</code>): username sets the swim (lakeboy_88 dart, DampButFine drift, STILL_RINGING halt), face refused = shy fish low in the tank, voice refused = no bubbles, the lean = a still or choppy surface line; only while the fish are well (stages 0-2). Deborah&#39;s hallway intro adds a callback line (<code>hallwayEcho</code>, room <code>echo: true</code>). Each choice lands with a dotted pixel ripple (<code>ui/ripple.js</code>, on the canvas) and a slosh (static on a refusal). Meters untouched: atmosphere only.</li>
 <li><strong>QR save (step 8, 2026-10-17, <code>engine/runCode.js</code>):</strong> every ending adds the run to <code>save.history</code> (id = record file + time). The run code packs endings seen, chapters and the last 5 runs into base64url JSON + a 4-hex checksum; the link is <code>&lt;origin&gt;/#r=&lt;code&gt;</code> (never sent anywhere). Shown as a QR (<code>ui/qrCode.js</code>, qrcode-generator 2.0.4, MIT, dark on white for scanners) in SAVE &amp; HISTORY (<code>ui/runCodePanel.js</code>: QR, COPY LINK, DOWNLOAD SAVE (.json), IMPORT SAVE, runs on this device), opened from the ending&#39;s RUN CODE button and Settings; also printed bottom right on the PNG record (SCAN FOR YOUR RUN). Opening a link shows a read-only run card (<code>main.js renderRunCard</code>): IMPORT TO THIS DEVICE (merges, never replaces) or START YOUR OWN; a bad code says so.</li>
+<li><strong>The check-in counts (2026-10-17, <code>feelz_launch.json</code>):</strong> each answer carries <code>effects</code> / <code>set</code> and a <code>reply</code> (the app&#39;s one-line hint, cutsceneScene option fields, held for reading time). &#39;Told someone fine&#39;: not at all = bars +1 battery -1; more than half = battery +1 bars -1; nearly every day = that plus <code>whiteBonus</code> 1 (a third white lie an encounter, <code>delivery.js</code> budget). &#39;Water seemed higher&#39; more than half / nearly every day = <code>onEdge</code>: masks show their real color 820 ms per 2.2 s instead of 420 (oscilloscope blink), the correlation needle never settles. Masking research (concealment calms you, distances people) and anxious vigilance (spots hidden feelings, misreads calm).</li>
+<li><strong>The feed as a social feed (2026-10-17):</strong> slim top line, CLOSE APP under it; the timeline is a bar along the bottom edge (tall touch strip); live chat stacked above a left-aligned caption from an @handle; a right rail with likes (♥, a steady made-up count) and the chat button (hides/shows the chat, <code>settings.feedChat</code>). Each channel but Bob&#39;s plays PLACEHOLDER synth music through its device (<code>shell/feedMusic.js</code>), levels matched by meter (rms ~0.006-0.012); real loops replace them per channel. Channel art clear zones in <a class="doc-ref" href="#doc-asset_sizes" data-doc="doc-asset_sizes"><code>ASSET_SIZES.md</code></a> and the FEELZ feed group in <code>ASSET_REFERENCE.html</code>.</li>
 <li><strong>Rwanda&#39;s art is in (2026-10-16, placeholder-grade).</strong> Drive has 5 neutral GIFs; only 3 are imported (the artist&#39;s folder; the connector garbles 03 and 04, so they are not here: drop <code>Profile_Rwanda_Neutral03/04.gif</code> into <code>art-import/rwanda/</code> and re-run). <code>art-import/rwanda/names.json</code>: <code>Neutral</code> = <code>talk</code> (4 frames), <code>Neutral01</code> = <code>idle</code>, <code>Neutral02</code> = <code>squint</code> (extra, not a state). Imported with <code>node scripts/import-character-gifs.mjs art-import/rwanda rwanda</code>; seen in a headless Edge battle (idle portrait loads). Her idle is not byte-identical to talk frame 0 (dither differences), so there may be a faint pop when she starts speaking.</li>
 </ul>
 <p><strong>Done in the 2026-10-03 QA session</strong> (screen sizes, plus a bot that plays the game):</p>
@@ -1688,51 +1717,107 @@ last page with no opening one.</li>
 </ul>
 <p><strong>Done in the 2026-10-03 music session</strong> (Rwanda&#39;s FL arrangement, tempo that follows the relationship):</p>
 <ul>
-<li><strong>Pipeline:</strong> <code>node scripts/build-arrangement.mjs &lt;project.flp&gt; rwanda lake-ulysses --tonic=C</code> reads the FL project directly (<code>scripts/lib/flp.mjs</code>: channels, pattern names, notes; NOT the playlist order, plugin presets or automation) and writes <code>content/arrangements/rwanda.json</code>. Each FL pattern is a section (Intro_A/B/C, Intro_Bridge, Verse_001/002); parts are Organ, Drum 01, Bass. FL&#39;s own MIDI export came out empty for this project, hence the direct read. The synth is Plogue chipsynth C64 (a SID chip), so the voices are SID-style: pulse, triangle, a plucked low-pass, synth drums (<code>shell/arrangementVoices.js</code>). Tuned by ear; the drum key mapping (49 snare, 50 kick, 53 click, 54 hat, 55 open hat) is a guess.</li>
-<li><strong>Engine:</strong> <code>engine/arrangementClock.js</code> is pure timing in ticks (one position, one tempo, every part off it; ramps; section changes on pattern/bar/beat); <code>shell/arrangement.js</code> plays it on the audio clock, 250 ms ahead, never from timers (so the sideways pause freezes it for free); <code>engine/tempoDirector.js</code> turns relationship numbers (tension, agitation, connection) into a target BPM and section along a five-step ladder (calm 80 / guarded 100 / uneasy 110 / tense 125 / agitated 140); <code>shell/battleMusic.js</code> joins them; <code>shell/encounterMusic.js</code> is the game hook. <code>npm run test:music</code> checks the rules and timing with a fake clock.</li>
-<li><strong>In the game:</strong> Rwanda&#39;s confrontation cutscene plays Intro_A; the dialog then begins the battle and the director takes it from there (Intro_B at 100 BPM, up the ladder as answers land cold, down as they land warm). Each answer&#39;s <code>trustDelta + stabilityDelta</code> (the number that already bends the leitmotif and chord) feeds the director; being caught contradicting yourself is a connection failure. Rwanda&#39;s old placeholder riff and the heartbeat pulse are off while the arrangement plays; the polychord stays, built on C (<code>tonic</code> in the JSON). Any NPC with an arrangement JSON gets this; the rest keep their leitmotif. Music follows the relationship, not a verdict.</li>
-<li><strong>Sound player (Settings -&gt; DEBUG -&gt; SOUND PLAYER, <code>ui/soundLab.js</code>):</strong> every track: arrangements (start a battle, push events, auto-escalate/calm, queue sections, mute/solo, audition a voice or drum key, edit the mix, master level, drum map and the tempo ladder live), leitmotifs (play, lean the mood), audio in memory, and every audio file in the build (<code>__AUDIO_FILES__</code>, vite.config.js). Holds the game while open (timers paused, scene music off). SAVE keeps tuning per arrangement on this device and applies it in the game too (<code>shell/soundTuning.js</code>); COPY JSON prints it to be made the default in code.</li>
-<li><strong>Why the full arrangement was never heard (fixed):</strong> an answer moves trust+stability by only 1-2 points, and the first scaling turned that into tiny nudges, so even an all-cold Rwanda run ended on &quot;uneasy&quot; (Intro_C) and never reached the verses. <code>encounterMusic.react</code> now counts a delta as <code>SENSITIVITY</code> (2) events; checked against Rwanda&#39;s real deltas (all cold: guarded &gt; uneasy &gt; tense &gt; tense, 130 BPM; all warm: calm, 80). The sound player shows which parts are sounding (● organ ● drum ● bass).</li>
-<li><strong>The confrontation was nearly inaudible (fixed):</strong> its section (Intro_A) is drums only, and the hat/click pieces were ~4x quieter than the kick, organ and bass, so a local run peaked at 0.017 and read as &quot;no music&quot;. Drum pieces rebalanced and the arrangement&#39;s default level raised 0.14 -&gt; 0.24 (peak 0.089 at the confrontation). Saved tuning (<code>shell/soundTuning.js</code>) now keeps only values that differ from the code defaults (v2), and a v1 save&#39;s old default master level is dropped, so default improvements reach you.</li>
-<li><strong>Scope instruments (<code>ui/oscilloscope.js</code> drawInstruments, <code>getFeelings</code> from dialogScene):</strong> a correlation needle left of the portrait (-1..+1: cos(wheel steps x pi/4) x (0.25 + 0.75 x closeness), wandering less as closeness rises) and a vectorscope right of it: a Lissajous figure whose ratio comes from the steps between your feeling (held, else last pick) and their shown mood on Plutchik&#39;s wheel (0 1:1 circle, 1 2:3, 2 8:9, 3 4:5, 4 7:5 tritone, which keeps rolling). Closeness sets the drift; at full trust with the same feeling it eases into a still, glowing circle. Verified live on Rwanda (Anger vs Anger circle, vs Sadness weave, vs Fear tangle, trusted + Anger a still circle with the needle at +1).</li>
-<li><strong>Lies that pay now (option A, 2026-10-04):</strong> comforting lies already warmed Deborah, Samun and Rick (trust +1/+2) but never counted toward connecting. Now they are BIDs (<code>BID: lie</code>): deborah_01, deborah_02_denial, samun_01, samun_01_soft, samun_02_enabled, rick_01, rick_01_hard, rick_02_enabled, and rick_03 is <code>both</code>. So a good liar can win their number, the story and the secret track, while the lake pays. Rwanda only warms to the truth (no lie bids): the contrast is deliberate. Balance check: every class can still reach every NPC.</li>
-<li><strong>Endings gallery (part of option D):</strong> the chapter card shows its four endings as chips, reached by name, the rest as ??? (<code>CHAPTERS[id].endings</code>, main.js endingsRow).</li>
-<li><strong>Calls vary (<code>engine/contacts.js</code>):</strong> each contact now has <code>afterLast</code> (how you left the last person: connected / pushed / <code>me</code> when it was them; set as <code>run.lastParting</code> when an encounter ends), <code>knows</code> (their history with the person you&#39;re facing, carrying the colored read as <code>{feel}</code>: 10 lines across the chapter&#39;s pairs), and <code>byClass</code> (a tip per class). A call: greeting by your last parting (else a random one) &gt; read through their history (else the generic read) &gt; the Therapist&#39;s vitals &gt; truth/lie advice &gt; class tip &gt; tired line. ~40 new lines, first drafts in code (not yet in the writer handoff).</li>
-<li><strong>Intake read lights your class (therapist_01):</strong> while he reads your evaluation, the wheel is up but asleep (<code>dormant</code>) with the card hidden; each feeling-colored word in the read carries a <code>{cue:lit_&lt;Feeling&gt;}</code> that lights that slice with its own tone and icon, a 550 ms beat after each; when the prompt ends, any unnamed class slice lights, the wheel wakes, the card appears, and your class&#39;s evaluation sound plays (<code>playClassSigil</code>) as a throwback. Verified live (Anger, then Fear and Sadness, then awake).</li>
-<li><strong>His last exercise (outro <code>TRYFEEL [class]: {feel:X}&quot;line&quot;</code>):</strong> the wheel comes back without a card: &quot;Find me on your wheel.&quot; Each pick redraws the vectorscope against his feeling; his feeling (Sadness for Guns, Anxiety for Bible/Crystals, never shown) closes it into a still circle with the sync chime, and only then does a tap move on (&quot;There. A circle that holds still...&quot;). Wrong picks and taps hold; the tap that makes the match doesn&#39;t skip. Verified live.</li>
-<li><strong>The evaluation can&#39;t be skipped:</strong> the FEELZ check-in is a cutscene, so the fast-forward used to skip it; scenes can now carry <code>unskippable: true</code> (sceneSequencer), set on feelz-launch. The intake questions were already unskippable. Verified: no skip button on the check-in, still there on the prologue.</li>
-<li><strong>Title:</strong> the picture is lifted so the lake fills the upper half, and the logo and ENTER sit together in the middle just under it (logo ~42-58%, ENTER right below); the bottom fifth is the dark wash.</li>
-<li><strong>The tutorial reveals one piece at a time:</strong> the first question shows only him, his words and the wheel and card. Each meter appears as he names it (<code>{cue:stability|trust|lucidity|integrity}</code> reveals that icon: statusBar <code>hidden</code>/<code>reveal</code>), the lake after the dream question (or early on a lie), the scope&#39;s lines at <code>{cue:scope}</code>, the needle and vectorscope at <code>{cue:instruments}</code>, the contacts dock at TRYCALL. Authored as <code>REVEAL: &lt;meters|debt|scope|instruments|dock&gt; after &lt;node&gt;</code> or <code>REVEAL: &lt;piece&gt; on cue</code> (dialogScene <code>fireCue</code>, oscilloscope <code>getVisibility</code> fades each in over 1 s). NPCs without REVEAL lines show everything. Verified live: each piece appeared on its exact line.</li>
-<li><strong>Tutorial (therapist manuscript):</strong> the meters reaction now says what each one does (battery low: your calls get heavy; bars gate who opens up; bars + Wi-Fi needed for calls; the clock skips when you lie), and the outro teaches the scope and its two instruments, the music building and the secret track (&quot;something new come in&quot;), the push-away (&quot;listen to the last thing they say&quot;), and the story (&quot;just listen&quot;).</li>
-<li><strong>Secret track (the hook is built, the music is yours):</strong> name an FL channel starting with &quot;Secret&quot;, rebake, and it becomes a part flagged <code>secret</code>. It plays silently from the start and fades in (4 s) when the player gets close to a full connection — closeness &gt;= <code>secretAt</code> (0.6, one step from trust) — and back out only below 0.45, so it&#39;s a sign they&#39;re almost there. It has a default organ-type voice until tuned. Sound player: SECRET TRACK toggle, the part shows with a star. Verified with a stand-in part: silent at 0.5, in at 0.7 (0 -&gt; 0.98), held at 0.5, out at 0.4, other parts untouched.</li>
-<li><strong>Pushed away (<code>PUSHAWAY [class]</code>, <code>showPushAway</code>):</strong> an encounter that ends without trust gets the number-ask close-up, but cold (grey edge, a drift tone): they push the player away and say what they wish someone had done, one feeling-colored word as the hint, per class (Guns braced, Bible held on to the right words, Crystals absorbed everything). Written for all four NPCs. Verified live on Rwanda (Guns: &quot;...put it <strong>down</strong>&quot;).</li>
-<li><strong>IT/SO on the story (<code>STORYIT</code>/<code>STORYSO</code>, <code>showStoryThoughts</code>):</strong> right after the trauma story, in the same silence: IT weighs how true it rings, SO doubts one corner, never the person. Silent popups, NOT sharpened by the lake (the sharpen tags would turn it on the player). Written for all four NPCs. Not yet checked live (the browser pane was in use).</li>
-<li><strong>Tension follows the battle&#39;s phases, not connection (decided 2026-10-03):</strong> <code>config.drive: &#39;phase&#39;</code> (the game). Each answer given moves the music one step up the ladder (<code>phaseStates</code>: guarded &gt; uneasy &gt; tense &gt; agitated), so Rwanda&#39;s 4-answer fight goes Intro_B 100 BPM &gt; Intro_Bridge 110 &gt; Verse_001 125 &gt; Verse_002 140 whatever you say or however close you get (verified live). Connection and warm/cold answers no longer touch tempo or sections; connection is reserved for unlocking the secret track (design open: which instrument, when it joins, whether the unlock is saved). The old emotion model is still in the director (<code>drive: &#39;emotion&#39;</code>, selectable in the sound player) for experiments.</li>
-<li><strong>(Superseded by the phase drive above) Instruments build with the conversation, tension only picks tempo and flavor:</strong> the confrontation plays Intro_A (drums); the battle opens on Intro_B (+bass); from the 2nd answer (<code>fullAfterAnswers</code>) every state&#39;s section carries all three parts (calm/guarded Intro_C, uneasy Intro_Bridge, tense Verse_001, agitated Verse_002). So a warm run grows into the whole band at 80 BPM instead of thinning out, and a cold run grows into it harder and faster (130-140). <code>director.answerGiven()</code> counts answers (called from <code>encounterMusic.react</code>); the sound player has an ANSWER button and shows the count. Verified live on Rwanda: drums &gt; +bass &gt; all three at 110 &gt; 114 BPM.</li>
-<li><strong>What the music follows:</strong> tension comes from how each answer lands (trust+stability delta: warm eases, cold raises, a miss or being caught raises); connection is set outright to the scope&#39;s closeness (syncs, bids, misses; 1 once they trust you), so tempo and section track how close you actually are. Checked on Rwanda&#39;s real deltas: all cold = guarded &gt; uneasy &gt; tense &gt; tense (130 BPM); all warm = calm (80 BPM) by the second answer.</li>
-<li><strong>(Revised 2026-10-04) Trauma stories: the music steps back, the voices stay.</strong> Total silence read as dead, so only the music ducks (<code>audio.duckMusic</code>, <code>encounterMusic.duck</code>: ambient, leitmotif, arrangement); their words type out with the usual ticks and IT/SO pop up with their sting. Verified live: typing 0.019, idle between lines 0 (music out), IT sting 0.12. The split intake reads now name all three class feelings (Guns: heavy/Sadness, Bible: bad taste/Disgust).</li>
-<li><strong>Lies pay off (2026-10-09, late).</strong> Audit found: battery and clock were mostly cosmetic, lies were free past a full lake, and finding someone&#39;s feeling was just checking every slice. Now: (A) the battery is a resource. At battery &lt;= 3 (cardEngine LOW_BATTERY) FEELZ dims to save power: the little screen and needle go dark with LOW BATTERY (oscilloscope <code>dimmed</code>); at &lt;= 1 your most-used feeling greys out on the wheel (dartboard <code>exhausted</code>). Lies already recharge; truths drain. Sim (no second-guessing): all-truth dims 12 of 16 battle questions, one lie in three dims 2, more lies 0. (B) Comfort loosens them: a lie that raised their trust makes their next feeling glow on your wheel (like a friend&#39;s read). Fix #3: past debt 10, each lie also costs -1 Wi-Fi and -1 clock (FULL_LAKE_COST). Fix #4: switching to a different feeling on the same question costs 1 battery, straight off the top (no soft cap), so heavy second-guessing can reach empty. None of it applies in the tutorial. The Therapist explains it in two lines after his exercise (battery as what you have left; comfort relaxes people; &quot;I&#39;m not telling you which to make&quot;), and the FEELZ guide has BATTERY and COMFORT entries. Tests: full-lake cost in test:engine.</li>
-<li><strong>Guide, text size, paging (2026-10-09, late).</strong> Settings &gt; FEELZ GUIDE: every piece of the screen with a small picture and a line or two (battery, bars, Wi-Fi, clock, +1/-1, the lake, the lines, the little screen, the needle, masks, calls, the wheel), always there to look up, never interrupting. It is a drum in the game&#39;s pixel look (hud.js <code>renderGuidePage</code>, CSS <code>.dx-drum</code>): entries on a cylinder, the lit one in a gold frame, words below; drag or flick, scroll, arrow keys, or tap a neighbour, with a tick on each entry. Settings &gt; TEXT SIZE: NORMAL / LARGE (--fs 1.35 -&gt; 1.55 x px); typewriter pages hold 110 characters at LARGE instead of 140 so a page still fits. Long-line audit: every NPC line is &lt;= 170 characters; only the Therapist runs long (by design, he rambles); his 427-character opener now breaks to a fresh page before &quot;So. How are you walking in today?&quot; ({mark:page}, same words). Cleanup: unused meter-tag state, the gold coach-line and old YOU-label CSS.</li>
-<li><strong>Three quick fixes (2026-10-09, late).</strong> (1) Guns could never hear the Therapist&#39;s far comment in the find-me exercise (Anger and Fear both sit 2 steps from Sadness); his hidden feeling for Guns is now Anger (Fear 4 steps = far, Sadness 2 = near), so every class hears both. (2) FEELZ tip popups removed for good (ui/feelzTip.js, showTip/scopeTip, .dx-tip CSS, run.tipsShown); the Therapist&#39;s calls teach those moments now. (3) Lite mode for phones and low-end devices (shell/perf.js: coarse pointer, &lt;= 4 cores or &lt;= 4 GB; force with localStorage dreamxtreme:lite = 1/0): the scope and opponent weather run at 30 fps, the scope draws every 4th sample and half the figure points with no canvas blur or glow, the weather measures the screen once a second and caps particles at 40, and the costliest CSS filters, blend mode and pulses are off (class is-lite).</li>
-<li><strong>Music direction (decided 2026-10-09).</strong> The in-browser MIDI/SID synth sound isn&#39;t right for the soundtrack (best for UI). The OST moves to audio stems exported from FL, one folder per NPC, played by one simple stem player; the synth/chip voices stay for UI sounds (stings, blips, call tones). Per NPC: an intro loop, one loop per battle phase at that phase&#39;s real tempo (e.g. 100 / 110 / 125 / 140 BPM; the player swaps on a bar line) or layer stems (drums / bass / lead) faded in per phase, and a secret layer that joins when you&#39;re close to connecting. A small settings file per NPC holds bpm, which stems play per phase, volumes, fade times. Live tempo nudges of +3–5% via playbackRate (raises pitch slightly, reads as tension); no time-stretching (multiple stretched stems drift). The debug Sound Player stays for live level tweaks. Rwanda keeps the FLP synth player until her stems exist. <strong>Waiting on:</strong> Rwanda&#39;s stems from FL. Export spec: sound-handoff/README.md &quot;Stems&quot;; full pipeline: docs/MUSIC_PIPELINE.md.</li>
-<li><strong>Reduce effects setting (2026-10-09).</strong> Settings &gt; REDUCE EFFECTS (settings.reduceEffects, class is-reduced-effects on <html>): no shakes or flashes (fx.js), no opponent weather, lie haze, feeling tints, meter pops or speaking pulse. Meters, numbers and the gold pointers stay. Next up (agreed): music moves to FL-exported stems per NPC with a small per-NPC settings file (tempo, layers per phase, volumes, secret layer); Rwanda keeps the current FLP synth player until her stems exist.</li>
-<li><strong>Checkpoints / autosave (2026-10-09).</strong> Every scene start writes a checkpoint (shell/save.js <code>saveCheckpoint</code>: chapter, scene id, the whole run state; key dreamxtreme:checkpoint), cleared at the ending. The HUD shows a pixel spinner + SAVING top left beside the skip button (<code>hud.showSaving</code>); the first time on a device it says &quot;AUTOSAVING. If the game closes, CONTINUE picks up here.&quot; The title gets CONTINUE (and ENTER becomes NEW GAME) when a checkpoint exists; it queues the saved state (debug.js <code>queueRunState</code>) and enters at that scene. A reload mid-chapter (crash, reopened tab) now resumes the checkpoint instead of restarting the chapter fresh, which is the likely cause of the playtest&#39;s &quot;restarted in the apartment&quot;; an explicit link to a different scene still works for debugging. Mid-scene progress isn&#39;t saved (the scene restarts). Tests: 5 checkpoint checks in test:engine.</li>
-<li><strong>Who&#39;s talking (2026-10-09).</strong> Speech bubbles (<code>speechBubble</code>, CSS <code>.dx-speech</code> — not <code>.dx-bubble</code>, which is the lake tank&#39;s bubbles): their lines on the left framed in their accent color with a name tag and a tail up to the portrait; your SAY on the right under a YOU tag with a tail down; narration (hangup) has none. The speaker glows while their words type (<code>markSpeaking</code>: portrait, or the call avatar); the portrait dims while you talk. The plate under the portrait is hidden in battles (the tag names them; it also cost the room a long question needs: Deborah&#39;s opener overflowed 390x844 by 9px before). The feeling description (feelingIcons.js showBody) now fits the gap between the wheel and the contacts row instead of landing on the contacts.</li>
-<li><strong>His calls, step by step (2026-10-09).</strong> A Therapist call about a new mechanic is now a short sequence (<code>nodeCoach</code> guides, <code>placeIncoming</code> steps): each line lights up exactly what he means (spotlight, the rest dimmed, a gold label with a pixel arrow: THEIR LINE, THE FLICKER, YOUR WHEEL, LITTLE SCREEN, or the friend&#39;s name in the dock) and the call box moves to the top when the target is low. After he hangs up, one plain line stays by the target (&quot;Try a feeling. Watch the little screen.&quot; / &quot;Deborah is here when you want a read.&quot;) until the player tries it (any pick, a call, or the next answer). Deliberately observational: he points at what to watch, never which feeling or answer is right (player&#39;s decision). The call triggers once the question and wheel are up (not on a timer). The first real battle (Deborah) also gets a short reminder call about the little screen, pointing at each piece in place (their line + yours, the little screen, the needle; &quot;It&#39;s not grading you. It&#39;s just showing you.&quot;); the tutorial keeps its full exercise, jokes and class asides (user: do both). oscilloscope.js gained <code>rectOf(which)</code> for spotlighting a drawn piece.</li>
-<li><strong>What moved: just numbers (2026-10-09).</strong> Tried a big center pop-up of the changed meters flying back to the bar; too dramatic (playtest), removed. What stays: on every change a +1 / -1 number by that meter&#39;s icon in the top-right bar, gold drifting up / red drifting down, ~2.4 s (<code>.dx-status__delta</code>). The tiny words under the bar are gone. Superseded note follows. <strong>(Superseded) What moved, shown not told (2026-10-09).</strong> The gold meter sentences were too abstract (playtest). Now, right after the player&#39;s line (or the reaction, if no spoken line), each meter that changed pops up big in the empty lower middle with its number (+1 / -1), its cells filling or draining (gold good, red bad; the lake as a drop in its current water color), then flies into its spot in the bar / the lake gauge (<code>meterMoment</code>, <code>meterIcon</code> exported from statusBar.js, Web Animations, never blocks a tap). Every tutorial answer and the first 6 battle answers; after that the bar&#39;s own +1 / -1 floats off each icon on every change (<code>.dx-status__delta</code>). The tiny words under the bar are gone (the tutorial&#39;s naming flash keeps its word).</li>
-<li><strong>Same day, follow-ups (2026-10-09).</strong> New info in battles now comes as an incoming call from the Therapist (<code>placeIncoming</code>): it rings on repeat, the game waits until you tap to answer, he says it in his voice (&quot;It&#39;s me. I&#39;m between clients, this&#39;ll be quick...&quot;), hangs up, and the piece he talked about glows gold until you do it (coach.until). Replaces the in-place coach lines. He only calls about mechanics the tutorial never showed: a mask, a new friend in your phone (the shape / needle / circle and his number were practiced in his session, so those calls were cut). While it rings his T sits above the dim, glowing, exactly over the dock T (<code>.dx-call__ringing</code>; floats near the top if the dock is hidden). The dock T is hidden while it rings (it showed through the dim as a second T) and the lit one uses the same border-box size. The card now says &quot;Swipe to respond.&quot; Meter tags now show right after the player&#39;s own line (say stage), under the reaction only for answers with no spoken line. Tutorial exercise opens with his class aside for everyone (gun rights / not religious but driven by data / mom&#39;s crystal shelf) plus a class comparison; the near comments no longer repeat it. TRUTH / LIE arrows are pixel SVG arrows (the pixel font has no ← →; they fell back small and low), also on the intake&#39;s labels. Vignettes off the text: the lie haze sits behind the dialog content (z-index 0), the fear vignette closes in less (40px/12px at 0.55).</li>
-<li><strong>Learn by doing (2026-10-09, playtest: &quot;too many clickthroughs, not enough interaction&quot;).</strong> Therapist outro cut from 35 taps / 740 words to 13 taps / ~265, keeping his humor and class asides (folded into lines he already says). His find-me exercise is one step that teaches by reacting: each pick gets a hint saying what it drew (busy shape = close; needle left = pulling apart) and his own class comment (new manuscript TRYNEAR / TRYFAR: rifling, Jacob and the angel, tuning forks; needle jokes), with that scope piece glowing gold. Meter tags: after every tutorial answer and the first 6 battle answers, gold lines under the reaction say what moved (&quot;Battery ▼ that cost you&quot;, &quot;Lake ▲ lies go down easy&quot;), built after the reaction types so a mid-line lake reveal counts. Coach lines (no popups) in real battles, once a run each: a mask, a new friend in the phone, the Therapist&#39;s number, the first busy shape / needle-left / circle; each waits for its action (sync, pick, call, swipe) with a gold glow on the piece. The science of the screen moved to the first call to the Therapist in a battle (contacts.js explain, with the interval tones). FEELZ tip popups switched off (TIPS_ENABLED = false; code kept). Fixes: the opening Toback quote&#39;s second screen opens with a quote mark (it was rendering as grey narration); the hung-up call no longer resizes the portrait (a comment had split the hung-up fade rule, so the portrait picked up the scope band&#39;s top/height; restored the fade). Crash report (restart in the third-floor hallway): a muted scripted run Therapist -&gt; walk-home -&gt; hallway threw no errors, heap ~13 MB; waiting on the tester&#39;s device and browser. Known: Guns only sees the near comment in the exercise (both non-target Guns feelings are two steps from Sadness) unless a gifted feeling is far.</li>
-<li><strong>Rest by outcome, the walk out, his voicemail (2026-10-04).</strong> Rest moved from encounter start to encounter end (<code>restAfter</code> in cardEngine): connected -&gt; battery +3 (soft-capped, can pass 5); otherwise up to +2 toward 5, never down. Shown as a short exit beat (<code>showRest</code>: THEY LET YOU IN / YOU WALK IT OFF / STILL CHARGED, a 10-cell pixel battery with the new cells charging in gold, one blip per point, tap to go on); not in the tutorial. Calling the Therapist below bars/Wi-Fi 4 rings out to his voicemail (<code>voicemailFor</code> in contacts.js: names what&#39;s low, bars / Wi-Fi / both), once per encounter, then the plain fail. Tutorial says both (&quot;It charges back between people, more if they let you in&quot;, &quot;You&#39;ll get my voicemail&quot;). Verified live: voicemail at Wi-Fi 3, exit beat +2 after Samun.</li>
-<li><strong>Five fixes from the audit (2026-10-04).</strong> (1+2) Meters: a soft cap in <code>applyStatDelta</code> (<code>softStep</code>, SOFT_BAND 3..7: past the band, moving further out costs 2 points per step) and rest between people (<code>restBetween</code>, battery only, 2 toward 5 at each non-tutorial encounter start). Sim: all-truth red-battery answers 17/19 -&gt; 0, pinned-meter answers 55 -&gt; 29 (mixed play 0). Rest originally covered all meters but floored trust at 5 before Rick, making his shut-down unreachable; now battery only, and Rick&#39;s GATE moved trust &lt; 3 -&gt; &lt; 4 (random runs reaching it: 2.7% old, 1.2% now). (3) One fog rule: calls blur below Wi-Fi 4 (<code>FOG_WIFI</code>), the same line as the Therapist and tips (was debt 6). (4) Tips sit just above the contacts row (<code>attach(stage, floorEl)</code>), slimmer; measured clear of the dock at 400x860. (5) <code>forgetMeters()</code> on chapter mount (no phantom meter changes after a restart or debug jump); the Therapist&#39;s bars/Wi-Fi warnings now fire at exactly 4 (they needed &lt;= 3, below his own cutoff) and pick the lowest low reading.</li>
-<li><strong>Therapist&#39;s parting watch-out (2026-10-04).</strong> New outro line type WATCH [stability|trust|lucidity|integrity|lake|steady] (build-content turns it into a LINE with <code>watch</code>; dialogScene <code>watchFor</code> keeps only the match): lake if debt &gt;= 3, else the lowest meter if &lt;= 4, else steady. Plays just before HANGUP. Tutorial paths land on: all truth -&gt; battery (honesty drains it), lie-truth-lie -&gt; bars, truth-lie-lie -&gt; clock, all lie -&gt; lake, lie-lie-truth -&gt; steady. The Wi-Fi line can&#39;t come up in the tutorial (it doesn&#39;t fog), kept for completeness.</li>
-<li><strong>Data audit of the Wi-Fi change (2026-10-04, scratchpad sim of 6 play styles).</strong> Fixes: (1) the tutorial doesn&#39;t fog (resolveCard <code>{ fog: !npc.reveal }</code>), so a tutorial liar leaves at Wi-Fi 4 instead of 2; (2) epilogues are now high/low per meter (endings.json <code>{ high, low }</code>, <code>getEpilogueLine</code>): the old one-direction lines told an honest player &quot;Integrity never came back&quot; and a Wi-Fi-0 liar &quot;You saw it clearly.&quot; FEELZ tips now stay until tapped closed (✕). Known, left alone: Wi-Fi pins at 10 for anyone lying under about half the time (truth +1/+2 vs lie -1), so only mostly-liars lose tips; the Therapist&#39;s Wi-Fi/bars health lines (value &lt;=3) can never play because he won&#39;t pick up below 4.</li>
-<li><strong>Lies fog the Wi-Fi; tips need it (2026-10-04).</strong> Lucidity only ever rose (one Therapist lie aside), so any gate on it never fired. Now every lie with no authored lucidity change applies LIE_FOG -1 (engine/cardEngine.js), the tutorial says so (&quot;Every lie fogs it a little&quot;), and FEELZ tips show only at lucidity 4+ (two arcs; a skipped tip is not used up). The Therapist&#39;s existing call gate (bars and Wi-Fi 4+) now actually bites for liars. Popup layering: body line 450 &lt; calls/connect 470 &lt; tips 480 &lt; IT/SO 500.</li>
-<li><strong>The science of the scope, by class (2026-10-04).</strong> After part one of the exercise the Therapist explains it plainly (Lissajous figure: your feeling drives x, theirs y; same speed a circle, different speeds tangle; wheel neighbors are simple ratios, opposites the tritone; the needle is phase correlation), then reluctantly gives a class metaphor with a disclaimer about himself: Guns rifling (&quot;I don&#39;t own a gun. You&#39;re within your rights to&quot;), Bible Jacob and the angel (&quot;I&#39;m not religious... bear with me, I&#39;m driven by data&quot;), Crystals tuning forks (&quot;My mom was into all that... I didn&#39;t inherit it&quot;). Needle metaphors follow (same target / praying for the same thing / auras in phase). Adds about 5 taps. The science lines play the intervals as he names them ({cue:tone_unison|tone_fifth|tone_tritone} -&gt; audio.playIntervalDemo, two struck triangle tones with the music ducked). Character note: he reads as ADHD/neurodivergent (awkward self-awareness out loud, data-driven, neutral about the job); keep that voice.</li>
-<li><strong>The opponent&#39;s weather (2026-10-04).</strong> Each opponent seasons their side of the screen (<code>ui/opponentFx.js</code> + <code>.dx-opfx--*</code>): Deborah wet ink, Rwanda paint-over, Samun last call, Rick engine heat, Therapist bad connection. Portrait, their words (text-shadow only), scope band and a canvas behind the content; meters, lake, card, wheel, dock untouched (checked: card filter none, status bar transform none). Driver: phase ceiling x closeness (trust clears, sync settles 1.4 s), pulses on master loudness. Note: rAF doesn&#39;t run with the browser pane hidden, so verify visually with the pane open.</li>
-<li><strong>Scope taught by doing, reminded by FEELZ, meters you can see (2026-10-04).</strong> Therapist exercise is now two TRYFEEL steps (<code>{want:miss}</code>, then a <code>{mask:Happy}</code> find step; new tags in SCRIPT_FORMAT). The vectorscope now compares against the real mood, not a mask (so &quot;the shape doesn&#39;t lie&quot; holds in every battle; it used to answer to the cover). Mask flicker lengthened (420 ms every 2.2 s). FEELZ tips (<code>ui/feelzTip.js</code>, <code>showTip</code>/<code>scopeTip</code> in dialogScene, <code>run.tipsShown</code>): mask, shape, needle, circle, dots, once a run, not in the tutorial, with a gold frame on that piece (<code>getHighlight</code> in oscilloscope.js). Status bar: changed cells animate (<code>is-gain</code>/<code>is-loss</code>), sparks on a rise, glitch on a drop; the clock text moved into its own span so sparks survive the tick. Verified live: both exercise steps (hint text, hold until done), mask and shape tips with frames, 23 animated cells after an answer.</li>
-<li><strong>Lying feels good; the cost is quiet (2026-10-04).</strong> Playtest: the lake &quot;doesn&#39;t move&quot; and nothing tempts you to lie. The numbers already moved fast (+2 to +4 a lie, a forced Reckoning at 10 inside Deborah), so instead of harsher debt the lie is made pleasant and the cut-off removed. (1) Debt 10 no longer jumps to the Reckoning: all four NPCs are always met, debt only picks the ending. (2) Warm water: an amber haze from the edges (<code>.dx-haze</code>, <code>--haze</code> from <code>engine/lake.js hazeFor</code>) and a master low-pass (<code>audio.setHaze</code>, 20 kHz to 2.4 kHz) thicken with debt; reset on dialog unmount. (3) Relief: <code>audio.playRelief</code> (rolled C major, triangle, ringing) on every lie; IT/SO co-conspirator pairs (<code>COZY_LINES</code>) on a streak of 2+, once per encounter, deferred if a bloom fires, never sharpened. The debt-10 bloom lines rewritten (bottom of the lake, warm, not a verdict). Comforting lies count as bids for Deborah, Samun, Rick (BID: lie). (5) Quiet cost: from debt 6 (<code>FOG_DEBT</code>) calls lose their color and the wheel hint, and the friend adds a <code>foggy</code> line. Each contact now words all 8 moods in their own voice (<code>moods</code>, 40 lines). Tutorial: two new Therapist lines naming the pull and the cost. Endings gallery chips on the chapter card. Verified live: haze at debt 7, relief + IT/SO cheer on the 2nd lie, debt 10 keeps Deborah going.</li>
-<li><strong>Trauma stories are told in silence (<code>showConnection</code>):</strong> when the story starts, their bust comes up close and centered (same layout as the number ask), <code>audio.hush()</code> drops the whole mix (music, chord, typing), and <code>audio.unhush()</code> fades it back over 3 s when the last beat is done. Unmounting always unhushes. Verified: RMS 0.028 before, 0 during, 0.02 after.</li>
-<li><strong>Left:</strong> the other three NPCs have no arrangement yet; the Bridge section isn&#39;t on the ladder; tempo-synced effects and reference-stem A/B aren&#39;t built; the FL playlist order is unread.</li>
+<li><p><strong>Pipeline:</strong> <code>node scripts/build-arrangement.mjs &lt;project.flp&gt; rwanda lake-ulysses --tonic=C</code> reads the FL project directly (<code>scripts/lib/flp.mjs</code>: channels, pattern names, notes; NOT the playlist order, plugin presets or automation) and writes <code>content/arrangements/rwanda.json</code>. Each FL pattern is a section (Intro_A/B/C, Intro_Bridge, Verse_001/002); parts are Organ, Drum 01, Bass. FL&#39;s own MIDI export came out empty for this project, hence the direct read. The synth is Plogue chipsynth C64 (a SID chip), so the voices are SID-style: pulse, triangle, a plucked low-pass, synth drums (<code>shell/arrangementVoices.js</code>). Tuned by ear; the drum key mapping (49 snare, 50 kick, 53 click, 54 hat, 55 open hat) is a guess.</p>
+</li>
+<li><p><strong>Engine:</strong> <code>engine/arrangementClock.js</code> is pure timing in ticks (one position, one tempo, every part off it; ramps; section changes on pattern/bar/beat); <code>shell/arrangement.js</code> plays it on the audio clock, 250 ms ahead, never from timers (so the sideways pause freezes it for free); <code>engine/tempoDirector.js</code> turns relationship numbers (tension, agitation, connection) into a target BPM and section along a five-step ladder (calm 80 / guarded 100 / uneasy 110 / tense 125 / agitated 140); <code>shell/battleMusic.js</code> joins them; <code>shell/encounterMusic.js</code> is the game hook. <code>npm run test:music</code> checks the rules and timing with a fake clock.</p>
+</li>
+<li><p><strong>In the game:</strong> Rwanda&#39;s confrontation cutscene plays Intro_A; the dialog then begins the battle and the director takes it from there (Intro_B at 100 BPM, up the ladder as answers land cold, down as they land warm). Each answer&#39;s <code>trustDelta + stabilityDelta</code> (the number that already bends the leitmotif and chord) feeds the director; being caught contradicting yourself is a connection failure. Rwanda&#39;s old placeholder riff and the heartbeat pulse are off while the arrangement plays; the polychord stays, built on C (<code>tonic</code> in the JSON). Any NPC with an arrangement JSON gets this; the rest keep their leitmotif. Music follows the relationship, not a verdict.</p>
+</li>
+<li><p><strong>Sound player (Settings -&gt; DEBUG -&gt; SOUND PLAYER, <code>ui/soundLab.js</code>):</strong> every track: arrangements (start a battle, push events, auto-escalate/calm, queue sections, mute/solo, audition a voice or drum key, edit the mix, master level, drum map and the tempo ladder live), leitmotifs (play, lean the mood), audio in memory, and every audio file in the build (<code>__AUDIO_FILES__</code>, vite.config.js). Holds the game while open (timers paused, scene music off). SAVE keeps tuning per arrangement on this device and applies it in the game too (<code>shell/soundTuning.js</code>); COPY JSON prints it to be made the default in code.</p>
+</li>
+<li><p><strong>Why the full arrangement was never heard (fixed):</strong> an answer moves trust+stability by only 1-2 points, and the first scaling turned that into tiny nudges, so even an all-cold Rwanda run ended on &quot;uneasy&quot; (Intro_C) and never reached the verses. <code>encounterMusic.react</code> now counts a delta as <code>SENSITIVITY</code> (2) events; checked against Rwanda&#39;s real deltas (all cold: guarded &gt; uneasy &gt; tense &gt; tense, 130 BPM; all warm: calm, 80). The sound player shows which parts are sounding (● organ ● drum ● bass).</p>
+</li>
+<li><p><strong>The confrontation was nearly inaudible (fixed):</strong> its section (Intro_A) is drums only, and the hat/click pieces were ~4x quieter than the kick, organ and bass, so a local run peaked at 0.017 and read as &quot;no music&quot;. Drum pieces rebalanced and the arrangement&#39;s default level raised 0.14 -&gt; 0.24 (peak 0.089 at the confrontation). Saved tuning (<code>shell/soundTuning.js</code>) now keeps only values that differ from the code defaults (v2), and a v1 save&#39;s old default master level is dropped, so default improvements reach you.</p>
+</li>
+<li><p><strong>Scope instruments (<code>ui/oscilloscope.js</code> drawInstruments, <code>getFeelings</code> from dialogScene):</strong> a correlation needle left of the portrait (-1..+1: cos(wheel steps x pi/4) x (0.25 + 0.75 x closeness), wandering less as closeness rises) and a vectorscope right of it: a Lissajous figure whose ratio comes from the steps between your feeling (held, else last pick) and their shown mood on Plutchik&#39;s wheel (0 1:1 circle, 1 2:3, 2 8:9, 3 4:5, 4 7:5 tritone, which keeps rolling). Closeness sets the drift; at full trust with the same feeling it eases into a still, glowing circle. Verified live on Rwanda (Anger vs Anger circle, vs Sadness weave, vs Fear tangle, trusted + Anger a still circle with the needle at +1).</p>
+</li>
+<li><p><strong>Lies that pay now (option A, 2026-10-04):</strong> comforting lies already warmed Deborah, Samun and Rick (trust +1/+2) but never counted toward connecting. Now they are BIDs (<code>BID: lie</code>): deborah_01, deborah_02_denial, samun_01, samun_01_soft, samun_02_enabled, rick_01, rick_01_hard, rick_02_enabled, and rick_03 is <code>both</code>. So a good liar can win their number, the story and the secret track, while the lake pays. Rwanda only warms to the truth (no lie bids): the contrast is deliberate. Balance check: every class can still reach every NPC.</p>
+</li>
+<li><p><strong>Endings gallery (part of option D):</strong> the chapter card shows its four endings as chips, reached by name, the rest as ??? (<code>CHAPTERS[id].endings</code>, main.js endingsRow).</p>
+</li>
+<li><p><strong>Calls vary (<code>engine/contacts.js</code>):</strong> each contact now has <code>afterLast</code> (how you left the last person: connected / pushed / <code>me</code> when it was them; set as <code>run.lastParting</code> when an encounter ends), <code>knows</code> (their history with the person you&#39;re facing, carrying the colored read as <code>{feel}</code>: 10 lines across the chapter&#39;s pairs), and <code>byClass</code> (a tip per class). A call: greeting by your last parting (else a random one) &gt; read through their history (else the generic read) &gt; the Therapist&#39;s vitals &gt; truth/lie advice &gt; class tip &gt; tired line. ~40 new lines, first drafts in code (not yet in the writer handoff).</p>
+</li>
+<li><p><strong>Intake read lights your class (therapist_01):</strong> while he reads your evaluation, the wheel is up but asleep (<code>dormant</code>) with the card hidden; each feeling-colored word in the read carries a <code>{cue:lit_&lt;Feeling&gt;}</code> that lights that slice with its own tone and icon, a 550 ms beat after each; when the prompt ends, any unnamed class slice lights, the wheel wakes, the card appears, and your class&#39;s evaluation sound plays (<code>playClassSigil</code>) as a throwback. Verified live (Anger, then Fear and Sadness, then awake).</p>
+</li>
+<li><p><strong>His last exercise (outro <code>TRYFEEL [class]: {feel:X}&quot;line&quot;</code>):</strong> the wheel comes back without a card: &quot;Find me on your wheel.&quot; Each pick redraws the vectorscope against his feeling; his feeling (Sadness for Guns, Anxiety for Bible/Crystals, never shown) closes it into a still circle with the sync chime, and only then does a tap move on (&quot;There. A circle that holds still...&quot;). Wrong picks and taps hold; the tap that makes the match doesn&#39;t skip. Verified live.</p>
+</li>
+<li><p><strong>The evaluation can&#39;t be skipped:</strong> the FEELZ check-in is a cutscene, so the fast-forward used to skip it; scenes can now carry <code>unskippable: true</code> (sceneSequencer), set on feelz-launch. The intake questions were already unskippable. Verified: no skip button on the check-in, still there on the prologue.</p>
+</li>
+<li><p><strong>Title:</strong> the picture is lifted so the lake fills the upper half, and the logo and ENTER sit together in the middle just under it (logo ~42-58%, ENTER right below); the bottom fifth is the dark wash.</p>
+</li>
+<li><p><strong>The tutorial reveals one piece at a time:</strong> the first question shows only him, his words and the wheel and card. Each meter appears as he names it (<code>{cue:stability|trust|lucidity|integrity}</code> reveals that icon: statusBar <code>hidden</code>/<code>reveal</code>), the lake after the dream question (or early on a lie), the scope&#39;s lines at <code>{cue:scope}</code>, the needle and vectorscope at <code>{cue:instruments}</code>, the contacts dock at TRYCALL. Authored as <code>REVEAL: &lt;meters|debt|scope|instruments|dock&gt; after &lt;node&gt;</code> or <code>REVEAL: &lt;piece&gt; on cue</code> (dialogScene <code>fireCue</code>, oscilloscope <code>getVisibility</code> fades each in over 1 s). NPCs without REVEAL lines show everything. Verified live: each piece appeared on its exact line.</p>
+</li>
+<li><p><strong>Tutorial (therapist manuscript):</strong> the meters reaction now says what each one does (battery low: your calls get heavy; bars gate who opens up; bars + Wi-Fi needed for calls; the clock skips when you lie), and the outro teaches the scope and its two instruments, the music building and the secret track (&quot;something new come in&quot;), the push-away (&quot;listen to the last thing they say&quot;), and the story (&quot;just listen&quot;).</p>
+</li>
+<li><p><strong>Secret track (the hook is built, the music is yours):</strong> name an FL channel starting with &quot;Secret&quot;, rebake, and it becomes a part flagged <code>secret</code>. It plays silently from the start and fades in (4 s) when the player gets close to a full connection — closeness &gt;= <code>secretAt</code> (0.6, one step from trust) — and back out only below 0.45, so it&#39;s a sign they&#39;re almost there. It has a default organ-type voice until tuned. Sound player: SECRET TRACK toggle, the part shows with a star. Verified with a stand-in part: silent at 0.5, in at 0.7 (0 -&gt; 0.98), held at 0.5, out at 0.4, other parts untouched.</p>
+</li>
+<li><p><strong>Pushed away (<code>PUSHAWAY [class]</code>, <code>showPushAway</code>):</strong> an encounter that ends without trust gets the number-ask close-up, but cold (grey edge, a drift tone): they push the player away and say what they wish someone had done, one feeling-colored word as the hint, per class (Guns braced, Bible held on to the right words, Crystals absorbed everything). Written for all four NPCs. Verified live on Rwanda (Guns: &quot;...put it <strong>down</strong>&quot;).</p>
+</li>
+<li><p><strong>IT/SO on the story (<code>STORYIT</code>/<code>STORYSO</code>, <code>showStoryThoughts</code>):</strong> right after the trauma story, in the same silence: IT weighs how true it rings, SO doubts one corner, never the person. Silent popups, NOT sharpened by the lake (the sharpen tags would turn it on the player). Written for all four NPCs. Not yet checked live (the browser pane was in use).</p>
+</li>
+<li><p><strong>Tension follows the battle&#39;s phases, not connection (decided 2026-10-03):</strong> <code>config.drive: &#39;phase&#39;</code> (the game). Each answer given moves the music one step up the ladder (<code>phaseStates</code>: guarded &gt; uneasy &gt; tense &gt; agitated), so Rwanda&#39;s 4-answer fight goes Intro_B 100 BPM &gt; Intro_Bridge 110 &gt; Verse_001 125 &gt; Verse_002 140 whatever you say or however close you get (verified live). Connection and warm/cold answers no longer touch tempo or sections; connection is reserved for unlocking the secret track (design open: which instrument, when it joins, whether the unlock is saved). The old emotion model is still in the director (<code>drive: &#39;emotion&#39;</code>, selectable in the sound player) for experiments.</p>
+</li>
+<li><p><strong>(Superseded by the phase drive above) Instruments build with the conversation, tension only picks tempo and flavor:</strong> the confrontation plays Intro_A (drums); the battle opens on Intro_B (+bass); from the 2nd answer (<code>fullAfterAnswers</code>) every state&#39;s section carries all three parts (calm/guarded Intro_C, uneasy Intro_Bridge, tense Verse_001, agitated Verse_002). So a warm run grows into the whole band at 80 BPM instead of thinning out, and a cold run grows into it harder and faster (130-140). <code>director.answerGiven()</code> counts answers (called from <code>encounterMusic.react</code>); the sound player has an ANSWER button and shows the count. Verified live on Rwanda: drums &gt; +bass &gt; all three at 110 &gt; 114 BPM.</p>
+</li>
+<li><p><strong>What the music follows:</strong> tension comes from how each answer lands (trust+stability delta: warm eases, cold raises, a miss or being caught raises); connection is set outright to the scope&#39;s closeness (syncs, bids, misses; 1 once they trust you), so tempo and section track how close you actually are. Checked on Rwanda&#39;s real deltas: all cold = guarded &gt; uneasy &gt; tense &gt; tense (130 BPM); all warm = calm (80 BPM) by the second answer.</p>
+</li>
+<li><p><strong>(Revised 2026-10-04) Trauma stories: the music steps back, the voices stay.</strong> Total silence read as dead, so only the music ducks (<code>audio.duckMusic</code>, <code>encounterMusic.duck</code>: ambient, leitmotif, arrangement); their words type out with the usual ticks and IT/SO pop up with their sting. Verified live: typing 0.019, idle between lines 0 (music out), IT sting 0.12. The split intake reads now name all three class feelings (Guns: heavy/Sadness, Bible: bad taste/Disgust).</p>
+</li>
+<li><p><strong>Lies pay off (2026-10-09, late).</strong> Audit found: battery and clock were mostly cosmetic, lies were free past a full lake, and finding someone&#39;s feeling was just checking every slice. Now: (A) the battery is a resource. At battery &lt;= 3 (cardEngine LOW_BATTERY) FEELZ dims to save power: the little screen and needle go dark with LOW BATTERY (oscilloscope <code>dimmed</code>); at &lt;= 1 your most-used feeling greys out on the wheel (dartboard <code>exhausted</code>). Lies already recharge; truths drain. Sim (no second-guessing): all-truth dims 12 of 16 battle questions, one lie in three dims 2, more lies 0. (B) Comfort loosens them: a lie that raised their trust makes their next feeling glow on your wheel (like a friend&#39;s read). Fix #3: past debt 10, each lie also costs -1 Wi-Fi and -1 clock (FULL_LAKE_COST). Fix #4: switching to a different feeling on the same question costs 1 battery, straight off the top (no soft cap), so heavy second-guessing can reach empty. None of it applies in the tutorial. The Therapist explains it in two lines after his exercise (battery as what you have left; comfort relaxes people; &quot;I&#39;m not telling you which to make&quot;), and the FEELZ guide has BATTERY and COMFORT entries. Tests: full-lake cost in test:engine.</p>
+</li>
+<li><p><strong>Guide, text size, paging (2026-10-09, late).</strong> Settings &gt; FEELZ GUIDE: every piece of the screen with a small picture and a line or two (battery, bars, Wi-Fi, clock, +1/-1, the lake, the lines, the little screen, the needle, masks, calls, the wheel), always there to look up, never interrupting. It is a drum in the game&#39;s pixel look (hud.js <code>renderGuidePage</code>, CSS <code>.dx-drum</code>): entries on a cylinder, the lit one in a gold frame, words below; drag or flick, scroll, arrow keys, or tap a neighbour, with a tick on each entry. Settings &gt; TEXT SIZE: NORMAL / LARGE (--fs 1.35 -&gt; 1.55 x px); typewriter pages hold 110 characters at LARGE instead of 140 so a page still fits. Long-line audit: every NPC line is &lt;= 170 characters; only the Therapist runs long (by design, he rambles); his 427-character opener now breaks to a fresh page before &quot;So. How are you walking in today?&quot; ({mark:page}, same words). Cleanup: unused meter-tag state, the gold coach-line and old YOU-label CSS.</p>
+</li>
+<li><p><strong>Three quick fixes (2026-10-09, late).</strong> (1) Guns could never hear the Therapist&#39;s far comment in the find-me exercise (Anger and Fear both sit 2 steps from Sadness); his hidden feeling for Guns is now Anger (Fear 4 steps = far, Sadness 2 = near), so every class hears both. (2) FEELZ tip popups removed for good (ui/feelzTip.js, showTip/scopeTip, .dx-tip CSS, run.tipsShown); the Therapist&#39;s calls teach those moments now. (3) Lite mode for phones and low-end devices (shell/perf.js: coarse pointer, &lt;= 4 cores or &lt;= 4 GB; force with localStorage dreamxtreme:lite = 1/0): the scope and opponent weather run at 30 fps, the scope draws every 4th sample and half the figure points with no canvas blur or glow, the weather measures the screen once a second and caps particles at 40, and the costliest CSS filters, blend mode and pulses are off (class is-lite).</p>
+</li>
+<li><p><strong>Music direction (decided 2026-10-09).</strong> The in-browser MIDI/SID synth sound isn&#39;t right for the soundtrack (best for UI). The OST moves to audio stems exported from FL, one folder per NPC, played by one simple stem player; the synth/chip voices stay for UI sounds (stings, blips, call tones). Per NPC: an intro loop, one loop per battle phase at that phase&#39;s real tempo (e.g. 100 / 110 / 125 / 140 BPM; the player swaps on a bar line) or layer stems (drums / bass / lead) faded in per phase, and a secret layer that joins when you&#39;re close to connecting. A small settings file per NPC holds bpm, which stems play per phase, volumes, fade times. Live tempo nudges of +3–5% via playbackRate (raises pitch slightly, reads as tension); no time-stretching (multiple stretched stems drift). The debug Sound Player stays for live level tweaks. Rwanda keeps the FLP synth player until her stems exist. <strong>Waiting on:</strong> Rwanda&#39;s stems from FL. Export spec: sound-handoff/README.md &quot;Stems&quot;; full pipeline: docs/MUSIC_PIPELINE.md.</p>
+</li>
+<li><p><strong>Reduce effects setting (2026-10-09).</strong> Settings &gt; REDUCE EFFECTS (settings.reduceEffects, class is-reduced-effects on <html>): no shakes or flashes (fx.js), no opponent weather, lie haze, feeling tints, meter pops or speaking pulse. Meters, numbers and the gold pointers stay. Next up (agreed): music moves to FL-exported stems per NPC with a small per-NPC settings file (tempo, layers per phase, volumes, secret layer); Rwanda keeps the current FLP synth player until her stems exist.</p>
+</li>
+<li><p><strong>Checkpoints / autosave (2026-10-09).</strong> Every scene start writes a checkpoint (shell/save.js <code>saveCheckpoint</code>: chapter, scene id, the whole run state; key dreamxtreme:checkpoint), cleared at the ending. The HUD shows a pixel spinner + SAVING top left beside the skip button (<code>hud.showSaving</code>); the first time on a device it says &quot;AUTOSAVING. If the game closes, CONTINUE picks up here.&quot; The title gets CONTINUE (and ENTER becomes NEW GAME) when a checkpoint exists; it queues the saved state (debug.js <code>queueRunState</code>) and enters at that scene. A reload mid-chapter (crash, reopened tab) now resumes the checkpoint instead of restarting the chapter fresh, which is the likely cause of the playtest&#39;s &quot;restarted in the apartment&quot;; an explicit link to a different scene still works for debugging. Mid-scene progress isn&#39;t saved (the scene restarts). Tests: 5 checkpoint checks in test:engine.</p>
+</li>
+<li><p><strong>Who&#39;s talking (2026-10-09).</strong> Speech bubbles (<code>speechBubble</code>, CSS <code>.dx-speech</code> — not <code>.dx-bubble</code>, which is the lake tank&#39;s bubbles): their lines on the left framed in their accent color with a name tag and a tail up to the portrait; your SAY on the right under a YOU tag with a tail down; narration (hangup) has none. The speaker glows while their words type (<code>markSpeaking</code>: portrait, or the call avatar); the portrait dims while you talk. The plate under the portrait is hidden in battles (the tag names them; it also cost the room a long question needs: Deborah&#39;s opener overflowed 390x844 by 9px before). The feeling description (feelingIcons.js showBody) now fits the gap between the wheel and the contacts row instead of landing on the contacts.</p>
+</li>
+<li><p><strong>His calls, step by step (2026-10-09).</strong> A Therapist call about a new mechanic is now a short sequence (<code>nodeCoach</code> guides, <code>placeIncoming</code> steps): each line lights up exactly what he means (spotlight, the rest dimmed, a gold label with a pixel arrow: THEIR LINE, THE FLICKER, YOUR WHEEL, LITTLE SCREEN, or the friend&#39;s name in the dock) and the call box moves to the top when the target is low. After he hangs up, one plain line stays by the target (&quot;Try a feeling. Watch the little screen.&quot; / &quot;Deborah is here when you want a read.&quot;) until the player tries it (any pick, a call, or the next answer). Deliberately observational: he points at what to watch, never which feeling or answer is right (player&#39;s decision). The call triggers once the question and wheel are up (not on a timer). The first real battle (Deborah) also gets a short reminder call about the little screen, pointing at each piece in place (their line + yours, the little screen, the needle; &quot;It&#39;s not grading you. It&#39;s just showing you.&quot;); the tutorial keeps its full exercise, jokes and class asides (user: do both). oscilloscope.js gained <code>rectOf(which)</code> for spotlighting a drawn piece.</p>
+</li>
+<li><p><strong>What moved: just numbers (2026-10-09).</strong> Tried a big center pop-up of the changed meters flying back to the bar; too dramatic (playtest), removed. What stays: on every change a +1 / -1 number by that meter&#39;s icon in the top-right bar, gold drifting up / red drifting down, ~2.4 s (<code>.dx-status__delta</code>). The tiny words under the bar are gone. Superseded note follows. <strong>(Superseded) What moved, shown not told (2026-10-09).</strong> The gold meter sentences were too abstract (playtest). Now, right after the player&#39;s line (or the reaction, if no spoken line), each meter that changed pops up big in the empty lower middle with its number (+1 / -1), its cells filling or draining (gold good, red bad; the lake as a drop in its current water color), then flies into its spot in the bar / the lake gauge (<code>meterMoment</code>, <code>meterIcon</code> exported from statusBar.js, Web Animations, never blocks a tap). Every tutorial answer and the first 6 battle answers; after that the bar&#39;s own +1 / -1 floats off each icon on every change (<code>.dx-status__delta</code>). The tiny words under the bar are gone (the tutorial&#39;s naming flash keeps its word).</p>
+</li>
+<li><p><strong>Same day, follow-ups (2026-10-09).</strong> New info in battles now comes as an incoming call from the Therapist (<code>placeIncoming</code>): it rings on repeat, the game waits until you tap to answer, he says it in his voice (&quot;It&#39;s me. I&#39;m between clients, this&#39;ll be quick...&quot;), hangs up, and the piece he talked about glows gold until you do it (coach.until). Replaces the in-place coach lines. He only calls about mechanics the tutorial never showed: a mask, a new friend in your phone (the shape / needle / circle and his number were practiced in his session, so those calls were cut). While it rings his T sits above the dim, glowing, exactly over the dock T (<code>.dx-call__ringing</code>; floats near the top if the dock is hidden). The dock T is hidden while it rings (it showed through the dim as a second T) and the lit one uses the same border-box size. The card now says &quot;Swipe to respond.&quot; Meter tags now show right after the player&#39;s own line (say stage), under the reaction only for answers with no spoken line. Tutorial exercise opens with his class aside for everyone (gun rights / not religious but driven by data / mom&#39;s crystal shelf) plus a class comparison; the near comments no longer repeat it. TRUTH / LIE arrows are pixel SVG arrows (the pixel font has no ← →; they fell back small and low), also on the intake&#39;s labels. Vignettes off the text: the lie haze sits behind the dialog content (z-index 0), the fear vignette closes in less (40px/12px at 0.55).</p>
+</li>
+<li><p><strong>Learn by doing (2026-10-09, playtest: &quot;too many clickthroughs, not enough interaction&quot;).</strong> Therapist outro cut from 35 taps / 740 words to 13 taps / ~265, keeping his humor and class asides (folded into lines he already says). His find-me exercise is one step that teaches by reacting: each pick gets a hint saying what it drew (busy shape = close; needle left = pulling apart) and his own class comment (new manuscript TRYNEAR / TRYFAR: rifling, Jacob and the angel, tuning forks; needle jokes), with that scope piece glowing gold. Meter tags: after every tutorial answer and the first 6 battle answers, gold lines under the reaction say what moved (&quot;Battery ▼ that cost you&quot;, &quot;Lake ▲ lies go down easy&quot;), built after the reaction types so a mid-line lake reveal counts. Coach lines (no popups) in real battles, once a run each: a mask, a new friend in the phone, the Therapist&#39;s number, the first busy shape / needle-left / circle; each waits for its action (sync, pick, call, swipe) with a gold glow on the piece. The science of the screen moved to the first call to the Therapist in a battle (contacts.js explain, with the interval tones). FEELZ tip popups switched off (TIPS_ENABLED = false; code kept). Fixes: the opening Toback quote&#39;s second screen opens with a quote mark (it was rendering as grey narration); the hung-up call no longer resizes the portrait (a comment had split the hung-up fade rule, so the portrait picked up the scope band&#39;s top/height; restored the fade). Crash report (restart in the third-floor hallway): a muted scripted run Therapist -&gt; walk-home -&gt; hallway threw no errors, heap ~13 MB; waiting on the tester&#39;s device and browser. Known: Guns only sees the near comment in the exercise (both non-target Guns feelings are two steps from Sadness) unless a gifted feeling is far.</p>
+</li>
+<li><p><strong>Rest by outcome, the walk out, his voicemail (2026-10-04).</strong> Rest moved from encounter start to encounter end (<code>restAfter</code> in cardEngine): connected -&gt; battery +3 (soft-capped, can pass 5); otherwise up to +2 toward 5, never down. Shown as a short exit beat (<code>showRest</code>: THEY LET YOU IN / YOU WALK IT OFF / STILL CHARGED, a 10-cell pixel battery with the new cells charging in gold, one blip per point, tap to go on); not in the tutorial. Calling the Therapist below bars/Wi-Fi 4 rings out to his voicemail (<code>voicemailFor</code> in contacts.js: names what&#39;s low, bars / Wi-Fi / both), once per encounter, then the plain fail. Tutorial says both (&quot;It charges back between people, more if they let you in&quot;, &quot;You&#39;ll get my voicemail&quot;). Verified live: voicemail at Wi-Fi 3, exit beat +2 after Samun.</p>
+</li>
+<li><p><strong>Five fixes from the audit (2026-10-04).</strong> (1+2) Meters: a soft cap in <code>applyStatDelta</code> (<code>softStep</code>, SOFT_BAND 3..7: past the band, moving further out costs 2 points per step) and rest between people (<code>restBetween</code>, battery only, 2 toward 5 at each non-tutorial encounter start). Sim: all-truth red-battery answers 17/19 -&gt; 0, pinned-meter answers 55 -&gt; 29 (mixed play 0). Rest originally covered all meters but floored trust at 5 before Rick, making his shut-down unreachable; now battery only, and Rick&#39;s GATE moved trust &lt; 3 -&gt; &lt; 4 (random runs reaching it: 2.7% old, 1.2% now). (3) One fog rule: calls blur below Wi-Fi 4 (<code>FOG_WIFI</code>), the same line as the Therapist and tips (was debt 6). (4) Tips sit just above the contacts row (<code>attach(stage, floorEl)</code>), slimmer; measured clear of the dock at 400x860. (5) <code>forgetMeters()</code> on chapter mount (no phantom meter changes after a restart or debug jump); the Therapist&#39;s bars/Wi-Fi warnings now fire at exactly 4 (they needed &lt;= 3, below his own cutoff) and pick the lowest low reading.</p>
+</li>
+<li><p><strong>Therapist&#39;s parting watch-out (2026-10-04).</strong> New outro line type WATCH [stability|trust|lucidity|integrity|lake|steady] (build-content turns it into a LINE with <code>watch</code>; dialogScene <code>watchFor</code> keeps only the match): lake if debt &gt;= 3, else the lowest meter if &lt;= 4, else steady. Plays just before HANGUP. Tutorial paths land on: all truth -&gt; battery (honesty drains it), lie-truth-lie -&gt; bars, truth-lie-lie -&gt; clock, all lie -&gt; lake, lie-lie-truth -&gt; steady. The Wi-Fi line can&#39;t come up in the tutorial (it doesn&#39;t fog), kept for completeness.</p>
+</li>
+<li><p><strong>Data audit of the Wi-Fi change (2026-10-04, scratchpad sim of 6 play styles).</strong> Fixes: (1) the tutorial doesn&#39;t fog (resolveCard <code>{ fog: !npc.reveal }</code>), so a tutorial liar leaves at Wi-Fi 4 instead of 2; (2) epilogues are now high/low per meter (endings.json <code>{ high, low }</code>, <code>getEpilogueLine</code>): the old one-direction lines told an honest player &quot;Integrity never came back&quot; and a Wi-Fi-0 liar &quot;You saw it clearly.&quot; FEELZ tips now stay until tapped closed (✕). Known, left alone: Wi-Fi pins at 10 for anyone lying under about half the time (truth +1/+2 vs lie -1), so only mostly-liars lose tips; the Therapist&#39;s Wi-Fi/bars health lines (value &lt;=3) can never play because he won&#39;t pick up below 4.</p>
+</li>
+<li><p><strong>Lies fog the Wi-Fi; tips need it (2026-10-04).</strong> Lucidity only ever rose (one Therapist lie aside), so any gate on it never fired. Now every lie with no authored lucidity change applies LIE_FOG -1 (engine/cardEngine.js), the tutorial says so (&quot;Every lie fogs it a little&quot;), and FEELZ tips show only at lucidity 4+ (two arcs; a skipped tip is not used up). The Therapist&#39;s existing call gate (bars and Wi-Fi 4+) now actually bites for liars. Popup layering: body line 450 &lt; calls/connect 470 &lt; tips 480 &lt; IT/SO 500.</p>
+</li>
+<li><p><strong>The science of the scope, by class (2026-10-04).</strong> After part one of the exercise the Therapist explains it plainly (Lissajous figure: your feeling drives x, theirs y; same speed a circle, different speeds tangle; wheel neighbors are simple ratios, opposites the tritone; the needle is phase correlation), then reluctantly gives a class metaphor with a disclaimer about himself: Guns rifling (&quot;I don&#39;t own a gun. You&#39;re within your rights to&quot;), Bible Jacob and the angel (&quot;I&#39;m not religious... bear with me, I&#39;m driven by data&quot;), Crystals tuning forks (&quot;My mom was into all that... I didn&#39;t inherit it&quot;). Needle metaphors follow (same target / praying for the same thing / auras in phase). Adds about 5 taps. The science lines play the intervals as he names them ({cue:tone_unison|tone_fifth|tone_tritone} -&gt; audio.playIntervalDemo, two struck triangle tones with the music ducked). Character note: he reads as ADHD/neurodivergent (awkward self-awareness out loud, data-driven, neutral about the job); keep that voice.</p>
+</li>
+<li><p><strong>The opponent&#39;s weather (2026-10-04).</strong> Each opponent seasons their side of the screen (<code>ui/opponentFx.js</code> + <code>.dx-opfx--*</code>): Deborah wet ink, Rwanda paint-over, Samun last call, Rick engine heat, Therapist bad connection. Portrait, their words (text-shadow only), scope band and a canvas behind the content; meters, lake, card, wheel, dock untouched (checked: card filter none, status bar transform none). Driver: phase ceiling x closeness (trust clears, sync settles 1.4 s), pulses on master loudness. Note: rAF doesn&#39;t run with the browser pane hidden, so verify visually with the pane open.</p>
+</li>
+<li><p><strong>Scope taught by doing, reminded by FEELZ, meters you can see (2026-10-04).</strong> Therapist exercise is now two TRYFEEL steps (<code>{want:miss}</code>, then a <code>{mask:Happy}</code> find step; new tags in SCRIPT_FORMAT). The vectorscope now compares against the real mood, not a mask (so &quot;the shape doesn&#39;t lie&quot; holds in every battle; it used to answer to the cover). Mask flicker lengthened (420 ms every 2.2 s). FEELZ tips (<code>ui/feelzTip.js</code>, <code>showTip</code>/<code>scopeTip</code> in dialogScene, <code>run.tipsShown</code>): mask, shape, needle, circle, dots, once a run, not in the tutorial, with a gold frame on that piece (<code>getHighlight</code> in oscilloscope.js). Status bar: changed cells animate (<code>is-gain</code>/<code>is-loss</code>), sparks on a rise, glitch on a drop; the clock text moved into its own span so sparks survive the tick. Verified live: both exercise steps (hint text, hold until done), mask and shape tips with frames, 23 animated cells after an answer.</p>
+</li>
+<li><p><strong>Lying feels good; the cost is quiet (2026-10-04).</strong> Playtest: the lake &quot;doesn&#39;t move&quot; and nothing tempts you to lie. The numbers already moved fast (+2 to +4 a lie, a forced Reckoning at 10 inside Deborah), so instead of harsher debt the lie is made pleasant and the cut-off removed. (1) Debt 10 no longer jumps to the Reckoning: all four NPCs are always met, debt only picks the ending. (2) Warm water: an amber haze from the edges (<code>.dx-haze</code>, <code>--haze</code> from <code>engine/lake.js hazeFor</code>) and a master low-pass (<code>audio.setHaze</code>, 20 kHz to 2.4 kHz) thicken with debt; reset on dialog unmount. (3) Relief: <code>audio.playRelief</code> (rolled C major, triangle, ringing) on every lie; IT/SO co-conspirator pairs (<code>COZY_LINES</code>) on a streak of 2+, once per encounter, deferred if a bloom fires, never sharpened. The debt-10 bloom lines rewritten (bottom of the lake, warm, not a verdict). Comforting lies count as bids for Deborah, Samun, Rick (BID: lie). (5) Quiet cost: from debt 6 (<code>FOG_DEBT</code>) calls lose their color and the wheel hint, and the friend adds a <code>foggy</code> line. Each contact now words all 8 moods in their own voice (<code>moods</code>, 40 lines). Tutorial: two new Therapist lines naming the pull and the cost. Endings gallery chips on the chapter card. Verified live: haze at debt 7, relief + IT/SO cheer on the 2nd lie, debt 10 keeps Deborah going.</p>
+</li>
+<li><p><strong>Trauma stories are told in silence (<code>showConnection</code>):</strong> when the story starts, their bust comes up close and centered (same layout as the number ask), <code>audio.hush()</code> drops the whole mix (music, chord, typing), and <code>audio.unhush()</code> fades it back over 3 s when the last beat is done. Unmounting always unhushes. Verified: RMS 0.028 before, 0 during, 0.02 after. <em>(Superseded 2026-10-04: the music ducks instead (<code>duckMusic</code> + <code>encounterMusic.duck</code>); <code>hush</code>/<code>unhush</code> were removed 2026-10-30.)</em></p>
+</li>
+<li><p><strong>Left:</strong> the other three NPCs have no arrangement yet; the Bridge section isn&#39;t on the ladder; tempo-synced effects and reference-stem A/B aren&#39;t built; the FL playlist order is unread.</p>
+</li>
+<li><p><strong>Masks and earned lines made readable (2026-12-16).</strong> Replaces the &quot;blink is the only tell&quot; and &quot;secret option styled like the others&quot; behavior above.</p>
+<ul>
+<li><strong>The line you earn</strong> (<code>ui/carriedLine.js</code>): fixing an object prints a class-colored note (pixel picture of the object + the line), docked at the foot of the room; the confrontation brings the same note back 0.7 s after the other options with the object&#39;s sound. Its space is held from the start. The fogged bluff stays a plain option.</li>
+<li><strong>Mask rules and words</strong> (<code>engine/masks.js</code>): a mask comes off when you felt it with them or pushed their guard to <code>MASK_SLIP_AT</code> (now 4, was 3: at 3 only a landed first-card bait could do it). Deborah&#39;s and Rwanda&#39;s <code>_01_secret</code> gained a MASK, so all four have one there, already cracked.</li>
+<li><strong>Portrait glitch</strong> (<code>ui/portraitGlitch.js</code>), calmed 2026-12-16 after a playtest (&quot;lots of graphic flickering&quot;): no torn strips, no steps. One band of the real color in the tint layer (<code>bandFor</code>): drifts up on <code>MASK_BEAT</code> (every 3.8 s) as a hint, opens across the eyes and holds once you&#39;re close, opens fully in 900 ms when the mask comes off. The glitch band (hint, crack) is hard-edged; color changes caused by your choices are feathered: the mask coming off softens as it opens, and a plain change of feeling washes up the picture over 900 ms (<code>washAt</code>; the scene keeps <code>portraitTint</code> so it carries over a redraw): no hard cuts between colors. <strong>Analog signal (2026-12-16):</strong> the band is a bad broadcast drawn on a canvas (rows bend, color slips off the drawing, static), as bad as your Lucidity is low (<code>signalNoise</code>: lies fog it, truth clears it). Fogged (Wi-Fi under 4) about half the hidden color is lost to grey and a colorless tear rolls through anyone&#39;s picture between mask beats (<code>rollFor</code>). Feeling it with them tunes it in; the art is clean outside the band and once settled. <strong>Other meters (2026-12-18, <code>engine/sight.js</code>):</strong> Integrity under 4, your own feeling&#39;s color takes rows of the band and rolls through anyone&#39;s picture (projection); battery under 3, the picture is dim and the band is faint and sinks back partway. Only the lowest meter shows. The first time each happens in a run, the swipe card says why (<code>SIGHT_LINES</code>, <code>coachSeen</code> keys <code>sight_*</code>; off with TIPS). Bars (Trust) have no effect on the picture, on purpose. Tests hold it under 5% of the picture a frame. Reduce Effects: still. The tint layer no longer uses a CSS mask.</li>
+<li><strong>The mask lesson left the opening call</strong> (same playtest): each mechanic is taught where it first appears. One step in Deborah&#39;s or Rwanda&#39;s tip call if they&#39;re masked, the full lesson with Samun.</li>
+<li><strong>Black text outline</strong> (<code>--over-art</code>) is for the Toback quote only; it had spread to every scene with looping art.</li>
+</ul>
+</li>
+<li><p><strong>A new feeling is one object you can follow (2026-12-16).</strong> Replaces &quot;no announcement&quot; for gifts and Trust. As their reaction lands, its picture comes loose from their portrait beside a line saying why (<code>GIFT_LINES</code> in <code>engine/unlocks.js</code>, by person and truth/lie); on the next wheel the same picture flies in and the slice opens under it; a tag (FROM DEBORAH) stays until you first use it. Trust sends one piece per person, tagged &quot;DEBORAH + RWANDA LET YOU IN&quot;. Look: <code>ui/feelingGift.js</code>. <code>run.pendingFresh</code> is now a queue saved with the run, one entrance a card, so a feeling earned on someone&#39;s last card arrives with the next person (it used to get no entrance). One earned on Rick&#39;s last card still has no wheel to land on: the reckoning has none.</p>
+</li>
 </ul>
 <p><strong>Open (raised 2026-09-30, not decided):</strong></p>
 <ul>
@@ -1759,6 +1844,8 @@ last page with no opening one.</li>
 <li><strong>Tutorial hats (2026-10-10):</strong> the hat gag starts in his tutorial, tied to what he is explaining (<code>TUTORIAL_HATS</code> and <code>tutorialHatForBeat</code> in engine/characters.js; <code>dialogScene</code> applies them; <code>portrait.setHat()</code> swaps live, even mid-line). Bare to start, then: battery old man, Bars bunny, Wi-Fi sombrero, clock derby, the meters page ends bare; &quot;thoughts that are not yours&quot; fez; the dream sombrero, his lake answer pork pie; homework top hat, the scope lesson derby, the mask exercise jester, the shape that holds still bare, practical stuff old man, &quot;tell them what they want to hear&quot; jester, the call to him fez, &quot;two of me&quot; derby; each watch-out its own (old man, bunny, sombrero, derby, pork pie, &quot;everything&#39;s holding&quot; top hat). All 8 hats appear (tested). The browser run confirmed the hat changes live (bare, fez, derby, old man).</li>
 <li><strong>Deborah and Samun placeholders, animated idle (2026-10-10):</strong> from the Drive <code>NPCs/Deborah</code> and <code>NPCs/Samun</code> folders. Deborah: <code>Profile_Deborah01</code> (idle, shut mouth), <code>02</code> (squint), <code>03</code> (open mouth), <code>_ANI</code> (talk loop, 3 frames: shut, squint, open, so frame 0 is her rest picture; tested byte-identical to the idle still). <code>02</code> and <code>03</code> are kept as extra pieces <code>squint</code> and <code>open</code>, not mapped to a state (a gasp for react_hit is the obvious use, left for the final art). Samun: <code>Samunneutral.gif</code>, 9 frames at 100 ms drawn at 1920x1920 (exact 10x, verified), a mouth-shut idle loop with wandering eyes and a blink; no talk loop. <code>scripts/import-character-gifs.mjs</code> now takes a <code>names.json</code> per folder (artist&#39;s file name to our state), accepts whole multiples of 192 and checks the downscale is exact, and stores per-frame <code>delays</code> when a GIF&#39;s frames are uneven (<code>characterArt</code> passes them through; even ones stay <code>fps</code>). New logic: an animated <code>idle</code> is a <strong>rest cycle</strong>: <code>restArt</code> marks it <code>cycle</code>, <code>npcPortrait</code> rests on frame 0 and every <code>idleGapMs()</code> (2.5 to 6.5 s, random, <code>IDLE_GAP_MS</code> in engine/characters.js) plays it once with exact timing, then settles; speech, a wait, a reaction or a held state cancel and re-arm it. Samun with no talk loop: <code>talk</code> falls back to <code>idle</code>, so his mouth never moves (the glance keeps playing). Friend calls from either now show their face too (<code>callAvatar</code> takes any NPC with an idle). Checked in the browser: harness page for the state machine (Deborah speak on/off, Samun&#39;s cycle) and the real dialog scenes (<code>#/chapter/lake-ulysses/deborah</code> and <code>/samun</code> both show the new portraits); the pane is throttled so the cycle&#39;s real-time gaps were not watched. Not wired anywhere yet: <code>react_cold</code>, <code>connect</code>, <code>pushaway</code>, <code>trauma_1..5</code> (no gameplay calls them; the story overlay <code>dx-connect is-story</code> is the place).</li>
 <li><strong>Battle art brief for the artists (2026-10-10):</strong> <code>npm run battle-art</code> (<code>scripts/build-battle-art.mjs</code>) writes <code>docs/BATTLE_ART.html</code> and prints <code>docs/BATTLE_ART.pdf</code> (Letter, 12 pages) through headless Edge or Chrome. It is generated, not written: per NPC it takes the feelings they actually show in a battle from their content JSON (a node&#39;s MASK, else its MOOD), the standard states from <code>engine/characters.js</code>, and what is drawn from the character manifests. The finding behind it: the four NPCs show 6 / 5 / 4 / 4 feelings (Trust never), so 38 talk and wait pieces are needed, not 64. Pieces are in waves: 1 idle + talk, 2 the four live reactions + their two most-used feelings, 3 the rest of their feelings; 62 pieces in all. <code>react_cold</code>, <code>connect</code>, <code>pushaway</code> and <code>trauma_1..5</code> are listed as &quot;later&quot; because nothing in the game calls them yet. Page order: cover with progress, how a battle plays and the rules, the whole checklist, a section per NPC (with a real line from the game for each feeling, masks called out), how to send. Re-run it after new art lands (3 of 62 drawn today).</li>
+<li><strong>Production asset bible (2026-10-23):</strong> <code>npm run asset-bible</code> (<code>scripts/build-asset-bible.mjs</code>) writes <a href="ASSET_BIBLE.html"><code>docs/ASSET_BIBLE.html</code></a>, <code>docs/ASSET_BIBLE.pdf</code> (27 pages) and <code>docs/ASSET_BIBLE.csv</code>: every asset the game could use, one square thumbnail each (the real image, or a marked MISSING tile), status have / placeholder / missing / code, size, file path and the scene that uses it. Covers all five NPCs&#39; states (idle, talk, talk_x8, wait_x8, react_x5, connect, pushaway, trauma_1-5; the Therapist per hat), the chapter plates, cutscene, FEELZ feed and morning-after art, endings, UI/HUD, lake and fish, the four mini-game rooms, title, fonts, and a text table of audio (files, OST stems per NPC, every SFX with its use count, stings). Built from the game&#39;s own files (characters.js, the manifests, plates.json, content JSON, audio.js), so it never goes stale: re-run it after any art lands. First run: 98 have, 77 placeholder, 131 missing, 95 code.</li>
+<li><strong>Quick-beat gimmicks removed (2026-10-23):</strong> the four swipe-card steps that ended each walk minigame (THE SMELL, THE DOG BEHIND THE FENCE, DUCK THE HOIST, SOMEONE SHOULDERS PAST) are gone from the STEPS lists; the walks now go straight from the room to the confrontation. Plates, markers and rooms are untouched. The <code>gimmick</code> step type (walkSequencer.js, ui/quickBeat.js) stays in the engine, so one can come back as a single line in a STEPS list (see git history of the four minigame files).</li>
 <li><strong>Bug hunt (2026-10-10):</strong> a scope-aware scan of <code>src</code> and <code>scripts</code> (undefined names, unused bindings) came back clean; every scene loads with no console errors, overflow or clipped text at 390x844, 360x640 and 320x568, also with LARGE text and TIPS on; scripted battles through the real UI (real mouse events in headless Edge) played all four NPCs through connection, push-away and rest with no errors. Fixed: (1) <strong>a sound that failed to load froze the title</strong> (<code>loadAudio</code> in <code>shell/audio.js</code> rejected, and the START jingle&#39;s promise gates the fade into the story): a failed load now returns a second of silence and warns once; (2) <strong>a minigame module that fails to import left a spinner forever</strong> (offline, or an old page across a new deploy): <code>minigameScene</code> now says &quot;The room did not load&quot; and a tap reloads, and the autosave puts the player back in that room (a browser remembers a failed import, so a plain retry cannot work); (3) <strong>guide labels (TIPS) hung off the screen edge</strong> when their target was near a side: the whole label is kept on screen and its arrow slides to keep pointing (<code>guideLabel</code> in <code>dialogScene.js</code>, <code>--arrow-shift</code>); (4) <strong>a flung swipe card made the screen scroll sideways</strong> (<code>.dx-screen</code> had <code>overflow-y: auto</code>, which turns <code>overflow-x</code> off &quot;visible&quot;): <code>overflow-x: hidden</code>; (5) <strong>the settings panel lost its title and RESUME with LARGE text on a small phone</strong>: it scrolls now, and wrapped labels have line room; (6) the stay-in-touch vignette (<code>.dx-connect</code>) was in raw px, so it did not scale on small phones; (7) the lake gauge&#39;s tick numbers were 6.7px, now 8. Not bugs, noted: a new gifted feeling&#39;s entrance locks the other wedges until it is picked; Rwanda earns nothing from an all-lies run (by design). Testing rule: test browsers must not load the game&#39;s audio or video (the user&#39;s IDM grabs them); block <code>*.mp3</code>/<code>*.mp4</code> etc. over CDP and keep game pages out of the Browser pane.</li>
 <li><strong>The face zooms with who is talking (2026-10-10):</strong> their face is <strong>close</strong> (scaled 1.5x) whenever they speak: their prompt, their reaction, a line of the Therapist&#39;s. It drops <strong>back</strong> (to 96 px) the moment you touch the wheel (<code>onUse</code> in <code>feelzDartboard.js</code>, even just to listen), and stays back through your pick, your swipe and your own line; it comes close again when they answer and for the next prompt. State: <code>choosing</code> (true from the first touch until <code>enterNode</code>/a new outro beat), <code>shownBig</code> (what is on screen) and <code>faceWanted()</code> in <code>dialogScene.js</code>; <code>render()</code> rebuilds the face in the last state and eases to the new one (<code>scale</code> transition, 0.28 s in four hard steps; instant with Reduce Effects). It is a <code>scale</code>, not a size, so the layout never moves (before, the 54 px growth pushed the box, card and wheel down as you reached for it); <code>transform-origin: 50% 35%</code> keeps the clock and the first line of their words clear. Checked live: close 143 px, 95 px on finger-down, still 95 after the pick and swipe, 143 again on their reaction and the next prompt, layout tops unchanged.</li>
 <li><strong>Story told once per encounter:</strong> <code>showConnection</code> (the NPC&#39;s story) could replay if being caught contradicting yourself cost a sync and you earned it back; <code>connectionShown</code> now guards it. Recorded the whole story at 150 ms tap pace for Deborah: ten beats, no repeats, so if a repeat is still seen, note which NPC and what the player did.</li>
@@ -2106,6 +2193,10 @@ end-to-end</strong>: HTTPS is live, <code>http://</code> correctly 301-redirects
 </ul>
 <h2 id="doc-handoff--running-it"><a class="anchor" href="#doc-handoff--running-it" aria-label="Link to this section">#</a>Running it</h2>
 <p>See the root <code>README.md</code> for <code>npm install</code> / <code>npm run dev</code> / deploy.</p>
+<ul>
+<li><strong>Stop-motion loops behind the walk expositions (2026-10-23).</strong> A cutscene beat can say <code>&quot;loop&quot;: &quot;lake&quot;</code> (or a list, hard-cut every ~2.3 s): <code>src/ui/stopMotion.js</code> draws a full-screen 1-bit loop live, 12 frames at 6 fps, each element on its own beat (twos/threes), gate weave, grain and one spliced inverted frame, inspired by the pixilation in Tetsuo: The Iron Man. Motifs (placeholders): lake, road, sprinkler, churchSign, dog, stairs, hallway, door, window, rag, bar, dark. Used in <code>prologue.json</code> (lake, road), <code>walk_home.json</code> (dark, road, sprinkler/churchSign/dog, stairs, hallway) and the four confrontation walk-ins&#39; narration beats (Deborah door, Rwanda window, Samun rag, Rick bar; speaking beats keep the oscilloscope, and a loop beat hides the static placeholder <code>sprite</code>). An artist&#39;s frames replace one by putting <code>bgAnim</code> on the beat (it wins). Pauses with the game. Not yet in the asset bible.</li>
+<li><strong>Older iPad boot fix (2026-10-23).</strong> Report: on iPad the logo didn&#39;t draw and the game didn&#39;t start. Not reproduced (no device); fixed the likely causes: the build now targets <code>es2019</code>/<code>safari12</code> (lowers <code>??</code>, <code>?.</code>, <code>??=</code>, which an old Safari can&#39;t parse, killing the whole app), <code>src/polyfills.js</code> (.at, replaceAll, structuredClone), callback-form <code>decodeAudioData</code> in <code>audio.js loadAudio</code>, and ENTER&#39;s start jingle can no longer block the start (<code>main.js beginTransition</code>: caught + 3 s timeout). Needs a re-check on the iPad.</li>
+</ul>
 
       <nav class="pager">
         <a href="#doc-game_manual" data-doc="doc-game_manual"><span>Previous</span>Game Manual</a>
@@ -2235,7 +2326,7 @@ opens each NPC), <code>reckoningScene.js</code> (Pastor Gabriel&#39;s baptism),
 <a class="doc-ref" href="#doc-scene_types" data-doc="doc-scene_types"><code>SCENE_TYPES.md</code></a>.</p>
 <h2 id="doc-architecture--ui-components-srcui"><a class="anchor" href="#doc-architecture--ui-components-srcui" aria-label="Link to this section">#</a>UI components (<code>src/ui/</code>)</h2>
 <p>Small DOM-factory functions (<code>createSwipeCard</code>, <code>createFeelzDartboard</code>,
-<code>createMeterGroup</code>, <code>createNpcPortrait</code>, <code>createLakeGauge</code>,
+<code>createStatusBar</code>, <code>createNpcPortrait</code>, <code>createLakeGauge</code>,
 <code>createSpotlight</code>, <code>createFeelzSilhouette</code>, <code>createItPopup</code>, and more).
 Each one returns <code>{ el, ...helpers }</code>. Reusable across chapters and scene
 types; not required.</p>
@@ -2245,7 +2336,10 @@ types; not required.</p>
 scene sequencer, or not).</li>
 <li>Add content JSON under <code>src/chapters/&lt;id&gt;/content/</code> if it uses the
 card/dialog schema (see <a class="doc-ref" href="#doc-content_schema" data-doc="doc-content_schema"><code>CONTENT_SCHEMA.md</code></a>).</li>
-<li>Register it in <code>CHAPTERS</code> in <code>src/main.js</code>.</li>
+<li>Register it in <code>CHAPTERS</code> in <code>src/chapters/registry.js</code> (list order is
+play order and the number on its card). <code>beta: true</code> is playable
+but marked BETA. <code>soon: true</code> shows a COMING SOON
+slot for a chapter that can&#39;t be played yet.</li>
 </ol>
 <p>That&#39;s the whole integration surface.</p>
 
@@ -2606,7 +2700,7 @@ inverted colors (white box, black text, vs. the rest of the game&#39;s
 black-on-white), and its own display font (<code>--font-it</code>, &quot;VT323&quot; — a rough
 CRT-terminal face) instead of the game&#39;s pixel font — the point is that it
 should read as wrong, not as another piece of UI chrome. No speaker label
-(IT doesn&#39;t announce itself), no choices. It also plays <code>audio.playTyagl()</code>
+(IT doesn&#39;t announce itself), no choices. It also plays <code>audio.playItSting()</code>
 the instant it mounts — the same sting <code>questionnaireScene.js</code> plays under
 the Therapist&#39;s diagnosis, reused deliberately rather than a distinct IT
 sound, since both are &quot;the game reading you&quot; (see IT_DESIGN.md&#39;s &quot;IT is
@@ -3040,13 +3134,20 @@ its name on black.</p>
 </tr>
 </tbody></table>
 <p>Bob Baiter (<code>bob</code>) and the FEELZ ad (<code>ad</code>) already have their pictures.</p>
-<p>Mostly covered (at 2×): the <strong>top 380 px</strong> (the buttons, channel bar,
-scrubber and CLOSE APP), the <strong>bottom 330 px</strong> (the caption box), and the
-<strong>right 90 px</strong> between 40% and 60% down (the flip arrows on a computer).
-Comments scroll over the middle left. <strong>The top 170 px is the preview:</strong> when
+<p>Mostly covered (at 2×): the <strong>top 240 px</strong> (the buttons, the channel&#39;s top
+line, CLOSE APP), the <strong>bottom 330 px</strong> (the live chat, the caption and the
+timeline bar along the bottom edge), and the <strong>right 130 px</strong> in the lower
+half (the rail: likes and the chat button). The flip arrows sit right, 40%
+to 60% down, on a computer only. <strong>The top 170 px is the preview:</strong> when
 the feed bounces or you pull, the next channel shows only its top edge under
 its name, so let the art&#39;s top edge say which channel it is. Tell Claude the frame count and fps when
 the frames are in; each channel is one line in <code>anims.js</code> + <code>feed.json</code>.</p>
+<p><strong>Music:</strong> every channel but Bob&#39;s has PLACEHOLDER synth music
+(<code>shell/feedMusic.js</code>): Samun&#39;s 60s soul on a crappy radio, the documentary&#39;s
+icy bells, Rwanda&#39;s MIDI pop on a little Bluetooth speaker, the Pastor&#39;s
+organ on TV, the bar&#39;s bass through the wall, the FEELZ ad jingle. Real
+tracks replace them per channel (an mp3 loop each, mixed already sounding
+like its device).</p>
 <h2 id="doc-asset_sizes--room-objects"><a class="anchor" href="#doc-asset_sizes--room-objects" aria-label="Link to this section">#</a>Room objects</h2>
 <p>Draw at the <strong>2×</strong> size. Clean <strong>white-line art on transparent</strong>: the game tints
 it with the feeling color, so don&#39;t bake color in. Each object also needs a
@@ -4459,7 +4560,7 @@ will blow past its category&#39;s gain and there&#39;s no per-file trim.</p>
 <li><strong>Looping room tone for a scene:</strong> <code>startAmbient(url)</code> on mount,
 <code>stopAmbient()</code> on unmount. A cutscene can declare <code>ambient</code> on the
 scene object and the handler does this for you.</li>
-<li><strong>One-shot SFX:</strong> add a function to <code>audio.js</code> following <code>playTyagl()</code>.
+<li><strong>One-shot SFX:</strong> add a function to <code>audio.js</code> following <code>playItSting()</code>.
 Anything fired rapidly (per keystroke) should be preloaded into a buffer
 once — see <code>preloadTypewriterTick()</code> / <code>playTypewriterTick()</code>.</li>
 <li><strong>NPC leitmotif:</strong> add an entry to <code>LEITMOTIFS</code> in <code>audio.js</code>. A <code>url</code>
@@ -4784,7 +4885,7 @@ colored-initial placeholder whenever it&#39;s unset.</p>
 <tr>
 <td align="left"><code>bust_pastor</code></td>
 <td align="left">bust</td>
-<td align="left">⬜ placeholder is code-drawn pixel art (<code>ui/pastorBust.js</code>: halo, clerical collar, dark wings); replace with a real bust sprite</td>
+<td align="left">✅ the artist&#39;s <code>Pastor_Gabriel.gif</code> (192×192, 5 frames) at <code>characters/gabriel/pastor_gabriel.gif</code>, drawn by <code>ui/pastorBust.js</code></td>
 </tr>
 </tbody></table>
 <hr>
@@ -5579,7 +5680,7 @@ is broken elsewhere.</li>
 <p>How far the player pushes the card picks how they say it
 (<code>src/engine/delivery.js</code>). A node gets four answers instead of two when it
 has all of: <code>-- TRUTH</code>, <code>-- LIE</code> (with a <code>WHITE REACT:</code>), <code>-- SOFT</code> and
-<code>-- BAIT</code>. Samun and Rick use it (Rick&#39;s new lines are <code>TK:</code> placeholders for the writer).</p>
+<code>-- BAIT</code>. Deborah, Rwanda, Samun and Rick all use it (2026-11-02).</p>
 <table>
 <thead>
 <tr>
@@ -5599,7 +5700,7 @@ has all of: <code>-- TRUTH</code>, <code>-- LIE</code> (with a <code>WHITE REACT
 <td>left, all the way</td>
 <td>HARSH TRUTH</td>
 <td><code>-- TRUTH</code></td>
-<td>as authored, guard -2</td>
+<td>as authored plus battery -1, guard -2</td>
 </tr>
 <tr>
 <td>right, a little</td>
@@ -5611,7 +5712,7 @@ has all of: <code>-- TRUTH</code>, <code>-- LIE</code> (with a <code>WHITE REACT
 <td>right, all the way</td>
 <td>BAIT</td>
 <td><code>-- BAIT</code> SAY/REACT/LEDGER</td>
-<td>fixed: bars -2, lake +3, guard -3; bars under 4 and it bounces (a <code>BAITFAIL:</code> line, guard +2, the LIE&#39;s NEXT)</td>
+<td>fixed: bars -2, battery -1, lake +3, guard -3; bars under 4 and it bounces (a <code>BAITFAIL:</code> line, guard +2, the LIE&#39;s NEXT)</td>
 </tr>
 </tbody></table>
 <p><code>-- SOFT</code> and <code>-- BAIT</code> take only SAY, REACT (and <code>REACT [Class]</code>) and, for
@@ -5625,7 +5726,7 @@ CRACK [Bible]: ...
 CRACK [Crystals]: ...
 BAITFAIL: a bait that bounced (one or more; one is picked)
 </code></pre>
-<p>GUARD is how closed they start. At 3 their MASK slips (the real MOOD shows);
+<p>GUARD is how closed they start. At 4 their MASK slips (the real MOOD shows);
 at 0 their STORY plays, opened by the CRACK line, even if they don&#39;t trust
 you yet. While dragging, a strip under the card shows the answer and its
 numbers; low battery, fogged Wi-Fi, a clock at 2 or under, or being shut out
@@ -5658,7 +5759,10 @@ blip. Used in the therapist&#39;s first reaction as he names each one.</p>
 <p><code>MASK: Feeling</code> on a node: the feeling the NPC shows (screen color,
 oscilloscope) while <code>MOOD:</code> stays the real one that attunement needs.
 Color the prompt&#39;s hint word in the real feeling. Used on Samun&#39;s and
-Rick&#39;s first two questions.</p>
+Rick&#39;s first two questions, and on every NPC&#39;s <code>_01_secret</code> opener, where it
+starts cracked. It must differ from every class&#39;s MOOD on that node. The
+lines said as a mask cracks or comes off are in <code>src/engine/masks.js</code>, per NPC
+and shown feeling: a new pair needs its own (they never name a feeling).</p>
 <h2 id="doc-script_format--story-header"><a class="anchor" href="#doc-script_format--story-header" aria-label="Link to this section">#</a>STORY (header)</h2>
 <p><code>STORY: line</code>, repeatable, in the header: the cutscene the player earns by
 connecting, one line per beat, in order, the same for every class. It plays
@@ -5689,7 +5793,7 @@ right words, Crystals absorbs everything).</p>
 <h2 id="doc-script_format--trynear-tryfar-outro"><a class="anchor" href="#doc-script_format--trynear-tryfar-outro" aria-label="Link to this section">#</a>TRYNEAR / TRYFAR (outro)</h2>
 <p><code>TRYNEAR [class]: &quot;line&quot;</code> and <code>TRYFAR [class]: &quot;line&quot;</code> inside <code>=== OUTRO</code>: what the speaker says while the player hunts for their feeling in a TRYFEEL step. TRYNEAR plays on a pick that&#39;s close on the wheel (a busy shape), TRYFAR on one that&#39;s far (the needle leaning left). They never play as beats of their own; the hint under the line still says what the shape means.</p>
 <h2 id="doc-script_format--tryfeel-outro"><a class="anchor" href="#doc-script_format--tryfeel-outro" aria-label="Link to this section">#</a>TRYFEEL (outro)</h2>
-<p><code>TRYFEEL [Guns|Bible|Crystals]: {feel:Feeling}&quot;line&quot;</code> inside <code>=== OUTRO</code>: the wheel comes back without a card and the line waits while the player tries feelings and watches the vectorscope. <code>{feel:X}</code> is the speaker&#39;s own feeling (never shown, and it must be on that class&#39;s wheel); picking it closes the vectorscope into a still circle, and only then does a tap go on. Describe the feeling, never name it. Optional tags: <code>{mask:Y}</code> makes the line wear Y&#39;s color while X stays what the shape answers to (on a match step, X then flickers underneath, as a battle mask does); <code>{want:miss}</code> turns the step around: any feeling but X moves on (to show what apart looks like), and picking X asks for a different one. The therapist&#39;s exercise is two steps: a <code>{want:miss}</code> step, then a find step.</p>
+<p><code>TRYFEEL [Guns|Bible|Crystals]: {feel:Feeling}&quot;line&quot;</code> inside <code>=== OUTRO</code>: the wheel comes back without a card and the line waits while the player tries feelings and watches the vectorscope. <code>{feel:X}</code> is the speaker&#39;s own feeling (never shown, and it must be on that class&#39;s wheel); picking it closes the vectorscope into a still circle, and only then does a tap go on. Describe the feeling, never name it. Optional tags: <code>{mask:Y}</code> makes the line wear Y&#39;s color while X stays what the shape answers to (on a match step, X then flickers underneath, as a battle mask does); <code>{want:miss}</code> turns the step around: any feeling but X moves on (to show what apart looks like), and picking X asks for a different one. With <code>{mask:Y}</code> on a match step the speaker&#39;s portrait slips too, and finding X takes the mask off (words in <code>src/engine/masks.js</code>); before the little screen is revealed the hints talk about the picture only. The therapist&#39;s call uses one such step.</p>
 <h2 id="doc-script_format--the-intake-read"><a class="anchor" href="#doc-script_format--the-intake-read" aria-label="Link to this section">#</a>The intake read</h2>
 <p>A prompt containing <code>{intake}</code> (the therapist&#39;s first) shows the wheel asleep while he reads the player&#39;s evaluation: each feeling-colored word in the read lights its slice in turn, and the read closes on the class&#39;s evaluation sound. Nothing to author beyond <code>{intake}</code> itself.</p>
 <h2 id="doc-script_format--default-outro-condition"><a class="anchor" href="#doc-script_format--default-outro-condition" aria-label="Link to this section">#</a>[Default] (outro condition)</h2>
@@ -6683,7 +6787,7 @@ on screen exactly as its DOM already said it should.</p>
     </article>
 <article class="doc" id="doc-music_pipeline" data-title="Music Pipeline (FL to game)" data-file="MUSIC_PIPELINE.md" hidden>
       <p class="doc-source">Authoring · <code>docs/MUSIC_PIPELINE.md</code></p>
-      <nav class="doc-toc"><p class="doc-toc-label">On this page</p><ul><li><a href="#doc-music_pipeline--1-the-three-kinds-of-sound">1. The three kinds of sound</a></li><li><a href="#doc-music_pipeline--2-battle-music-the-stem-pipeline-decided-not-built-yet">2. Battle music: the stem pipeline (decided, not built yet)</a></li><li><a href="#doc-music_pipeline--3-what-exists-today-until-stems-replace-it">3. What exists today (until stems replace it)</a></li><li><a href="#doc-music_pipeline--4-ui-sounds-code">4. UI sounds (code)</a></li></ul></nav>
+      <nav class="doc-toc"><p class="doc-toc-label">On this page</p><ul><li><a href="#doc-music_pipeline--1-the-three-kinds-of-sound">1. The three kinds of sound</a></li><li><a href="#doc-music_pipeline--song-list-chapter-1">Song list (Chapter 1)</a></li><li><a href="#doc-music_pipeline--2-battle-music-the-stem-pipeline-built-deborah-uses-it">2. Battle music: the stem pipeline (built; Deborah uses it)</a></li><li><a href="#doc-music_pipeline--3-what-exists-today-until-stems-replace-it">3. What exists today (until stems replace it)</a></li><li><a href="#doc-music_pipeline--4-ui-sounds-code">4. UI sounds (code)</a></li></ul></nav>
       <h1 id="doc-music_pipeline--music-pipeline"><a class="anchor" href="#doc-music_pipeline--music-pipeline" aria-label="Link to this section">#</a>Music pipeline</h1>
 <p>How music and sound get from FL Studio into Dream Xtreme: what exists today,
 what&#39;s decided, and the exact steps for each kind of sound.</p>
@@ -6724,7 +6828,81 @@ from FL</strong>, played as recorded. The browser&#39;s own chip/synth voices ar
 per class). Everything that should sound like <em>your</em> production comes from FL
 as audio.</p>
 <hr>
-<h2 id="doc-music_pipeline--2-battle-music-the-stem-pipeline-decided-not-built-yet"><a class="anchor" href="#doc-music_pipeline--2-battle-music-the-stem-pipeline-decided-not-built-yet" aria-label="Link to this section">#</a>2. Battle music: the stem pipeline (decided, not built yet)</h2>
+<h2 id="doc-music_pipeline--song-list-chapter-1"><a class="anchor" href="#doc-music_pipeline--song-list-chapter-1" aria-label="Link to this section">#</a>Song list (Chapter 1)</h2>
+<p>Saved 2026-12-21. Moods and tempos are starting points, not rules.</p>
+<p><strong>Character songs, first.</strong> Each person has one melody in two songs: in battle
+it wears armor, in the confession it comes off.</p>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Battle theme</th>
+<th>Confession theme (their story)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Deborah</strong></td>
+<td>A hymn that&#39;s too polite, worry under it. ~85 BPM</td>
+<td><em>The phone, face-down.</em> Sparse bells or piano, a note that rings unanswered</td>
+</tr>
+<tr>
+<td><strong>Rwanda</strong></td>
+<td>Done: reworked from <code>EXP_049_</code>, 100 BPM, four stage loops in <code>content/stems/rwanda.json</code> (no secret layer yet)</td>
+<td><em>The portrait.</em> Her melody, slow and unpolished</td>
+</tr>
+<tr>
+<td><strong>Samun</strong></td>
+<td>Done: rebuilt from <code>BigGulpGasPump</code> (FL <code>Project_4retro</code>), 126 BPM, four stage loops in <code>content/stems/samun.json</code> (bass alone, then sparse swung drums, stab, lead hint, full). No secret layer yet</td>
+<td><em>The kitchen floor.</em> The same bounce as a broken music box</td>
+</tr>
+<tr>
+<td><strong>Rick</strong></td>
+<td>Low, heavy, blunt, lots of space. ~75 BPM</td>
+<td><em>The lake.</em> Almost nothing, far-off singing</td>
+</tr>
+</tbody></table>
+<p><strong>The finale.</strong> Pastor Gabriel (the reckoning; bells only today), Endings (one
+song, clean to rotten across the four; none today), Morning after (the last
+feed; borrows <code>lk_01</code> today).</p>
+<p><strong>Already covered:</strong> title, the lake (<code>lk_01</code>), Funky Lantern, the waiting room.</p>
+<p><strong>The player&#39;s state bends the song live</strong> (planned; only the underwater effect
+exists). No extra versions to write, and never a verdict on an answer.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>What you&#39;d hear</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Low battery (Stability)</td>
+<td>Slower, sagging, a dying tape</td>
+</tr>
+<tr>
+<td>Weak Wi-Fi (Lucidity)</td>
+<td>Thin, radio-like, dropouts</td>
+</tr>
+<tr>
+<td>Clock slipping (Integrity)</td>
+<td>Echoes land late</td>
+</tr>
+<tr>
+<td>Few bars (Trust)</td>
+<td>The melody far away; closer as they trust you</td>
+</tr>
+<tr>
+<td>Lies piling up</td>
+<td>Everything underwater (built: <code>setHaze</code>)</td>
+</tr>
+</tbody></table>
+<p>Instruments build with the depth of the conversation, whatever you answer.</p>
+<p><strong>Exports.</strong> Battle: matching 8 or 16 bar loops of drums, bass, melody and
+tension, plus an optional secret layer. Confession: one sparse 60-90 second
+loop, struck and ringing rather than droning, because people are reading. The
+first line of a story stays silent; the theme creeps in after it.</p>
+<p><strong>Where to make them:</strong> <code>E:\2026\Music\dXe</code> (its README says how).</p>
+<hr>
+<h2 id="doc-music_pipeline--2-battle-music-the-stem-pipeline-built-deborah-uses-it"><a class="anchor" href="#doc-music_pipeline--2-battle-music-the-stem-pipeline-built-deborah-uses-it" aria-label="Link to this section">#</a>2. Battle music: the stem pipeline (built; Deborah uses it)</h2>
 <h3 id="doc-music_pipeline--what-you-export-per-npc"><a class="anchor" href="#doc-music_pipeline--what-you-export-per-npc" aria-label="Link to this section">#</a>What you export, per NPC</h3>
 <pre><code>public/assets/&lt;chapter&gt;/music/&lt;npc&gt;/     e.g. public/assets/lake-ulysses/music/rwanda/
   intro.ogg      the confrontation opener
@@ -6791,16 +6969,30 @@ ear, COPY the numbers into <code>music.json</code>.</li>
 <hr>
 <h2 id="doc-music_pipeline--3-what-exists-today-until-stems-replace-it"><a class="anchor" href="#doc-music_pipeline--3-what-exists-today-until-stems-replace-it" aria-label="Link to this section">#</a>3. What exists today (until stems replace it)</h2>
 <ul>
-<li><strong>Rwanda:</strong> her FL project is read directly (<code>scripts/lib/flp.mjs</code>,
+<li><p><strong>Deborah:</strong> stems. Her four stage loops and secret layer are in
+<code>public/assets/lake-ulysses/music/deborah/</code>, her settings in
+<code>src/chapters/lake-ulysses/content/stems/deborah.json</code>, played by
+<code>shell/stemMusic.js</code> (bar math in <code>engine/stemClock.js</code>, tested by
+<code>npm run test:music</code>). One answer moves one stage on; the next loop comes in
+on the next bar line where the song already is. Stems win over an
+arrangement or a leitmotif for the same NPC (<code>shell/encounterMusic.js</code>).
+How the loops were made: <code>E:\2026\Music\dXe</code> (README). Settings live with
+the chapter&#39;s content (not beside the audio), so the game picks a set up by
+just adding the file. No <code>nudge</code> yet.</p>
+</li>
+<li><p><strong>Rwanda:</strong> her FL project is read directly (<code>scripts/lib/flp.mjs</code>,
 <code>npm run build:arrangement</code>) into <code>content/arrangements/rwanda.json</code>, and
 re-played by browser chip voices (<code>shell/arrangement.js</code>,
 <code>arrangementVoices.js</code>), with a tempo ladder by phase
 (<code>engine/tempoDirector.js</code>) and a secret part. It keeps working until her
-stems exist; then her encounter switches to the stem player.</li>
-<li><strong>Everyone else:</strong> a short leitmotif played by chip voices, built from MIDI
-(<code>npm run build:leitmotifs</code> → <code>content/leitmotifs.json</code>).</li>
-<li><strong>Sound Player</strong> (Settings → DEBUG): every track in memory, with levels and
-voices to tune; saves per device, COPY JSON to bake defaults.</li>
+stems exist; then her encounter switches to the stem player.</p>
+</li>
+<li><p><strong>Everyone else:</strong> a short leitmotif played by chip voices, built from MIDI
+(<code>npm run build:leitmotifs</code> → <code>content/leitmotifs.json</code>).</p>
+</li>
+<li><p><strong>Sound Player</strong> (Settings → DEBUG): every track in memory, with levels and
+voices to tune; saves per device, COPY JSON to bake defaults.</p>
+</li>
 </ul>
 <p>Once every NPC has stems, the arrangement/leitmotif code can be retired for
 battle music (keep the chip voices for UI sounds).</p>
@@ -6834,7 +7026,7 @@ atmosphere, not a score.</p>
 <li><strong>Character art (2026-10-10):</strong> the Therapist&#39;s set is in, and placeholders for Deborah (idle, talk loop) and Samun (idle loop). Next: the full Deborah, Rwanda, Samun, Rick sets per <code>docs/CHARACTER_ART.md</code> (idle, talk loop, 8 feeling faces, 5 reactions, connect, pushaway, 5 trauma images each), then wire <code>portrait.setState()</code> to MOOD, reactions and the story beats. Run <code>node scripts/import-character-gifs.mjs &lt;folder&gt; &lt;npc&gt;</code> for each batch.</li>
 <li><strong>Art drop-ins:</strong> chapter plates (<code>plates/plate_&lt;npc&gt;.png</code>, 240x150 1-bit) and everything in <code>docs/ASSET_SIZES.md</code>.</li>
 <li><strong>Opening confrontations: built for all four (2026-10-09).</strong> Look at them on screen as each class (art is still placeholder); the restore hints and secret lines are first drafts for the writer pass.</li>
-<li><strong>Later: interactive way in before each marker page</strong> (skippable; the moment is highlighted and says exactly what to do; the page turns in only after it). Arcade &quot;READY? START!&quot; energy, but literary.<ul>
+<li><strong>Built 2026-11-08: interactive way in before each marker page</strong> (<code>src/ui/wayIn.js</code>; bulb, spray wall, crosswalk, rev; all skippable; untested by ear) (skippable; the moment is highlighted and says exactly what to do; the page turns in only after it). Arcade &quot;READY? START!&quot; energy, but literary.<ul>
 <li><strong>Deborah:</strong> turn a bible page (or twist the hall lightbulb in).</li>
 <li><strong>Rwanda:</strong> brush a spray-paint mask across a wall to reveal it, spray SFX.</li>
 <li><strong>Samun:</strong> a crosswalk button. Hit it 3 times, impatient: &quot;wait&quot;, &quot;wait&quot;, &quot;WAIT&quot;. The 4th: the chirp, WALK lights ON.</li>
@@ -7119,7 +7311,7 @@ old standalone Reckoning line (<code>RECKONING_IT_TEXT</code>) was retired.</li>
 before &quot;BACK TO TITLE&quot; — the actual last word of the chapter
 (<code>ENDING_IT_TEXT</code>, same file).</li>
 </ul>
-<p>Every popup also plays <code>audio.playTyagl()</code> on mount — the same sting
+<p>Every popup also plays <code>audio.playItSting()</code> on mount — the same sting
 <code>questionnaireScene.js</code> plays under the Therapist&#39;s diagnosis, reused
 deliberately since both are &quot;the game reading you.&quot; All of the above is
 <strong>placeholder prose</strong> (~40 lines total across every table), written to
@@ -7416,7 +7608,7 @@ used by <code>dialogScene.js</code> (bloom events, findings, the Therapist outro
 <code>reckoningScene.js</code> (the gatekeepers), and <code>endingScene.js</code>, none of
 which sequence beats at all. Any popup closes on a tap anywhere once its
 line has drawn, as well as on the X.</li>
-<li>Every popup plays <code>audio.playTyagl()</code> on mount (the diagnosis sting,
+<li>Every popup plays <code>audio.playItSting()</code> on mount (the diagnosis sting,
 reused deliberately).</li>
 </ul>
 <p><strong>Content — placeholder prose throughout, ~40 lines total:</strong></p>
@@ -10176,13 +10368,170 @@ Item numbers match the review. Ordered by dependency and size, not by review num
 
       <nav class="pager">
         <a href="#doc-attic" data-doc="doc-attic"><span>Previous</span>Attic</a>
+        <a class="next" href="#doc-roam" data-doc="doc-roam"><span>Next</span>ROAM</a>
+      </nav>
+    </article>
+<article class="doc" id="doc-roam" data-title="ROAM" data-file="ROAM.md" hidden>
+      <p class="doc-source">Unsorted · <code>docs/ROAM.md</code></p>
+      
+      <h1 id="doc-roam--walking-around-flamingo-express"><a class="anchor" href="#doc-roam--walking-around-flamingo-express" aria-label="Link to this section">#</a>Walking around (Flamingo Express)</h1>
+<p>The first slice of Chapter 2, playable as a BETA from its card (<code>beta: true</code> in
+<code>src/chapters/registry.js</code>) or at <code>#/chapter/flamingo-express</code>. It opens on a page
+saying it&#39;s unfinished and where the way out is. Nothing in it is saved yet.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Speeds, door timing, screen math</td>
+<td><code>src/roam/config.js</code></td>
+</tr>
+<tr>
+<td>Rules (no DOM; <code>npm run test:roam</code>)</td>
+<td><code>src/roam/roam.js</code></td>
+</tr>
+<tr>
+<td>Palettes: grey, and one per feeling</td>
+<td><code>src/roam/palettes.js</code></td>
+</tr>
+<tr>
+<td>Sprites and tiles, as text</td>
+<td><code>src/roam/art.js</code></td>
+</tr>
+<tr>
+<td>Rooms, things, doors, small talk</td>
+<td><code>src/chapters/flamingo-express/world.js</code></td>
+</tr>
+<tr>
+<td>The fish fight&#39;s words</td>
+<td><code>src/chapters/flamingo-express/manuscript/fish.txt</code></td>
+</tr>
+<tr>
+<td>Opening: bootleg emulator, title; the rabbit&#39;s toys (FEELZ)</td>
+<td><code>emulatorScene.js</code>, <code>titleScene.js</code>, <code>feelzScene.js</code> there</td>
+</tr>
+<tr>
+<td>Kid wording for the battle&#39;s stock lines, IT/SO, the toys, the party</td>
+<td><code>src/engine/kidVoice.js</code></td>
+</tr>
+<tr>
+<td>Close-up models, spin speed, tilt</td>
+<td><code>src/roam/models.js</code> (drawn by <code>closeup.js</code>)</td>
+</tr>
+<tr>
+<td>Music: the tunes, the instruments, the player</td>
+<td><code>src/shell/toyTunes.js</code>, <code>toyVoices.js</code>, <code>toyMusic.js</code></td>
+</tr>
+<tr>
+<td>The chapter card&#39;s art</td>
+<td><code>scripts/make-flamingo-banner.mjs</code></td>
+</tr>
+<tr>
+<td>Drawing, pad, keys, cinema bars</td>
+<td><code>src/scenes/roamScene.js</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Color.</strong> Everything is drawn in four greys. A room with an opponent is
+recolored to their main feeling (the MOOD most of their nodes have), and goes
+grey again once they&#39;ve left with her.</li>
+<li><strong>Size.</strong> 160 pixels across 390 = 2.4375 each, square. Rooms are 10 tiles wide
+and up to 14 tall; the rest is for thumbs. Talking closes black bars in to the
+10x8 screen.</li>
+<li><strong>Timing.</strong> Values marked MEASURED come from the ScrollLab research as quoted
+in the brief. They have <strong>not</strong> been checked against its CSVs.</li>
+<li><strong>Fights</strong> are ordinary <code>dialog</code> scenes. A thing with <code>battle: &#39;&lt;scene id&gt;&#39;</code>
+starts one after its lines, and she comes back to where she stood.</li>
+<li><strong>Party.</strong> The three toys from the rabbit, plus everyone she has fought: each
+joins as a stuffed animal with their main feeling, which goes on her wheel. It
+happens however the fight went. To add one: a 9x9 drawing in <code>FRIENDS</code>, and
+<code>joins</code> lines on the thing in <code>world.js</code>.</li>
+<li><strong>Kid voice.</strong> <code>kid.set()</code> while the chapter is mounted; Chapter 1 never sees it.</li>
+<li><strong>Close-ups.</strong> Looking at a thing shows it in a square frame: a three.js model
+drawn 64 pixels wide, dithered down to the area&#39;s four shades. three.js (about 136 kB
+zipped) loads the first time one is needed. Without WebGL2 the sprite is shown.</li>
+<li><strong>Music.</strong> Title: a child&#39;s piano. Walking: the toy box plays once, then Chapter
+1&#39;s lake ambience comes in; the box starts again after a while. Placeholder tunes.</li>
+<li><strong>Fixing.</strong> A thing with <code>fix</code> in <code>world.js</code> can be put right from its close-up,
+like the rooms before a Chapter 1 fight. A line marked <code>ifFixed: &#39;&lt;thing id&gt;&#39;</code>
+is only said if she did.</li>
+<li><strong>The phone.</strong> She carries her father&#39;s old phone; a fight&#39;s FEELZ screen is what it
+shows. The rabbit hands it over, it buzzes before the fight, it&#39;s in the backpack.</li>
+<li><strong>The end of the demo.</strong> Once the fish has joined, the console crashes, fails to
+restart and lands back on the title with nothing remembered.</li>
+</ul>
+<h2 id="doc-roam--changing-things"><a class="anchor" href="#doc-roam--changing-things" aria-label="Link to this section">#</a>Changing things</h2>
+<p>Run <code>npm run dev</code>, edit, save, and it updates. <code>npm run test:roam</code> catches a
+typo in a room, a sprite, a model or a tune.</p>
+<table>
+<thead>
+<tr>
+<th>To change</th>
+<th>Edit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What someone says, or where a thing stands</td>
+<td><code>world.js</code>: the <code>lines</code> and the <code>at(column, row)</code></td>
+</tr>
+<tr>
+<td>A room&#39;s shape</td>
+<td><code>world.js</code>: the <code>map</code>, one letter per tile</td>
+</tr>
+<tr>
+<td>A new thing to look at</td>
+<td>a <code>things</code> entry in <code>world.js</code>, a sprite in <code>art.js</code> (<code>ART</code>), a model in <code>models.js</code></td>
+</tr>
+<tr>
+<td>A 3D model</td>
+<td><code>models.js</code>: each part is a shape, a size, a place and a shade</td>
+</tr>
+<tr>
+<td>How fast models turn, their tilt, chunkiness and dither</td>
+<td><code>models.js</code>: <code>CLOSEUP</code></td>
+</tr>
+<tr>
+<td>A sprite</td>
+<td><code>art.js</code>: one character is one pixel, 0 dark to 3 light</td>
+</tr>
+<tr>
+<td>The white backpack</td>
+<td><code>art.js</code>: <code>backpack()</code> and <code>PACK</code></td>
+</tr>
+<tr>
+<td>A feeling&#39;s colors</td>
+<td><code>palettes.js</code>: four colors, dark to light</td>
+</tr>
+<tr>
+<td>A tune</td>
+<td><code>toyTunes.js</code>: <code>E5:1</code> is a note and its beats</td>
+</tr>
+<tr>
+<td>Kid wording in fights, the animals</td>
+<td><code>kidVoice.js</code></td>
+</tr>
+<tr>
+<td>The crash that ends the demo</td>
+<td><code>crashScene.js</code> (timing, words), <code>src/shell/toyCrash.js</code> (noises). To let the story go on instead, take <code>then: &#39;crash&#39;</code> off the fish in <code>world.js</code></td>
+</tr>
+<tr>
+<td>The beta page, or taking BETA off</td>
+<td><code>betaScene.js</code>; <code>beta: true</code> in <code>registry.js</code> and the <code>beta</code> line in the chapter&#39;s <code>index.js</code></td>
+</tr>
+</tbody></table>
+
+      <nav class="pager">
+        <a href="#doc-phase_11" data-doc="doc-phase_11"><span>Previous</span>PHASE_11</a>
         <span></span>
       </nav>
     </article></main>
 
 <script>
 (function () {
-  var ORDER = ["doc-game_manual","doc-handoff","doc-architecture","doc-scene_types","doc-asset_sizes","doc-character_art","doc-art_guide","doc-asset_guidelines","doc-asset_manifest","doc-script_key","doc-script_format","doc-content_schema","doc-stat_math","doc-music_pipeline","doc-jobs","doc-it_design","doc-gm_build","doc-dx-bible","doc-dx_demo_build_spec","doc-dx-mechanics","doc-dreamxtreme-game-development-demo-doc","doc-attic","doc-phase_11"];
+  var ORDER = ["doc-game_manual","doc-handoff","doc-architecture","doc-scene_types","doc-asset_sizes","doc-character_art","doc-art_guide","doc-asset_guidelines","doc-asset_manifest","doc-script_key","doc-script_format","doc-content_schema","doc-stat_math","doc-music_pipeline","doc-jobs","doc-it_design","doc-gm_build","doc-dx-bible","doc-dx_demo_build_spec","doc-dx-mechanics","doc-dreamxtreme-game-development-demo-doc","doc-attic","doc-phase_11","doc-roam"];
   var docs = ORDER.map(function (id) { return document.getElementById(id); }).filter(Boolean);
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-doc'));
   var search = document.getElementById('search');

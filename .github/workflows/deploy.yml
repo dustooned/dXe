@@ -27,6 +27,7 @@ jobs:
       - run: npm ci
       - run: npm run test:engine
       - run: npm run test:music
+      - run: npm run test:roam
 
   # The committed content/*.json must be what the manuscripts build to.
   content-sync:

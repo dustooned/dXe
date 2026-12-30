@@ -1,0 +1,116 @@
+{
+  "npc": "FISH",
+  "location": 1,
+  "accentColor": "var(--color-feelz-anxiety)",
+  "portrait": null,
+  "nodes": {
+    "fish_01": {
+      "id": "fish_01",
+      "npc": "FISH",
+      "location": 1,
+      "prompt": "\"It was {color:Fear}always{/color} a lake. I checked. I checked it a lot.\"",
+      "swipes": {
+        "truth": {
+          "playerText": "My swings are under you.",
+          "npcReaction": "The fish looks down for a long time. \"I thought those were bones,\" it says.",
+          "effects": {
+            "integrity": 2,
+            "lucidity": 1,
+            "trust": 1
+          },
+          "debtDelta": 0,
+          "tags": [],
+          "ledgerEntry": null,
+          "nextNodeId": "fish_02"
+        },
+        "lie": {
+          "playerText": "Yes. It was always a lake.",
+          "npcReaction": "Its fins go loose. \"Good. Then I'm not lost. I'm just here.\"",
+          "effects": {
+            "integrity": -2,
+            "stability": 2,
+            "trust": 1
+          },
+          "debtDelta": 2,
+          "tags": [],
+          "ledgerEntry": "You told the fish your yard was never there.",
+          "nextNodeId": "fish_02"
+        }
+      },
+      "mood": "Fear"
+    },
+    "fish_02": {
+      "id": "fish_02",
+      "npc": "FISH",
+      "location": 1,
+      "prompt": "\"A man came with a light. He {color:Sadness}cried{/color} in my lake. I told him it was full already.\"",
+      "swipes": {
+        "truth": {
+          "playerText": "That was my daddy.",
+          "npcReaction": "The fish forgets to swim. It sinks a bit, then remembers. \"He had your same nose,\" it says.",
+          "effects": {
+            "integrity": 2,
+            "lucidity": 1,
+            "stability": -1,
+            "trust": 2
+          },
+          "debtDelta": 0,
+          "tags": [],
+          "ledgerEntry": null,
+          "nextNodeId": "fish_03"
+        },
+        "lie": {
+          "playerText": "I don't know any mans.",
+          "npcReaction": "\"Oh good. Then nobody has {color:Sadness}lost{/color} him.\" It says this very fast.",
+          "effects": {
+            "integrity": -2,
+            "stability": 1,
+            "trust": 1
+          },
+          "debtDelta": 3,
+          "tags": [],
+          "ledgerEntry": "You told the fish you didn't know your father.",
+          "nextNodeId": "fish_03"
+        }
+      },
+      "mood": "Sadness"
+    },
+    "fish_03": {
+      "id": "fish_03",
+      "npc": "FISH",
+      "location": 1,
+      "prompt": "\"If there was a yard, there was a {color:Anxiety}river{/color}. And I was in it. And my mom was in it. And then it got big.\"",
+      "swipes": {
+        "truth": {
+          "playerText": "Mine got big too. I'm going to go look.",
+          "npcReaction": "\"Look,\" says the fish, trying the word out. It moves over so there is room for you.",
+          "effects": {
+            "integrity": 2,
+            "lucidity": 2,
+            "stability": -1,
+            "trust": 2
+          },
+          "debtDelta": 0,
+          "tags": [],
+          "ledgerEntry": null,
+          "nextNodeId": null
+        },
+        "lie": {
+          "playerText": "I bet she's just at the store.",
+          "npcReaction": "\"The store,\" says the fish. \"She does like the store.\" It turns around so you only get its tail.",
+          "effects": {
+            "integrity": -1,
+            "stability": 2,
+            "trust": 1
+          },
+          "debtDelta": 2,
+          "tags": [],
+          "ledgerEntry": "You told the fish its mother was only at the store.",
+          "nextNodeId": null
+        }
+      },
+      "mood": "Anxiety"
+    }
+  },
+  "npcClass": "Bible"
+}

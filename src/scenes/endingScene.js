@@ -5,7 +5,7 @@
 //
 // scene shape: { type: 'ending', id: string, endings: <endings.json> }
 import { getEndingKey, getEpilogueLine } from '../engine/endingEngine.js';
-import { updateSave, recordRun, loadSave } from '../shell/save.js';
+import { recordLastRun, recordRun, loadSave } from '../shell/save.js';
 import { runEntry, encodeRunCode, runLink } from '../engine/runCode.js';
 import { openRunCodePanel } from '../ui/runCodePanel.js';
 import { later, cancelLater } from '../shell/pauseBus.js';
@@ -38,14 +38,14 @@ export function mount(stageEl, scene, { run, exit, onComplete, recordEnding, cha
   // (chapters/lake-ulysses/therapistReturn.js).
   const rc = run.get().reckoningChoices ?? [];
   const confessed = rc.filter((c) => c === 'confess').length;
-  updateSave({ lastRun: {
+  recordLastRun(chapterId, {
     loadout: run.get().loadout,
     endingKey,
     truthDebt: run.get().truthDebt,
     baptism: rc.length ? (confessed * 2 >= rc.length ? 'confessed' : 'doubled') : null,
     // How many rooms you restored something in (run.secrets).
     restored: Object.keys(run.get().secrets ?? {}).length,
-  } });
+  });
 
   // This run joins the device's history (SAVE & HISTORY, the run code): its
   // id is the record's file number plus the moment, so replays don't merge.
@@ -266,8 +266,8 @@ export function mount(stageEl, scene, { run, exit, onComplete, recordEnding, cha
     const btn = document.createElement('button');
     btn.className = 'dx-btn';
     // A chapter with a morning-after feed (scene.then) plays it first; the
-    // feed's CLOSE APP goes back to the title.
-    btn.textContent = scene.then ? 'THE NEXT MORNING ▶' : 'BACK TO TITLE';
+    // feed's CLOSE APP goes to the chapter select.
+    btn.textContent = scene.then ? 'THE NEXT MORNING ▶' : 'CHAPTERS ▶';
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       if (scene.then) onComplete();

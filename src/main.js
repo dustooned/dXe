@@ -4,7 +4,8 @@ import './style.css';
 import './ui/ui.css';
 import './scenes/scenes.css';
 import { onRouteChange, navigate, getCurrentRoute } from './shell/router.js';
-import { loadSave, loadCheckpoint, clearCheckpoint, importSave } from './shell/save.js';
+import { loadSave, loadCheckpoint, latestCheckpoint, clearCheckpoint, importSave, hasEnding } from './shell/save.js';
+import { CHAPTERS, FIRST_CHAPTER, chapterStatus, featuredChapter } from './chapters/registry.js';
 import { decodeRunCode } from './engine/runCode.js';
 import { historyLine } from './ui/runCodePanel.js';
 import { createLakeGauge } from './ui/lakeGauge.js';
@@ -16,25 +17,6 @@ import { reloadForNewBuild } from './shell/staleBuild.js';
 import { initHud, setVisible as setHudVisible } from './shell/hud.js';
 import { initOrientationPause } from './shell/orientationPause.js';
 import { startTitleMusic, stopTitleMusic, playStartJingle, playLogoSting, unlockAudio, playLogoSweep, playLogoSlam, startChapterPreview, stopChapterPreview } from './shell/audio.js';
-
-// Chapter registry — adding a new chapter later is one entry here.
-const CHAPTERS = {
-  'lake-ulysses': {
-    title: 'Truth Debt: Lake Ulysses',
-    load: () => import('./chapters/lake-ulysses/index.js'),
-    // The chapter card's panning background (renderMenu): a vertical sheet
-    // of seamless tiles (see scripts/import-gm-title.mjs), tinted. PLACEHOLDER:
-    // the title screen's lake until this chapter has its own art.
-    banner: { src: '/assets/shared/title/spr_title_bg.png', frames: 7, tile: [500, 288], tint: '#1f8a8a' },
-    // Where 'skip the story' starts a returning player.
-    skipTo: 'feelz-launch',
-    // Its endings, shallow to deep: the card shows which you've reached, the
-    // rest as ??? (a reason to go back and go under).
-    endings: [['CLEAN_CUT', 'CLEAN CUT'], ['FUNCTIONAL_MASK', 'FUNCTIONAL MASK'], ['COLLAPSE', 'COLLAPSE'], ['LIVING_LIE', 'LIVING LIE']],
-    // Hovering its card: the lake's ambience, low, and a few watery notes.
-    ambience: { src: '/assets/lake-ulysses/audio/lk_01.mp3' },
-  },
-};
 
 const app = document.getElementById('app');
 const canvas = document.createElement('div');
@@ -134,8 +116,8 @@ function afterLogo() {
   }
 
   if (route && route.screen === 'chapter') {
-    const cp = loadCheckpoint();
-    if (cp && cp.chapterId === route.param && (!route.startAt || route.startAt === cp.sceneId)) {
+    const cp = loadCheckpoint(route.param);
+    if (cp && (!route.startAt || route.startAt === cp.sceneId)) {
       queueRunState(cp.state);
       dispatch({ ...route, startAt: cp.sceneId });
       return;
@@ -310,7 +292,7 @@ function renderTitleMenu() {
 
   // A run in progress (the autosave checkpoint): CONTINUE picks it up at the
   // start of the scene it was in, with everything as it was.
-  const checkpoint = loadCheckpoint();
+  const checkpoint = latestCheckpoint();
   if (checkpoint) {
     const continueBtn = document.createElement('button');
     continueBtn.className = 'dx-btn';
@@ -322,9 +304,9 @@ function renderTitleMenu() {
     menu.appendChild(continueBtn);
     // From another build (the chapter's CHECKPOINT_VERSION moved on): no
     // CONTINUE; the chapter would drop it anyway.
-    CHAPTERS[checkpoint.chapterId]?.load().then((m) => {
+    CHAPTERS[checkpoint.chapterId]?.load?.().then((m) => {
       if (m.CHECKPOINT_VERSION === undefined || checkpoint.version === m.CHECKPOINT_VERSION) return;
-      clearCheckpoint();
+      clearCheckpoint(checkpoint.chapterId);
       continueBtn.remove();
       enterBtn.textContent = 'ENTER';
     }).catch(() => {});
@@ -334,7 +316,7 @@ function renderTitleMenu() {
   enterBtn.className = 'dx-btn';
   enterBtn.textContent = checkpoint ? 'NEW GAME' : 'ENTER';
   // Always straight into the story: the label says what it does.
-  enterBtn.addEventListener('click', () => beginTransition('chapter/lake-ulysses'));
+  enterBtn.addEventListener('click', () => beginTransition(`chapter/${FIRST_CHAPTER}`));
   menu.appendChild(enterBtn);
 
   // Chapter select is always reachable. It used to hide until a chapter was
@@ -379,15 +361,14 @@ function beginTransition(destination) {
 
 // ─── Chapter select ───────────────────────────────────────────────────────────
 
-// The chapter's endings as a row of chips: the ones you've reached by name,
-// the rest as ??? — from the shallowest water to the deepest.
-function endingsRow(chapter, save) {
+// The chapter's endings as a grid of slots: the ones you've reached by name,
+// the rest as ? — from the shallowest water to the deepest.
+function endingsRow(chapterId, chapter, save) {
   if (!chapter.endings) return '';
-  const seen = new Set(save.endingsSeen);
   // Unfound endings are blank slots ("?"), not broken-looking labels; a count
-  // in front says what the row is.
-  const found = chapter.endings.filter(([key]) => seen.has(key)).length;
-  const chips = chapter.endings.map(([key, name]) => seen.has(key)
+  // on top says what the grid is.
+  const found = chapter.endings.filter(([key]) => hasEnding(save, chapterId, key)).length;
+  const chips = chapter.endings.map(([key, name]) => hasEnding(save, chapterId, key)
     ? `<span class="dx-chapter-card__ending is-seen">${name}</span>`
     : '<span class="dx-chapter-card__ending" aria-hidden="true">?</span>').join('');
   return `<span class="dx-chapter-card__endings" aria-label="${found} of ${chapter.endings.length} endings found"><span class="dx-chapter-card__endings-count">ENDINGS ${found}/${chapter.endings.length}</span>${chips}</span>`;
@@ -413,10 +394,9 @@ function renderMenu() {
     backdrop.classList.add('is-on');
   }
 
-  // Touch: 'Ready to play?' over the chapter's art. Played before: offer to
-  // skip the story, or start over.
-  function askReady(chapterId, chapter, played) {
-    screen.querySelector('.dx-chapter-ask')?.remove();
+  // 'Ready to play?' over the chapter's art. A run in progress: offer to pick
+  // it up. Played before: offer to skip the story, or start over.
+  function askReady(chapterId, chapter, played, checkpoint) {
     const ask = document.createElement('div');
     ask.className = 'dx-chapter-ask';
     const title = document.createElement('p');
@@ -424,63 +404,87 @@ function renderMenu() {
     title.textContent = chapter.title;
     const q = document.createElement('p');
     q.className = 'dx-text';
-    q.textContent = played ? "You've been here before. Skip the story?" : 'Ready to play?';
+    q.textContent = checkpoint ? 'You left in the middle of this one.' : played ? "You've been here before. Skip the story?" : 'Ready to play?';
     const row = document.createElement('div');
     row.className = 'dx-menu';
     const options = played && chapter.skipTo
       ? [['SKIP STORY', `chapter/${chapterId}/${chapter.skipTo}`], ['FROM THE START', `chapter/${chapterId}`]]
-      : [['PLAY', `chapter/${chapterId}`]];
-    for (const [label, to] of options) {
+      : [[checkpoint ? 'FROM THE START' : 'PLAY', `chapter/${chapterId}`]];
+    if (checkpoint) options.unshift(['CONTINUE', `chapter/${chapterId}/${checkpoint.sceneId}`, checkpoint.state]);
+    for (const [label, to, state] of options) {
       const go = document.createElement('button');
       go.className = 'dx-btn';
       go.textContent = label;
-      go.addEventListener('click', () => { stopChapterPreview(); navigate(to); });
+      go.addEventListener('click', () => { if (state) queueRunState(state); stopChapterPreview(); navigate(to); });
       row.appendChild(go);
     }
     const back = document.createElement('button');
     back.className = 'dx-btn dx-chapter-ask__back';
     back.textContent = 'BACK';
-    back.addEventListener('click', () => { ask.remove(); backdrop.classList.remove('is-on'); stopChapterPreview(); });
+    back.addEventListener('click', () => {
+      ask.remove();
+      setAsking(false);
+      backdrop.classList.remove('is-on');
+      stopChapterPreview();
+      menu.querySelector(`[data-chapter="${chapterId}"]`)?.focus({ preventScroll: true });
+    });
     row.appendChild(back);
     ask.append(title, q, row);
     screen.appendChild(ask);
+    setAsking(true);
+    row.querySelector('button').focus({ preventScroll: true });
+  }
+
+  // While it asks, the cards and the way out behind it are out of play.
+  function setAsking(on) {
+    screen.classList.toggle('is-asking', on);
+    menu.inert = on;
+    nav.inert = on;
   }
 
   const menu = document.createElement('div');
   menu.className = 'dx-menu';
 
-  for (const [chapterId, chapter] of Object.entries(CHAPTERS)) {
-    // A banner per chapter: its own art panning behind the title.
-    const btn = document.createElement('button');
+  const featured = featuredChapter(save, latestCheckpoint());
+  for (const [i, [chapterId, chapter]] of Object.entries(CHAPTERS).entries()) {
+    // A banner per chapter: its own art panning behind the title. The one to
+    // play next is drawn big; one that isn't out yet is a slot, not a button.
+    const checkpoint = chapter.soon ? null : loadCheckpoint(chapterId);
+    const btn = document.createElement(chapter.soon ? 'div' : 'button');
     btn.className = 'dx-chapter-card';
+    btn.dataset.chapter = chapterId;
+    btn.classList.toggle('is-featured', chapterId === featured);
+    btn.classList.toggle('is-soon', !!chapter.soon);
     const b = chapter.banner;
     if (b) {
       btn.style.setProperty('--banner', `url('${b.src}')`);
       btn.style.setProperty('--frames', b.frames);
       btn.style.setProperty('--frame-steps', b.frames - 1);
-      // One tile's width at the card's height (118 * --px): the strip is the
+      // One tile's width at the card's height (--card-h): the strip is the
       // card plus one tile wide and slides exactly one tile per loop.
-      btn.style.setProperty('--tile-w', `calc(${(118 * b.tile[0] / b.tile[1]).toFixed(2)} * var(--px))`);
+      btn.style.setProperty('--tile-w', `calc(${(b.tile[0] / b.tile[1]).toFixed(4)} * var(--card-h))`);
       btn.style.setProperty('--tint', b.tint ?? 'transparent');
     }
     const done = save.chaptersCompleted.includes(chapterId);
     // The art panel (fixed height, so the banner never stretches) and, below
     // it, a black footer band for the endings, free to wrap.
-    btn.innerHTML = `<span class="dx-chapter-card__art"><span class="dx-chapter-card__bg" aria-hidden="true"><span class="dx-chapter-card__strip"></span></span><span class="dx-chapter-card__title"></span><span class="dx-chapter-card__meta">${done ? 'PLAYED ✓' : 'NEW'}</span></span>${endingsRow(chapter, save)}`;
+    btn.innerHTML = `<span class="dx-chapter-card__art"><span class="dx-chapter-card__bg" aria-hidden="true"><span class="dx-chapter-card__strip"></span></span><span class="dx-chapter-card__number">CHAPTER ${i + 1}</span><span class="dx-chapter-card__title"></span><span class="dx-chapter-card__meta">${chapterStatus(chapterId, save, checkpoint)}</span></span>${endingsRow(chapterId, chapter, save)}`;
     btn.querySelector('.dx-chapter-card__title').textContent = chapter.title;
+    menu.appendChild(btn);
+    if (chapter.soon) continue;
     btn.addEventListener('click', () => {
       // Mouse: straight in. Touch: the art fills the screen first and it
-      // asks, and a returning player is offered the skip.
-      if (canHover && !done) { stopChapterPreview(); navigate(`chapter/${chapterId}`); return; }
+      // asks. A returning player, or one mid-run, is always asked.
+      if (canHover && !done && !checkpoint) { stopChapterPreview(); navigate(`chapter/${chapterId}`); return; }
       if (b) showBackdrop(b);
       if (chapter.ambience) startChapterPreview(chapter.ambience);
-      askReady(chapterId, chapter, done);
+      askReady(chapterId, chapter, done, checkpoint);
     });
     if (canHover && b) {
       btn.addEventListener('mouseenter', () => { showBackdrop(b); if (chapter.ambience) startChapterPreview(chapter.ambience); });
-      btn.addEventListener('mouseleave', () => { backdrop.classList.remove('is-on'); stopChapterPreview(); });
+      // Not while it asks: the question sits over this art.
+      btn.addEventListener('mouseleave', () => { if (screen.classList.contains('is-asking')) return; backdrop.classList.remove('is-on'); stopChapterPreview(); });
     }
-    menu.appendChild(btn);
   }
 
   // Chapters sit right under the heading; the way out (about, title) sits at
@@ -626,7 +630,7 @@ let chapterRender = 0;
 async function renderChapter(chapterId, startAt) {
   teardown();
   const chapter = CHAPTERS[chapterId];
-  if (!chapter) { navigate('menu'); return; }
+  if (!chapter?.load) { navigate('menu'); return; }
   const ticket = ++chapterRender;
   let mod;
   try {
@@ -644,7 +648,9 @@ async function renderChapter(chapterId, startAt) {
   }
   if (ticket !== chapterRender) return;
   currentUnmount = mod.mount(stage, {
-    exit: () => navigate('title'),
+    // Only a finished run exits (quitting is the HUD's): on to the chapter
+    // select, where the new ending and the next chapter's card are.
+    exit: () => navigate('menu'),
     // Settings panel's "Restart Chapter" (shell/hud.js) — re-enters the same
     // chapter fresh. Re-navigating via the hash wouldn't fire hashchange
     // since it's already there, so this calls back in directly instead.

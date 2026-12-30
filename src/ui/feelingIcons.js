@@ -11,6 +11,7 @@
 // The names stay hidden until the ending's FEELZ report.
 
 // 9x9 pixel pictures; '#' is lit.
+import { kid, BODY as KID_BODY, TOYS } from '../engine/kidVoice.js';
 export const ICONS = {
   Anger: [ // a flame
     '....#....',
@@ -150,12 +151,16 @@ const BODY_PLAIN = {
   Surprise: 'breath catches, eyes wide',
   Trust: 'shoulders drop, hands open',
 };
+// The feeling's drawing: its symbol, or in her chapter the toy she packed.
+const iconRows = (emotion) => (kid.on ? (kid.joined[emotion] ?? TOYS[emotion])?.rows : ICONS[emotion]);
+
 export function bodyLine(emotion, loadout) {
+  if (kid.on) return KID_BODY[emotion] ?? '';
   return BODY[loadout]?.[emotion] ?? BODY_PLAIN[emotion] ?? '';
 }
 
 function cells(emotion, x0, y0, size) {
-  const rows = ICONS[emotion];
+  const rows = iconRows(emotion);
   if (!rows) return '';
   let out = '';
   rows.forEach((row, y) => {
@@ -325,7 +330,7 @@ let feelTimer = null;
 // The screen reacts to the feeling for a moment (scenes.css .dx-feel--*).
 export function feel(emotion) {
   const stage = document.querySelector('.dx-stage');
-  if (!stage || !ICONS[emotion]) return;
+  if (!stage || !iconRows(emotion)) return;
   stage.className = stage.className.replace(/\s*dx-feel--\w+/g, '');
   void stage.offsetWidth;
   stage.classList.add(`dx-feel--${emotion.toLowerCase()}`);

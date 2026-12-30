@@ -4,6 +4,7 @@
 // IT is and docs/SCENE_TYPES.md's "IT beat" section for the fuller writeup
 // of the interaction choices below — this file is the factored-out render,
 // not a new design.
+import { kid } from '../engine/kidVoice.js';
 import { createTypewriter } from './typewriterText.js';
 import { playTypewriterTick, playItSting, playStaticNoise } from '../shell/audio.js';
 import * as fx from '../shell/fx.js';
@@ -77,7 +78,7 @@ export function createItPopup(stageEl, { text, loadout, flashClose = false, onCl
   const icon = document.createElement('img');
   icon.className = 'dx-it-icon';
   // Each voice has its own mark (SO's is IT's inverted, redrawn by the artist).
-  icon.src = voice === 'so' ? '/assets/shared/sprites/spr_so_icon.png' : '/assets/shared/sprites/spr_it_icon.png';
+  icon.src = kid.icons?.[voice] ? kid.icons[voice] : voice === 'so' ? '/assets/shared/sprites/spr_so_icon.png' : '/assets/shared/sprites/spr_it_icon.png';
   icon.alt = '';
   face.appendChild(icon);
 

@@ -1,3 +1,5 @@
+import { kid, SAY as KID_SAY } from './kidVoice.js';
+
 // A short, fixed tail appended to the player's authored SAY: line, keyed by
 // which FEELZ emotion was active and which way they swiped. Same trick as
 // engine/reactions.js's NPC-side codas, applied to the player's own line
@@ -20,7 +22,7 @@ const SAY_CODA = {
 // (.!?) is stripped first, same idea as dropping a trailing comma before
 // adding "and...".
 export function composeSay(baseSayText, emotion, swipeKey) {
-  const coda = SAY_CODA[emotion]?.[swipeKey];
+  const coda = (kid.on ? KID_SAY : SAY_CODA)[emotion]?.[swipeKey];
   if (!coda) return baseSayText;
   const trimmed = baseSayText.replace(/[.!?]\s*$/, '');
   return `${trimmed}${coda}`;

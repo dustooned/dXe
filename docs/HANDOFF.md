@@ -14,6 +14,9 @@ Two collaborator packs live outside `docs/`, written for people who don't
 touch code: `writer-handoff/` (dialog and prose) and `sound-handoff/`
 (music, MIDI leitmotifs, audio assets). Send those rather than this file.
 
+
+**Chapter 2, first slice (2026-12-30):** Flamingo Express opens at `#/chapter/flamingo-express`; players reach it from its card, marked BETA. See `docs/ROAM.md`.
+
 ## What Dream Xtreme is
 
 An episodic interactive zine hosted as a static site on GitHub Pages.
@@ -479,6 +482,12 @@ with `npm run asset-bible`).
   the build. Both are kept verbatim in `docs/ATTIC.md` with restore steps.
 
 ## What's next
+
+**Chapter select and per-chapter saves (2026-12-30).** Groundwork for Chapter 2.
+- **Registry:** `src/chapters/registry.js` holds `CHAPTERS` (moved out of `main.js`), the card status (NEW / UP NEXT / IN PROGRESS / PLAYED / BETA / COMING SOON) and which card is drawn big. `soon: true` = a slot, not a button; `beta: true` = playable, marked BETA.
+- **Saves (`shell/save.js`):** endings, last run and checkpoint are per chapter. Chapter 1's endings stay bare keys (`CLEAN_CUT`), so old saves and run codes still work; later chapters' are `chapter-id:KEY`. Use `hasEnding` / `loadLastRun(id)` / `loadCheckpoint(id)`; the title's CONTINUE uses `latestCheckpoint()`.
+- A finished run exits to chapter select, not the title.
+- **Still tied to Chapter 1:** the character and plate art folders (`engine/characters.js`, `markerScene.js`), the DEBUG page (`hud.js`), `runCode.js` NPC initials, the run card and FEELZ record's LAKE ULYSSES labels.
 
 **Phase 11 (2026-10-16), from the JT & Sarina playtest.** Plan and open questions: `docs/PHASE_11.md`.
 - **Colorblind mode:** Settings > COLOR cycles NORMAL / RED-GREEN / BLUE-YELLOW (`settings.colorVision`, classes `is-colorblind` + `is-cvd-*` on `<html>`). Each set re-tints the eight `--color-feelz-*` tokens (worst-case simulated gap between two feelings goes from ~13 to 33 CIELAB dE), and every `{color:X}` word gets its feeling's symbol in front (`.dx-cb-mark`, from `loadout.js` EMOTIONS; always emitted, shown only in the mode, so pagination doesn't shift). **Rule from now on: color never carries meaning alone.**

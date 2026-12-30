@@ -16,6 +16,7 @@
     "asset-bible": "node scripts/build-asset-bible.mjs",
     "build:arrangement": "node scripts/build-arrangement.mjs",
     "test:music": "node scripts/test-music.mjs",
+    "test:roam": "node scripts/test-roam.mjs",
     "test:engine": "node scripts/test-engine.mjs",
     "balance:sim": "node scripts/balance-sim.mjs"
   },
@@ -29,6 +30,7 @@
   },
   "dependencies": {
     "qrcode-generator": "2.0.4",
-    "sam-js": "^0.3.1"
+    "sam-js": "^0.3.1",
+    "three": "^0.188.0"
   }
 }
