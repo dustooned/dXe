@@ -1,6 +1,6 @@
 // The repeat client: a player who has finished this chapter before doesn't
 // sit through the Therapist's tutorial again. Instead he picks up, already
-// holding last run's file (save.lastRun, written by endingScene.js), and
+// holding last run's file (save.js loadLastRun, written by endingScene.js), and
 // reads it back at you: how wet you came out of the lake, what you did under
 // Gabriel's hand, your class then and now. Then he asks two things:
 //   check in on you?    sets TIPS (settings.js guideHighlights): his tip calls

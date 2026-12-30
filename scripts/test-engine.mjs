@@ -95,15 +95,15 @@ check('therapist explains once', first.explained && first.lines.some((l) => l.in
 check('explain science line', typeof CONTACTS.THERAPIST.explain.all === 'string');
 
 // Checkpoint: a run's scene and whole state survive a round trip; an ending clears it.
-check('checkpoint empty at first', loadCheckpoint() === null);
+check('checkpoint empty at first', loadCheckpoint('lake-ulysses') === null);
 const state = { ...base, truthDebt: 4, choices: { deborah_01: 'lie' }, unlocked: ['Trust'] };
 check('checkpoint saves', saveCheckpoint({ chapterId: 'lake-ulysses', sceneId: 'rwanda', state }));
-const cp = loadCheckpoint();
+const cp = loadCheckpoint('lake-ulysses');
 check('checkpoint loads scene and state', cp?.sceneId === 'rwanda' && cp.state.truthDebt === 4 && cp.state.choices.deborah_01 === 'lie' && cp.state.unlocked[0] === 'Trust');
-clearCheckpoint();
-check('checkpoint clears', loadCheckpoint() === null);
+clearCheckpoint('lake-ulysses');
+check('checkpoint clears', loadCheckpoint('lake-ulysses') === null);
 mem.set('dreamxtreme:checkpoint', '{not json');
-check('checkpoint survives junk', loadCheckpoint() === null);
+check('checkpoint survives junk', loadCheckpoint('lake-ulysses') === null);
 
 // Lake haze: none when clean, full at the bottom, monotonic.
 check('haze range', hazeFor(0) === 0 && hazeFor(10) === 1 && hazeFor(5) > hazeFor(3));
@@ -400,6 +400,34 @@ check("Rick's shut-down still reachable", shut > 0, `${shut}/5000`);
   const merged = mergeSave({ endingsSeen: ['CLEAN_CUT'], chaptersCompleted: [], history: [runs[0]] }, back.data);
   check('run code: import merges (union of endings, runs by id, nothing lost)', merged.endingsSeen.length === 2 && merged.history.length === 1 + RUNS_IN_CODE && merged.history[0].id === runs[0].id);
   check('run code: the link is short enough to scan off a screen', runLink(code, 'https://dreamxtre.me').length < 700);
+}
+
+// Saves are per chapter (shell/save.js), and saves from before that still read.
+{
+  const store = new Map();
+  const before = globalThis.localStorage;
+  globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) };
+  const s = await import('../src/shell/save.js');
+  const { chapterStatus, featuredChapter } = await import('../src/chapters/registry.js');
+  const oldCp = { chapterId: 'lake-ulysses', sceneId: 'samun', state: { a: 1 }, version: 1, at: 5 };
+  store.set('dreamxtreme:save', JSON.stringify({ endingsSeen: ['CLEAN_CUT'], chaptersCompleted: ['lake-ulysses'], lastRun: { truthDebt: 3 } }));
+  store.set('dreamxtreme:checkpoint', JSON.stringify(oldCp));
+  check('save: an old save keeps its ending, last run and checkpoint', s.hasEnding(s.loadSave(), 'lake-ulysses', 'CLEAN_CUT') && s.loadLastRun('lake-ulysses').truthDebt === 3 && s.loadCheckpoint('lake-ulysses').sceneId === 'samun');
+  check('save: chapter 1 endings and last run are not chapter 2 ones', !s.hasEnding(s.loadSave(), 'two', 'CLEAN_CUT') && s.loadLastRun('two') === null && s.loadCheckpoint('two') === null);
+  s.recordEnding('two', 'COLLAPSE');
+  s.recordLastRun('two', { truthDebt: 7 });
+  check('save: the same ending name in chapter 2 stays there', s.hasEnding(s.loadSave(), 'two', 'COLLAPSE') && !s.hasEnding(s.loadSave(), 'lake-ulysses', 'COLLAPSE') && s.loadLastRun('two').truthDebt === 7 && s.loadLastRun('lake-ulysses').truthDebt === 3);
+  s.saveCheckpoint({ chapterId: 'two', sceneId: 'x', state: {}, version: 1 });
+  check('save: a run in chapter 2 does not cost the one in chapter 1', s.latestCheckpoint().chapterId === 'two' && s.loadCheckpoint('lake-ulysses').state.a === 1);
+  s.clearCheckpoint('two');
+  check('save: clearing one checkpoint leaves the other', s.latestCheckpoint().chapterId === 'lake-ulysses');
+  s.clearCheckpoint('lake-ulysses');
+  check('save: no checkpoints left', s.latestCheckpoint() === null);
+  const chapters = { one: {}, two: {}, three: { soon: true } };
+  const none = { chaptersCompleted: [] }, one = { chaptersCompleted: ['one'] }, both = { chaptersCompleted: ['one', 'two'] };
+  check('chapters: card status', chapterStatus('one', none, null, chapters) === 'NEW' && chapterStatus('one', one, null, chapters) === 'PLAYED' && chapterStatus('two', one, null, chapters) === 'UP NEXT' && chapterStatus('two', one, oldCp, chapters) === 'IN PROGRESS' && chapterStatus('three', both, null, chapters) === 'COMING SOON');
+  check('chapters: the big card', featuredChapter(none, null, chapters) === 'one' && featuredChapter(one, null, chapters) === 'two' && featuredChapter(both, null, chapters) === 'two' && featuredChapter(both, { chapterId: 'one' }, chapters) === 'one');
+  globalThis.localStorage = before;
 }
 
 // The FEELZ check-in answers do something, and the app says what (feelz_launch.json).

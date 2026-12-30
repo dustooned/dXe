@@ -1,7 +1,7 @@
 import { createStore } from '../../shell/state.js';
 import { takeDebugOverrides } from '../../shell/debug.js';
 import { createSceneSequencer } from '../../engine/sceneSequencer.js';
-import { recordEnding, saveCheckpoint, clearCheckpoint, loadSave, loadCheckpoint } from '../../shell/save.js';
+import { recordEnding, saveCheckpoint, clearCheckpoint, loadLastRun, loadCheckpoint } from '../../shell/save.js';
 import { therapistReturnScene } from './therapistReturn.js';
 import plates from './plates.json';
 import { registerCharacterArt } from '../../engine/characters.js';
@@ -272,7 +272,7 @@ const initialRunState = {
   // NPCs whose story (their STORY cutscene) the player has heard.
   storiesHeard: [],
   // Each baptism card's answer, in order ('confess' | 'down'), for the
-  // repeat client's file (endingScene.js saves it as save.lastRun).
+  // repeat client's file (endingScene.js saves it with recordLastRun).
   reckoningChoices: [],
   // The hat the Therapist wore on his last call (engine/characters.js HAT_RULES).
   lastHat: null,
@@ -288,15 +288,15 @@ export function mount(stageEl, { exit, restart, startSceneId }) {
   forgetMeters(); // a new run: no meter "changes" carried over from the last one
   // Played it before: the Therapist recognizes you instead of teaching you
   // (therapistReturn.js), and stays quiet for the rest of the run.
-  const lastRun = loadSave().lastRun;
+  const lastRun = loadLastRun(id);
   const repeatState = lastRun ? { repeat: true, scopeExplained: true } : {};
   // A checkpoint from another build, or one whose scene no longer exists, is
   // dropped with its state: never resume a stale run into the wrong scene.
   let overrides = takeDebugOverrides();
-  const cp = loadCheckpoint();
+  const cp = loadCheckpoint(id);
   const sceneExists = (sid) => SCENES.some((s) => s.id === sid) || sid === 'therapist-tutorial';
-  if (cp && cp.chapterId === id && startSceneId && startSceneId === cp.sceneId && (cp.version !== CHECKPOINT_VERSION || !sceneExists(startSceneId))) {
-    clearCheckpoint();
+  if (cp && startSceneId && startSceneId === cp.sceneId && (cp.version !== CHECKPOINT_VERSION || !sceneExists(startSceneId))) {
+    clearCheckpoint(id);
     overrides = {};
     startSceneId = null;
   }
@@ -322,7 +322,7 @@ export function mount(stageEl, { exit, restart, startSceneId }) {
       hud.setSkip(sequencer.isSkippable() ? sequencer.skip : null);
       // Checkpoint at the start of every scene (shell/save.js): a crash loses
       // at most the scene in progress. An ending means the run is done.
-      if (scene.type === 'ending' || scene.epilogue) clearCheckpoint();
+      if (scene.type === 'ending' || scene.epilogue) clearCheckpoint(id);
       else if (saveCheckpoint({ chapterId: id, sceneId: scene.id, state: run.get(), version: CHECKPOINT_VERSION })) hud.showSaving();
     },
   });

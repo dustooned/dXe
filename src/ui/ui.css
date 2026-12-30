@@ -1263,6 +1263,8 @@ svg .is-hinted path {
    sideways forever and boils frame to frame, tinted, under a dark wash so
    the title reads. Set per chapter in main.js CHAPTERS[id].banner. */
 .dx-chapter-card {
+  --card-h: calc(118 * var(--px));
+  flex-shrink: 0;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1285,7 +1287,7 @@ svg .is-hinted path {
   justify-content: flex-end;
   align-items: flex-start;
   gap: calc(4 * var(--px));
-  height: calc(118 * var(--px));
+  height: var(--card-h);
   padding: calc(10 * var(--px)) calc(12 * var(--px));
 }
 
@@ -1330,6 +1332,7 @@ svg .is-hinted path {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 30%, rgba(0, 0, 0, 0.85) 100%);
 }
 
+.dx-chapter-card__number,
 .dx-chapter-card__title,
 .dx-chapter-card__meta {
   position: relative;
@@ -1339,6 +1342,7 @@ svg .is-hinted path {
 
 .dx-chapter-card__title { font-size: calc(10 * var(--fs)); line-height: 1.5; }
 
+.dx-chapter-card__number,
 .dx-chapter-card__meta {
   font-size: calc(7 * var(--fs));
   letter-spacing: 0.15em;
@@ -1424,12 +1428,29 @@ svg .is-hinted path {
 
 @keyframes dx-echo-pan { to { transform: translateX(calc(-1 * var(--echo-w, 1000px))); } }
 
+/* The chapter to play next is drawn big; the others keep the short banner. */
+.dx-chapter-card.is-featured { --card-h: calc(216 * var(--px)); }
+
+/* A chapter that isn't out yet: an empty slot, dashed like an unfound ending. */
+.dx-chapter-card.is-soon {
+  --card-h: calc(84 * var(--px));
+  border: 2px dashed rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.7);
+  cursor: default;
+}
+.dx-chapter-card.is-soon:hover { box-shadow: none; }
+.dx-chapter-card.is-soon:active { transform: none; }
+.dx-chapter-card.is-soon .dx-chapter-card__bg { display: none; }
+
+/* While it asks, the way out steps aside for the question. */
+.dx-chapters-screen.is-asking > .dx-chapters-nav { visibility: hidden; }
+
 /* Touch: "Ready to play?" over the chapter's art (main.js askReady). */
 .dx-chapters-screen > .dx-chapter-ask {
   position: absolute;
   left: calc(16 * var(--px));
   right: calc(16 * var(--px));
-  bottom: 16%;
+  bottom: calc(44 * var(--px));
   z-index: 5;
   display: flex;
   flex-direction: column;
@@ -1454,8 +1475,8 @@ svg .is-hinted path {
 .dx-chapter-card__endings {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: calc(4 * var(--px));
   padding: calc(6 * var(--px)) calc(12 * var(--px)) calc(8 * var(--px));
   border-top: 2px solid var(--color-white);
@@ -1469,7 +1490,7 @@ svg .is-hinted path {
   line-height: 1;
   padding: calc(3 * var(--px)) calc(5 * var(--px));
 }
-.dx-chapter-card__endings-count { letter-spacing: 0.1em; padding-left: 0; opacity: 0.75; }
+.dx-chapter-card__endings-count { grid-column: 1 / -1; letter-spacing: 0.1em; padding-left: 0; opacity: 0.75; }
 .dx-chapter-card__ending {
   min-width: calc(17 * var(--px));
   text-align: center;
@@ -1482,8 +1503,16 @@ svg .is-hinted path {
 }
 
 /* Chapters screen layout: list under the heading, nav at the foot. */
-.dx-chapters-screen > .dx-menu.dx-chapters-list { margin: calc(8 * var(--px)) 0 0; }
-.dx-chapters-screen > .dx-menu.dx-chapters-nav { margin: auto 0 0; }
+/* More chapters than fit: the list scrolls, the way out stays put. The
+   padding leaves room for a card's focus ring. */
+.dx-chapters-screen > .dx-menu.dx-chapters-list {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  margin: calc(4 * var(--px)) -4px 0;
+  padding: 4px;
+}
+.dx-chapters-screen > .dx-menu.dx-chapters-nav { margin: auto 0 0; padding-top: calc(10 * var(--px)); }
 .dx-chapters-screen > .dx-build-info { margin-top: 0; }
 
 /* Autosave (shell/hud.js showSaving): top left beside the skip button, a
