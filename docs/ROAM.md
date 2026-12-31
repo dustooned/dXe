@@ -37,13 +37,19 @@ saying it's unfinished and where the way out is. Nothing in it is saved yet.
 - **Close-ups.** Looking at a thing shows it in a square frame: a three.js model
   drawn 64 pixels wide, dithered down to the area's four shades. three.js (about 136 kB
   zipped) loads the first time one is needed. Without WebGL2 the sprite is shown.
-- **Music.** Title: a child's piano. Walking: the toy box plays once, then Chapter
-  1's lake ambience comes in; the box starts again after a while. Placeholder tunes.
+- **Music.** One thing at a time. Title: a child's piano. Walking: Chapter 1's lake
+  ambience. The toy box plays a few bars whenever she does something good (fixes
+  something, packs the toys, someone joins), and the lake is silent until it's done.
+- **Getting out.** The door is locked. Fixing the radio drops the key, her feet walk
+  her to the door (`fix.finds`, `fix.walk`, `fix.then`), and the rabbit stops her
+  there to pack three toys. Packed, the door opens.
+- **Animal sounds.** The wheel plays the same notes as Chapter 1, but the toy says
+  them. IT knocks like hollow plastic, SO squeaks. All made by a script, PLACEHOLDER.
 - **Fixing.** A thing with `fix` in `world.js` can be put right from its close-up,
   like the rooms before a Chapter 1 fight. A line marked `ifFixed: '<thing id>'`
   is only said if she did.
 - **The phone.** She carries her father's old phone; a fight's FEELZ screen is what it
-  shows. The rabbit hands it over, it buzzes before the fight, it's in the backpack.
+  shows. The rabbit has her take it, it buzzes before the fight, it's in the backpack.
 - **The end of the demo.** Once the fish has joined, the console crashes, fails to
   restart and lands back on the title with nothing remembered.
 
@@ -63,6 +69,9 @@ typo in a room, a sprite, a model or a tune.
 | The white backpack | `art.js`: `backpack()` and `PACK` |
 | A feeling's colors | `palettes.js`: four colors, dark to light |
 | A tune | `toyTunes.js`: `E5:1` is a note and its beats |
+| When the toy box plays | `playReward()` in `roamScene.js` |
+| An animal, IT's or SO's sound | save a `.wav` over the one in `public/assets/flamingo-express/animals/` (held note at middle C), or change `scripts/make-animal-sounds.mjs` and run it |
+| Where the key is, her walk, what the rabbit says at the door | `world.js`: the radio's `fix` |
 | Kid wording in fights, the animals | `kidVoice.js` |
 | The crash that ends the demo | `crashScene.js` (timing, words), `src/shell/toyCrash.js` (noises). To let the story go on instead, take `then: 'crash'` off the fish in `world.js` |
 | The beta page, or taking BETA off | `betaScene.js`; `beta: true` in `registry.js` and the `beta` line in the chapter's `index.js` |

@@ -51,6 +51,7 @@ let currentDissonance = 0;
 let ambientSource = null;
 let ambientGain = null;
 let ambientBase = 0;
+let ambientRestUntil = 0;
 // Deep water muffles the whole mix (setHaze); the analyser still hears it clean.
 let hazeFilter = null;
 let titleSources = [];
@@ -352,8 +353,13 @@ export async function startAmbient(url, volume = AMBIENT_MUSIC_GAIN) {
   const buffer = await loadAudio(url);
   if (generation !== ambientGeneration) return; // stopped or replaced mid-load
   ambientGain = audioCtx.createGain();
-  ambientGain.gain.value = volume;
   ambientBase = volume;
+  ambientGain.gain.value = volume;
+  // Something else has the floor (restAmbient): come in once it's done.
+  if (ambientRestUntil > audioCtx.currentTime) {
+    ambientGain.gain.setValueAtTime(0, audioCtx.currentTime);
+    ambientGain.gain.setTargetAtTime(volume, ambientRestUntil, 0.5);
+  }
   ambientGain.connect(masterGain);
   ambientSource = audioCtx.createBufferSource();
   ambientSource.buffer = buffer;
@@ -568,8 +574,15 @@ const HOVER_FADE_SEC = 0.12;
 
 let hoverVoice = null;
 
+// Flamingo Express: the wheel's notes sung by something else (its animals).
+// (emotion, frequency, { quiet }) or null for the usual tones and hum.
+let hovered = null;
+let wheelVoice = null;
+export function setWheelVoice(fn) { wheelVoice = fn; }
+
 export function startFeelzHover(emotion, activeEmotions, fn = 'tonic') {
   stopFeelzHover();
+  if (wheelVoice) { hoverVoice = null; hovered = { emotion, activeEmotions, fn }; return; } // speaks when held or picked
   const tone = emotionTone(emotion, activeEmotions, fn);
   if (!tone) return;
   const audioCtx = ensureContext();
@@ -592,6 +605,11 @@ export function startFeelzHover(emotion, activeEmotions, fn = 'tonic') {
 const HOLD_GAIN = 0.07;
 
 export function swellFeelzHover() {
+  if (wheelVoice) {
+    const tone = hovered && emotionTone(hovered.emotion, hovered.activeEmotions, hovered.fn);
+    if (tone) wheelVoice(hovered.emotion, tone.frequency, { quiet: true });
+    return;
+  }
   if (!hoverVoice || !ctx) return;
   const now = ctx.currentTime;
   hoverVoice.gain.gain.cancelScheduledValues(now);
@@ -659,6 +677,7 @@ export function playFeelzSelectTone(emotion, activeEmotions, fn = 'tonic') {
   stopFeelzHover();
   const tone = emotionTone(emotion, activeEmotions, fn);
   if (!tone) return;
+  if (wheelVoice) { wheelVoice(emotion, tone.frequency); return; }
   ensureContext();
   strikeVoiceAt(tone.frequency, tone.waveform, SELECT_GAIN, SELECT_ATTACK_SEC, SELECT_RING_SEC);
   startFeelzDrone(tone);
@@ -2145,7 +2164,7 @@ function motifNote(bus, f, at, dur, peak) {
 
 // The motif plays first; the ambience waits for it, then crossfades in
 // under the motif's last echo.
-export async function startChapterPreview({ src, motif = [], voice } = {}) {
+export async function startChapterPreview({ src, motif = [], voice, apart = false } = {}) {
   stopChapterPreview();
   const generation = ++previewGeneration;
   const audioCtx = ensureContext();
@@ -2174,7 +2193,8 @@ export async function startChapterPreview({ src, motif = [], voice } = {}) {
   previewGain = gain;
   // Crossfade: the ambience rises from where the last note starts to fade,
   // and the motif bus eases down as it comes in.
-  const fadeIn = Math.max(audioCtx.currentTime, motifEnd - 0.6);
+  // `apart`: the motif is over before the ambience starts.
+  const fadeIn = Math.max(audioCtx.currentTime, motifEnd + (apart ? 0.5 : -0.6));
   gain.gain.setValueAtTime(0, fadeIn);
   gain.gain.linearRampToValueAtTime(PREVIEW_GAIN, fadeIn + 1.6);
   motifBus.gain.setValueAtTime(PREVIEW_MOTIF_GAIN, fadeIn);
@@ -2429,4 +2449,14 @@ export function playSfx(name) {
   const fn = SFX[name];
   if (!fn) return;
   fn(ensureContext().currentTime + 0.01);
+}
+
+// The ambience steps right out while something else plays, then comes back.
+export function restAmbient(sec) {
+  const t = ensureContext().currentTime;
+  ambientRestUntil = t + sec;
+  if (!ambientGain) return;
+  ambientGain.gain.cancelScheduledValues(t);
+  ambientGain.gain.setTargetAtTime(0.0001, t, 0.06);
+  ambientGain.gain.setTargetAtTime(ambientBase, t + sec, 0.5);
 }

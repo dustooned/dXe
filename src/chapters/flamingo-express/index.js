@@ -14,6 +14,7 @@ import { kid, join, FRIENDS } from '../../engine/kidVoice.js';
 import * as dialogScene from '../../scenes/dialogScene.js';
 import * as roamScene from '../../scenes/roamScene.js';
 import { playToyMusic, stopToyMusic } from '../../shell/toyMusic.js';
+import { playAnimal, hushAnimals, preloadAnimals } from '../../shell/animalVoices.js';
 import * as betaScene from './betaScene.js';
 import * as crashScene from './crashScene.js';
 import * as emulatorScene from './emulatorScene.js';
@@ -80,7 +81,7 @@ const startState = {
   party: [], joined: null, // her backpack, and who has just climbed in (kidVoice.js)
   roam: null, // where she is (roam/roam.js snapshot)
   // Left behind by a fight; named here so the demo's restart clears them too.
-  pendingConnected: null, lastParting: null, lastHat: null, itLastLean: null, didCall: false,
+  pendingConnected: null, lastParting: null, cheer: false, lastHat: null, itLastLean: null, didCall: false,
 };
 
 // The demo's end: back to the title as if none of it happened.
@@ -92,11 +93,13 @@ const crash = {
 };
 
 // The fight has its own sound; the phone has none.
-const MUSIC = { title: 'title', roam: 'walk', feelz: 'walk' };
+const MUSIC = { title: 'title', roam: 'lake', feelz: 'lake' };
 
 export function mount(stageEl, { exit, restart, startSceneId }) {
   forgetMeters();
   kid.set({ it: charm('it')(), so: charm('so')() });
+  preloadAnimals();
+  audio.setWheelVoice(playAnimal); // the wheel's notes, sung by the toys
   const sequencer = createSceneSequencer({
     scenes: scenes(),
     handlers: { beta: betaScene, crash, emulator: emulatorScene, title: titleScene, feelz: toys, roam: roamScene, battle },
@@ -112,6 +115,8 @@ export function mount(stageEl, { exit, restart, startSceneId }) {
     sequencer.unmount();
     audio.stopLeitmotif();
     stopToyMusic();
+    hushAnimals();
+    audio.setWheelVoice(null);
     kid.clear();
   };
 }

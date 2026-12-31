@@ -23,19 +23,13 @@ export const TITLE_TUNE = {
   ],
 };
 
-// Walking: setting off somewhere, on a toy box.
+// The toy box: a few bars, whenever she does something good.
 export const TOY_TUNE = {
-  bpm: 126,
-  beats: 32,
+  bpm: 138,
+  beats: 12,
   parts: [
-    part(`D5:.5 F#5:.5 A5:1 G5:.5 F#5:.5 E5:1   F#5:.5 D5:.5 B4:1 D5:2
-          E5:.5 G5:.5 B5:1 A5:.5 G5:.5 F#5:1    E5:1 C5:1 A4:2
-          D5:.5 F#5:.5 A5:1 G5:.5 F#5:.5 E5:1   B5:1 A5:.5 F#5:.5 G5:2
-          E5:.5 F#5:.5 G5:.5 E5:.5 C5:1 E5:1    D5:3 -:1`),
-    part(`D4:1 A4:1 F#4:1 A4:1   B3:1 F#4:1 D4:1 F#4:1
-          E4:1 B4:1 G4:1 B4:1    C4:1 G4:1 A3:1 E4:1
-          D4:1 A4:1 F#4:1 A4:1   G3:1 D4:1 B3:1 D4:1
-          C4:1 G4:1 E4:1 G4:1    D4:1 A4:1 D4:2`),
+    part(`D5:.5 F#5:.5 A5:1 G5:.5 F#5:.5 E5:1   E5:.5 F#5:.5 G5:.5 E5:.5 C#5:1 E5:1   D5:.5 F#5:.5 A5:.5 F#5:.5 D6:2`),
+    part(`D4:1 A4:1 F#4:1 A4:1   A3:1 E4:1 A3:1 G4:1   D4:1 A4:1 D4:2`),
   ],
 };
 

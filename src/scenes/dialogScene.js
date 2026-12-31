@@ -891,6 +891,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
         // the callback signature in case a future pass wants to bring back
         // a lighter tap-only treatment; it isn't used for that today.)
         onUse: faceStepsBack,
+        onClear: () => { activeEmotion = null; activeEmotionColor = null; render(); },
         onSelect: (emotion, _source) => {
           choosing = true;
           freshFeeling = null;

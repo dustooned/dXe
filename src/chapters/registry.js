@@ -30,7 +30,7 @@ export const CHAPTERS = {
     // scripts/make-flamingo-banner.mjs. PLACEHOLDER.
     banner: { src: '/assets/flamingo-express/card_bg.png', frames: 7, tile: [500, 288], tint: '#f070a8' },
     // Hovering its card: the toy box's first bars, then the lake.
-    ambience: { src: '/assets/lake-ulysses/audio/lk_01.mp3', motif: TOY_MOTIF, voice: boxNote },
+    ambience: { src: '/assets/lake-ulysses/audio/lk_01.mp3', motif: TOY_MOTIF, voice: boxNote, apart: true },
   },
 };
 

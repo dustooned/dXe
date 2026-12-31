@@ -17,6 +17,7 @@
 //   loadout   — class key ('Guns' | 'Bible' | 'Crystals')
 //   dropTarget — { el, setPreviewColor } — the swipe card
 //   onSelect  — (emotion, source) callback
+//   onClear   — optional; Flamingo Express only: the picked one was tapped again
 //   selected  — currently active emotion (re-applied on re-render)
 //   harmonicFunction — the encounter's current cadence stage ('predominant'
 //                      /'dominant'/'tonic'), passed straight through to the
@@ -90,7 +91,7 @@ function isOverEl(el, x, y) {
 // `dormant`: shown but asleep (dim, not pickable) — the Therapist's intake read
 // lights the class's slices one at a time with light(), echoing the FEELZ
 // profile screen, before the wheel wakes for the first pick.
-export function createFeelzDartboard({ loadout, unlocked = [], fresh = null, dropTarget, onSelect, onUse, selected, harmonicFunction = 'tonic', dormant = false, lit = [], exhausted = null }) {
+export function createFeelzDartboard({ loadout, unlocked = [], fresh = null, dropTarget, onSelect, onClear, onUse, selected, harmonicFunction = 'tonic', dormant = false, lit = [], exhausted = null }) {
   const activeEmotions = new Set(kid.wheel ?? [...(CLASSES[loadout]?.emotions ?? []), ...unlocked]);
   // Same order engine/loadout.js's emotionsForClass() returns (Set preserves
   // insertion order) — has to match dialogScene.js's own ordering exactly,
@@ -276,6 +277,8 @@ export function createFeelzDartboard({ loadout, unlocked = [], fresh = null, dro
   });
 
   function selectEmotion(emotion, source) {
+    // Flamingo Express: tapping the toy you're holding puts it back.
+    if (kid.on && onClear && source === 'tap' && emotion === selected) { audio.playSfx('tap'); reset(); onClear(); return; }
     // Update visuals for all active segments
     Object.entries(segments).forEach(([em, { path, label }]) => {
       applyState(em, path, label);

@@ -15,6 +15,8 @@ import { toyIcon, backpack, drawTile, thing as thingArt, girl } from '../roam/ar
 import { BODY, PHONE, partyToy } from '../engine/kidVoice.js';
 import { hasCloseup, showCloseup, disposeCloseups } from '../roam/closeup.js';
 import { loadSettings } from '../shell/settings.js';
+import { playCharm } from '../shell/animalVoices.js';
+import { playReward } from '../shell/toyMusic.js';
 import { createTypewriter } from '../ui/typewriterText.js';
 import { quoteSpeech } from '../ui/speech.js';
 import { isPaused } from '../shell/pauseBus.js';
@@ -66,14 +68,16 @@ export function mount(stageEl, scene, { run, onComplete }) {
   const closeEl = el.querySelector('.dx-roam__closeup');
   let endCloseup = () => {};
   // What she's looking at, up close, in the middle of the picture.
-  function openCloseup() {
+  // `show`: something else instead, that has just turned up.
+  function openCloseup(show = null) {
     const t = sim.talk;
-    if (!t.art || !hasCloseup(t.art)) return;
+    const art = show ?? t.art;
+    if (!art || !hasCloseup(art)) return;
     endCloseup();
     closeEl.style.top = `${((barsAt.top + barsAt.open / 2) / H) * 100}%`;
     closeEl.hidden = false;
-    closeEl.querySelector('span').hidden = !sim.isFixed(t);
-    endCloseup = showCloseup(closeEl.querySelector('canvas'), t.art, { palette: palette(), still: loadSettings().reduceEffects, fixed: sim.isFixed(t) });
+    closeEl.querySelector('span').hidden = !!show || !sim.isFixed(t);
+    endCloseup = showCloseup(closeEl.querySelector('canvas'), art, { palette: palette(), still: loadSettings().reduceEffects, fixed: sim.isFixed(t) });
   }
   function hideCloseup() { endCloseup(); endCloseup = () => {}; closeEl.hidden = true; }
 
@@ -96,9 +100,9 @@ export function mount(stageEl, scene, { run, onComplete }) {
     if (fixEl.hidden) return;
     endOffer();
     sim.fix(sim.talk);
-    playSfx('clunk');
+    playReward();
     openCloseup();
-    queue = [sim.talk.fix.done];
+    queue = [sim.talk.fix.done, ...(sim.talk.fix.finds ?? [])];
     openedAt = performance.now();
     showLine();
   }
@@ -183,7 +187,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
     const offset = (H - sim.room().map.length * T) / 2;
     const them = t.y === undefined ? sim.player.y + 8 : t.y + t.h / 2;
     // With a narrator the whole view drops, so the page has the space above it.
-    const paged = queue.some((l) => l.who === NARRATOR) || t.fix?.done.who === NARRATOR;
+    const paged = queue.some((l) => l.who === NARRATOR) || [t.fix?.done, ...(t.fix?.finds ?? [])].some((l) => l?.who === NARRATOR);
     const focus = paged ? H : (sim.player.y + 8 + them) / 2 + offset;
     barsAt = cinemaBars(maxRows, focus);
     openedAt = performance.now();
@@ -192,8 +196,10 @@ export function mount(stageEl, scene, { run, onComplete }) {
     waiting = true; // nobody speaks until the bars are in (see the loop)
   }
   function showLine() {
-    const { who, text } = queue.shift();
+    const { who, text, show } = queue.shift();
+    if (show) openCloseup(show);
     if (who === 'PHONE') playSfx('vibrate');
+    if (who === 'IT' || who === 'SO') playCharm(who.toLowerCase());
     typewriter?.destroy();
     if (who === NARRATOR) { // a storybook page: the first letter big, the rest typed
       talkEl.hidden = true;
@@ -215,7 +221,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
   }
   // The backpack: everyone in it, and how each one feels in the body.
   function openBag() {
-    if (sim.talk || sim.door) return;
+    if (sim.talk || sim.door || sim.script) return;
     sim.talk = { id: 'bag' };
     openedAt = performance.now();
     letGo();
@@ -259,7 +265,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
     sim.endTalk();
     talkEl.hidden = true;
     pageEl.hidden = true;
-    controls.hidden = false;
+    controls.hidden = !!sim.script; // her feet have it for now
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────────
@@ -336,6 +342,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
     draw();
   }
   raf = requestAnimationFrame(frame);
+  if (run.get().cheer) { run.set({ cheer: false }); playReward(); } // the backpack's just been packed
   // Back from a fight: whoever it was climbs in.
   const { joined } = run.get();
   if (joined) {
@@ -344,6 +351,7 @@ export function mount(stageEl, scene, { run, onComplete }) {
     if (friend?.joins) {
       sim.say({ id: `joined:${joined}`, lines: friend.joins, then: friend.then });
       openTalk();
+      playReward();
     }
   }
   if (import.meta.env.DEV) window.__roam = sim;

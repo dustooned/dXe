@@ -1,9 +1,9 @@
 // The walking rules (src/roam/), checked in plain node.   npm run test:roam
 import { createRoam, createClock } from '../src/roam/roam.js';
 import { ROAM, layout, cinemaBars } from '../src/roam/config.js';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { PALETTES, majorEmotion, ditherShade } from '../src/roam/palettes.js';
-import { kid, SAY, REACT, BODY, TOYS, FRIENDS, join } from '../src/engine/kidVoice.js';
+import { kid, SAY, REACT, BODY, TOYS, FRIENDS, join, ANIMALS } from '../src/engine/kidVoice.js';
 import { composeSay } from '../src/engine/sayTone.js';
 import { EMOTION_ORDER, emotionsForClass } from '../src/engine/loadout.js';
 import { TITLE_TUNE, TOY_TUNE } from '../src/shell/toyTunes.js';
@@ -111,19 +111,34 @@ s.endTalk(); s.step({}); check('story: only once', !s.talk);
 s.step({ act: true }); const k1 = s.talk?.lines; s.endTalk(); s.step({ act: true });
 check('keychain: A with nothing near talks to IT and SO, with something new next time', k1?.some((l) => l.who === 'IT') && s.talk.lines !== k1);
 const who = new Set(['NARRATOR', 'THE GIRL', 'IT', 'SO', 'FISH', 'RADIO', 'RABBIT', 'PHONE']);
-const spoken = Object.values(WORLD.rooms).flatMap((r) => [r.story, ...r.keychain, ...r.things.flatMap((t) => [t.lines, t.after ?? [], t.joins ?? [], t.fix ? [t.fix.hint, t.fix.done, ...t.fix.after] : []])]).flat();
+const spoken = Object.values(WORLD.rooms).flatMap((r) => [r.story, ...r.keychain, ...r.things.flatMap((t) => [t.lines, t.after ?? [], t.joins ?? [], t.fix ? [t.fix.hint, t.fix.done, ...t.fix.after, ...(t.fix.finds ?? []), ...(t.fix.then?.lines ?? [])] : []])]).flat();
 check('lines: every speaker is known, and it fits the box', spoken.every((l) => who.has(l.who) && l.text.length <= (l.who === 'NARRATOR' ? 130 : 84)), JSON.stringify(spoken.find((l) => !who.has(l.who) || l.text.length > (l.who === 'NARRATOR' ? 130 : 84))));
 for (const [n, t] of Object.entries({ SAY, REACT })) check(`kid voice: ${n} covers every feeling both ways`, EMOTION_ORDER.every((e) => t[e]?.truth && t[e]?.lie));
 check('kid voice: a body line for every feeling', EMOTION_ORDER.every((e) => BODY[e]));
 kid.set(null); const said = composeSay('That was my daddy.', 'Fear', 'truth'); kid.clear();
 check('kid voice: on for her, off again for Chapter 1', said === `That was my daddy${SAY.Fear.truth}` && composeSay('X.', 'Fear', 'truth') !== `X${SAY.Fear.truth}`);
 
-// The rabbit: no leaving with an empty backpack; the toys cover every feeling.
+// Getting out: the door's locked, the radio has the key, her feet nearly leave
+// without her, and the rabbit stops her on the doorstep to pack some friends.
+const radio = WORLD.rooms.house.things.find((t) => t.id === 'radio');
 s = createRoam(WORLD, { state: { room: 'house', x: 64, y: 130, flags: { 'story:house': true } } });
 hold(s, { down: true }, 20);
-check('rabbit: the door waits until the toys are packed', !s.door && s.talk?.lines[0].who === 'RABBIT');
+check('door: locked, and points at the radio', !s.door && s.talk?.lines.some((l) => /radio/.test(l.text)));
 s.endTalk(); hold(s, { down: true }, 20);
-check('rabbit: and says so once per try, not forever', !s.talk && !s.door);
+check('door: says so once per try, not forever', !s.talk && !s.door && !s.script);
+for (const [x, y] of [[104, 40], [96, 48], [112, 40], [86, 40]]) {
+  s = createRoam(WORLD, { state: { room: 'house', x, y, flags: { 'story:house': true } } });
+  if (s.blocked(x, y)) continue;
+  s.say(radio); s.fix(radio); s.endTalk();
+  let n = 0; let ranInto = false;
+  while (!s.talk && n++ < 600) { s.step({ up: true, left: true, act: true }); ranInto ||= !!s.door || s.blocked(s.player.x, s.player.y); }
+  check(`key: from ${x},${y} she walks to the door by herself, whatever is pressed`, !ranInto && n < 260 && s.player.y === 134 && s.player.x === 64 && s.roomId === 'house', JSON.stringify(s.player));
+}
+check('key: the rabbit stops her, and it leads to the toys', s.talk.lines[0].text === 'Hold on.' && s.battleOf(s.talk) === 'feelz' && s.player.facing === 'up');
+s.flags[s.talk.id] = true;
+s = createRoam(WORLD, { state: s.snapshot() }); hold(s, { down: true }, 20);
+check('key: packed, the door opens', !!s.door);
+check('animals: a sound for every feeling, and the two charms', [...EMOTION_ORDER.map((e) => ANIMALS[e]), 'it', 'so'].every((n) => existsSync(new URL(`../public/assets/flamingo-express/animals/${n}.wav`, import.meta.url))));
 check('toys: a 9x9 animal for every feeling', EMOTION_ORDER.every((e) => TOYS[e]?.rows.length === 9 && TOYS[e].rows.every((r) => /^[.#]{9}$/.test(r))) && Object.values(FRIENDS).every((f) => f.rows.length === 9 && f.rows.every((r) => r.length === 9)));
 
 // Colors: the fish's place wears the fish's main feeling; every palette is four shades.
@@ -142,8 +157,8 @@ s = createRoam(WORLD, { state: s.snapshot() });
 check('fix: stays fixed, with new words', !s.canFix(floaty) && s.linesOf(floaty)[0] === floaty.fix.after[0]);
 check('fix: the fish saw', s.linesOf(fishy).length === quiet + 1);
 // The models: every thing she can look at has one, built from known shapes.
-check('demo: the fish joining leads to the crash, and she has the phone before the fight', fishy.then === 'crash' && WORLD.rooms.house.things.find((t) => t.id === 'rabbit').lines.some((l) => /phone/.test(l.text)) && fishy.lines.some((l) => l.who === 'PHONE'));
-const lookable = Object.values(WORLD.rooms).flatMap((r) => r.things).filter((t) => !t.battle);
+check('demo: the fish joining leads to the crash, and she has the phone before the fight', fishy.then === 'crash' && WORLD.rooms.house.things.find((t) => t.id === 'radio').fix.then.lines.some((l) => /phone/.test(l.text)) && fishy.lines.some((l) => l.who === 'PHONE'));
+const lookable = Object.values(WORLD.rooms).flatMap((r) => r.things).filter((t) => !t.battle && t.id !== 'rabbit');
 check('models: every object has a close-up', lookable.every((t) => MODELS[t.art]?.length));
 check('models: every fixable one looks different fixed', lookable.filter((t) => t.fix).every((t) => MODELS[t.art].some((m) => m.when === 'fixed') && MODELS[t.art].some((m) => m.when === 'broken')));
 check('models: shapes and numbers make sense', Object.values(MODELS).flat().every((m) => ['box', 'tube', 'ring', 'gem', 'cone'].includes(m.shape) && m.size.every((n) => n > 0) && m.at.length === 3 && m.shade >= 0 && m.shade <= 1));
