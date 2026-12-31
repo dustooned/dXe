@@ -47,12 +47,11 @@ export const WORLD = {
       ],
       things: [
         { id: 'bed', art: 'bed', ...at(1, 2), w: 16, h: 32, lines: [G('I sleep in my raincoat now.'), SO('In case the bed goes somewhere.')] },
-        { id: 'rabbit', art: 'rabbit', ...at(4, 2), w: 16, h: 22, battle: 'feelz',
+        { id: 'rabbit', art: 'rabbit', ...at(4, 2), w: 16, h: 22,
           lines: [
             R('I counted the windows. Two. That’s how many there were.'),
             G('I’m going to go find Daddy.'),
-            R('Then I’ll be the one who’s home. Take three of the others. I can’t get wet.'),
-            R('And Daddy’s old phone. It can’t call. It still knows faces.'),
+            R('The door’s locked. He put the key somewhere we’d hear it.'),
           ],
           after: [R('I’m looking after the house. It hasn’t done anything yet.'), G('Will you be lonely?'), R('I’ll write it down if I am.')] },
         { id: 'radio', art: 'radio', ...at(6, 2), w: 32, h: 13, lines: [{ who: 'RADIO', text: '...stay on your roof... help is coming... stay on your...' }, G('It says that every day.'), IT('It’s not a person. It’s a person from before.')],
@@ -60,11 +59,26 @@ export const WORLD = {
             hint: SO('Its ear is bent. You could stand it up.'),
             done: { who: 'RADIO', text: '...help is coming... this message was recorded in June...' },
             after: [G('It’s clearer now.'), IT('Clearer isn’t always the nice one.')],
+            // Something falls out, and she's off before anyone can say so.
+            finds: [
+              { ...N('Something small fell out of the back of the radio. It was the key to the front door.'), show: 'key' },
+              G('I’m going to go find Daddy.'),
+            ],
+            // Where her feet take her, one side at a time, and who stops her.
+            walk: [{ y: 72 }, { x: 64 }, { y: 134 }],
+            then: { id: 'rabbit', ...at(4, 2), w: 16, h: 22, battle: 'feelz', lines: [
+              R('Hold on.'),
+              G('I’ve got the key.'),
+              R('You’ve got a key. You’ll need friends, too. And help.'),
+              G('Who?'),
+              R('Let’s find out. Three of them can go. I can’t get wet.'),
+              R('And take Daddy’s old phone. It can’t call. It still knows faces.'),
+            ] },
           } },
         { id: 'boots', art: 'mat', ...at(7, 7), w: 16, h: 16, lines: [G('This is where Daddy’s boots go.'), SO('It’s keeping the place.')] },
       ],
       doors: [{ id: 'house-out', ...at(4, 9), w: 16, h: 16, approach: 'down', kind: 'exit', to: 'yard', spawn: { ...at(4, 3), facing: 'down' },
-        needs: 'rabbit', wait: [R('Not with an empty backpack. Come and see me first.')] }],
+        needs: 'rabbit', wait: [G('It’s locked.'), IT('Doors do that when they’re worried.'), SO('The radio’s been rattling. Radios don’t rattle.')] }],
     },
     yard: {
       story: [

@@ -8,6 +8,9 @@
 //   things: [{ id, x, y, w, h, art, lines?, battle?, after?, solid?,
 //              fix?: { hint, done, after },  something wrong she can put right: the
 //                line offering it, the line when it's done, and what's said from then on
+//                fix.finds: more lines, straight after `done`
+//                fix.walk, fix.then: she walks off by herself ([{x} or {y}...], in
+//                order), and at the end this is said
 //              hideIf?: gone once this flag is set, joins?: lines as they join her,
 //              then?: the scene after those }],
 //   doors:  [{ id, x, y, w, h, approach, kind: 'enter'|'exit', to, spawn: {x, y, facing},
@@ -28,9 +31,11 @@ export function createRoam(world, { cfg = ROAM, state = null } = {}) {
     player: { x: at.x, y: at.y, facing: at.facing ?? 'down', moving: false, steps: 0, wading: false },
     door: null,     // { door, t } while going through one
     talk: null,     // the thing being talked to; the walk waits
+    script: null,   // { steps, then } while her feet decide for her
     flags: { ...(state?.flags ?? {}) },
     events: [],     // what happened this step: door, room, talk
   };
+  let next = null;      // the script waiting for the talk to end
   let doorArmed = true; // off after arriving, until she steps off the doorway
 
   const room = () => world.rooms[sim.roomId];
@@ -118,6 +123,33 @@ export function createRoam(world, { cfg = ROAM, state = null } = {}) {
     if (t >= (door.kind === 'enter' ? cfg.door.enterLock : cfg.door.exitLock)) sim.door = null;
   }
 
+  // Walks to each step in turn, then whoever was waiting speaks. If something is
+  // in the way she's put there, so a changed room can't leave her stuck.
+  let stuck = 0;
+  function stepScript() {
+    const p = sim.player;
+    const [to] = sim.script.steps;
+    if (!to) {
+      const { then } = sim.script;
+      sim.script = null;
+      p.moving = false;
+      p.facing = then.y < p.y ? 'up' : 'down';
+      talk(then);
+      return;
+    }
+    const axis = to.x === undefined ? 'y' : 'x';
+    const left = to[axis] - p[axis];
+    if (left) {
+      p.facing = axis === 'x' ? (left > 0 ? 'right' : 'left') : (left > 0 ? 'down' : 'up');
+      p.moving = true;
+      p.steps += 1;
+      const moved = moveAxis(axis, Math.sign(left) * Math.min(cfg.speed, Math.abs(left)));
+      stuck = moved ? 0 : stuck + 1;
+      if (stuck > 30) { p[axis] = to[axis]; stuck = 0; }
+    }
+    if (p[axis] === to[axis]) sim.script.steps = sim.script.steps.slice(1);
+  }
+
   // 0 = clear, 1 = black: down before the room changes, up after she's placed.
   sim.fade = () => {
     if (!sim.door) return 0;
@@ -134,7 +166,7 @@ export function createRoam(world, { cfg = ROAM, state = null } = {}) {
 
   // What the A button would reach right now (the view marks it).
   sim.inReach = () => {
-    if (sim.door || sim.talk) return null;
+    if (sim.door || sim.talk || sim.script) return null;
     const p = sim.player;
     const [fx, fy] = DIRS[p.facing];
     const b = boxAt(p.x + fx * cfg.reach, p.y + fy * cfg.reach);
@@ -147,6 +179,7 @@ export function createRoam(world, { cfg = ROAM, state = null } = {}) {
     sim.events = [];
     if (sim.talk) return;
     if (sim.door) { stepDoor(); return; }
+    if (sim.script) { stepScript(); return; }
     const story = `story:${sim.roomId}`;
     if (room().story && !sim.flags[story]) {
       sim.flags[story] = true;
@@ -172,11 +205,14 @@ export function createRoam(world, { cfg = ROAM, state = null } = {}) {
     .filter((l) => !l.ifFixed || sim.flags[`fixed:${l.ifFixed}`]);
   sim.isFixed = isFixed;
   sim.canFix = (thing) => !!thing.fix && !isFixed(thing);
-  sim.fix = (thing) => { sim.flags[`fixed:${thing.id}`] = true; };
+  sim.fix = (thing) => {
+    sim.flags[`fixed:${thing.id}`] = true;
+    if (thing.fix.walk) next = { steps: thing.fix.walk, then: thing.fix.then };
+  };
   // A thing's own scene (its fight, or the rabbit's toys), once.
   sim.battleOf = (thing) => (sim.flags[thing.id] ? null : thing.battle ?? null);
   sim.say = talk;
-  sim.endTalk = () => { sim.talk = null; };
+  sim.endTalk = () => { sim.talk = null; sim.script = next; next = null; };
   sim.room = room;
   sim.things = things;
   sim.blocked = blocked;

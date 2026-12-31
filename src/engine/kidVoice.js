@@ -149,6 +149,14 @@ export const TOYS = {
 .........`),
 };
 
+// What each toy sounds like (shell/animalVoices.js): the wheel's own notes, but
+// the animal says them. ANIMAL_NOTE is the pitch the files are made at.
+export const ANIMAL_NOTE = 261.63;
+export const ANIMALS = {
+  Happy: 'dog', Trust: 'elephant', Fear: 'mouse', Surprise: 'frog',
+  Sadness: 'whale', Disgust: 'cat', Anger: 'bull', Anxiety: 'worm',
+};
+
 // The ones who come along after a fight, by scene id.
 export const FRIENDS = {
   fish: toy('LATE FISH', `

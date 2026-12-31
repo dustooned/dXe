@@ -10453,13 +10453,19 @@ happens however the fight went. To add one: a 9x9 drawing in <code>FRIENDS</code
 <li><strong>Close-ups.</strong> Looking at a thing shows it in a square frame: a three.js model
 drawn 64 pixels wide, dithered down to the area&#39;s four shades. three.js (about 136 kB
 zipped) loads the first time one is needed. Without WebGL2 the sprite is shown.</li>
-<li><strong>Music.</strong> Title: a child&#39;s piano. Walking: the toy box plays once, then Chapter
-1&#39;s lake ambience comes in; the box starts again after a while. Placeholder tunes.</li>
+<li><strong>Music.</strong> One thing at a time. Title: a child&#39;s piano. Walking: Chapter 1&#39;s lake
+ambience. The toy box plays a few bars whenever she does something good (fixes
+something, packs the toys, someone joins), and the lake is silent until it&#39;s done.</li>
+<li><strong>Getting out.</strong> The door is locked. Fixing the radio drops the key, her feet walk
+her to the door (<code>fix.finds</code>, <code>fix.walk</code>, <code>fix.then</code>), and the rabbit stops her
+there to pack three toys. Packed, the door opens.</li>
+<li><strong>Animal sounds.</strong> The wheel plays the same notes as Chapter 1, but the toy says
+them. IT knocks like hollow plastic, SO squeaks. All made by a script, PLACEHOLDER.</li>
 <li><strong>Fixing.</strong> A thing with <code>fix</code> in <code>world.js</code> can be put right from its close-up,
 like the rooms before a Chapter 1 fight. A line marked <code>ifFixed: &#39;&lt;thing id&gt;&#39;</code>
 is only said if she did.</li>
 <li><strong>The phone.</strong> She carries her father&#39;s old phone; a fight&#39;s FEELZ screen is what it
-shows. The rabbit hands it over, it buzzes before the fight, it&#39;s in the backpack.</li>
+shows. The rabbit has her take it, it buzzes before the fight, it&#39;s in the backpack.</li>
 <li><strong>The end of the demo.</strong> Once the fish has joined, the console crashes, fails to
 restart and lands back on the title with nothing remembered.</li>
 </ul>
@@ -10508,6 +10514,18 @@ typo in a room, a sprite, a model or a tune.</p>
 <tr>
 <td>A tune</td>
 <td><code>toyTunes.js</code>: <code>E5:1</code> is a note and its beats</td>
+</tr>
+<tr>
+<td>When the toy box plays</td>
+<td><code>playReward()</code> in <code>roamScene.js</code></td>
+</tr>
+<tr>
+<td>An animal, IT&#39;s or SO&#39;s sound</td>
+<td>save a <code>.wav</code> over the one in <code>public/assets/flamingo-express/animals/</code> (held note at middle C), or change <code>scripts/make-animal-sounds.mjs</code> and run it</td>
+</tr>
+<tr>
+<td>Where the key is, her walk, what the rabbit says at the door</td>
+<td><code>world.js</code>: the radio&#39;s <code>fix</code></td>
 </tr>
 <tr>
 <td>Kid wording in fights, the animals</td>

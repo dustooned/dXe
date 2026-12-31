@@ -6,6 +6,7 @@
 // not a new design.
 import { kid } from '../engine/kidVoice.js';
 import { createTypewriter } from './typewriterText.js';
+import { playCharm } from '../shell/animalVoices.js';
 import { playTypewriterTick, playItSting, playStaticNoise } from '../shell/audio.js';
 import * as fx from '../shell/fx.js';
 
@@ -57,7 +58,7 @@ export function createItPopup(stageEl, { text, loadout, flashClose = false, onCl
   // the popup mounts, ahead of the typewriter draw, to land with the
   // appearance. `silent` is for the paused-sideways screen, which speaks
   // into a deliberately silent game (shell/orientationPause.js).
-  if (!silent) playItSting();
+  if (!silent) { if (kid.on) playCharm(voice); else playItSting(); }
 
   const screen = document.createElement('div');
   screen.className = 'dx-screen dx-it-screen';

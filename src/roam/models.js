@@ -41,6 +41,13 @@ export const MODELS = {
     { shape: 'tube', size: [0.04, 0.04, 0.8], sides: 4, shade: 1, at: [0.75, 0.7, 0], when: 'fixed' },
     { shape: 'gem', size: [0.09], shade: 1, at: [0.75, 1.12, 0], when: 'fixed' },
   ],
+  // What falls out of the radio.
+  key: [
+    { shape: 'ring', size: [0.42, 0.13], sides: 8, shade: 0.6, at: [-0.75, 0, 0] },
+    { shape: 'box', size: [1.35, 0.2, 0.16], shade: 0.6, at: [0.3, 0, 0] },
+    { shape: 'box', size: [0.17, 0.42, 0.14], shade: 0.8, at: [0.88, -0.25, 0] },
+    { shape: 'box', size: [0.17, 0.3, 0.14], shade: 0.8, at: [0.55, -0.2, 0] },
+  ],
   // Only the mat, and two clean shapes where the boots used to dry.
   mat: [
     { shape: 'box', size: [2.1, 0.12, 1.5], shade: 0.35, at: [0, -0.1, 0] },
