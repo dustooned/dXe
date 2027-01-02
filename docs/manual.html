@@ -10549,7 +10549,7 @@ typo in a room, a sprite, a model or a tune.</p>
     </article>
 <article class="doc" id="doc-script_page" data-title="SCRIPT_PAGE" data-file="SCRIPT_PAGE.md" hidden>
       <p class="doc-source">Unsorted · <code>docs/SCRIPT_PAGE.md</code></p>
-      
+      <nav class="doc-toc"><p class="doc-toc-label">On this page</p><ul><li><a href="#doc-script_page--the-document-the-easy-way">The document (the easy way)</a></li><li><a href="#doc-script_page--how-it-works">How it works</a></li></ul></nav>
       <h1 id="doc-script_page--the-script-page"><a class="anchor" href="#doc-script_page--the-script-page" aria-label="Link to this section">#</a>The script page</h1>
 <p>How writing gets out of the game, edited, and back in.</p>
 <table>
@@ -10579,6 +10579,16 @@ typo in a room, a sprite, a model or a tune.</p>
 <p><code>&lt;file&gt;</code> is the text from the page&#39;s Send button, a changed <code>script-extra/*.txt</code>,
 or the page&#39;s saved edits as JSON (<code>db_list</code> on the <code>edits</code> collection with
 <code>as_file</code>).</p>
+<h2 id="doc-script_page--the-document-the-easy-way"><a class="anchor" href="#doc-script_page--the-document-the-easy-way" aria-label="Link to this section">#</a>The document (the easy way)</h2>
+<p><code>writer-handoff/script-doc.html</code> is the same script as one plain document.
+Upload it to Google Drive and it becomes a Google Doc; File &gt; Download makes a
+Word file, which Pages opens too. The writer types over lines and adds comments.</p>
+<p>To bring it back: export the Google Doc as plain text (or
+<code>pandoc -t plain --wrap=none file.docx -o file.txt</code>), then
+<code>npm run edits -- &lt;file&gt; --doc --dry</code>. Read the comments separately: plain text
+leaves them out. Unresolved suggestions should be accepted or rejected first.
+The grey label&#39;s <code>[code]</code> says which line it is, so a label that was deleted
+only means that line is left as it was.</p>
 <p><code>npm run edits</code> sorts everything into: put in, put in but look, held back (with
 why), already changed since they wrote it, and notes to act on.</p>
 <p><strong>After a round:</strong> act on the notes by hand, <code>npm run handoff</code>, publish

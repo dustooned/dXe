@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // The script page's promise: any line can be rewritten and nothing else moves.
 //   npm run test:script
-import { readFileSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { collect, gameFiles, problems, read, rewrite } from './lib/script-lines.mjs';
 
@@ -30,6 +32,12 @@ for (const f of readdirSync(extra)) {
   const said = execFileSync('node', ['scripts/apply-edits.mjs', `${extra}/${f}`, '--dry'], { encoding: 'utf8' });
   check(`${f}: untouched, it changes nothing, and it is up to date (npm run handoff)`, !said.trim(), said.slice(0, 300));
 }
+const html = readFileSync('writer-handoff/script-doc.html', 'utf8').split('<body>')[1];
+const plain = html.replace(/<br>|<\/(p|h\d)>/g, '\n').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const tmp = join(mkdtempSync(join(tmpdir(), 'dx-')), 'doc.txt');
+const readDoc = (text) => { writeFileSync(tmp, text); return execFileSync('node', ['scripts/apply-edits.mjs', tmp, '--doc', '--dry'], { encoding: 'utf8' }); };
+check('the document, untouched, changes nothing', /^Read \d+ lines from the document\.\s*$/.test(readDoc(plain)), readDoc(plain).slice(0, 300));
+check('the document, with one line typed over, changes one line', readDoc(plain.replace("you're stuck with me.", 'you’re stuck with me now.')).includes('REWRITES (1)'));
 const lines = sections.flatMap((s) => s.parts.flatMap((p) => p.lines));
 check('every line is on the page once', lines.length === all && new Set(lines.map((l) => l.id)).size === all, `${lines.length} of ${all}`);
 const bad = lines.filter((l) => !l.locked && problems(l, l.text).stop.length);
