@@ -2,11 +2,12 @@
 // Puts the writer's edits into the game.
 //   npm run edits -- <file>          do it
 //   npm run edits -- <file> --dry    only say what would happen
+//   npm run edits -- <file> --doc    it's the script document, saved as plain text
 // <file> is what "Copy my changes" on the script page gives, or the page's
 // saved edits as JSON ([{ id, now, note }], or one { id, data } per line).
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { collect, problems, write } from './lib/script-lines.mjs';
+import { CODE, collect, forDoc, fromDoc, problems, write } from './lib/script-lines.mjs';
 
 const [file, ...flags] = process.argv.slice(2);
 if (!file) { console.error('npm run edits -- <file> [--dry]'); process.exit(1); }
@@ -27,8 +28,38 @@ export function parseEdits(text) {
 }
 
 const lines = new Map(collect().flatMap((s) => s.parts.flatMap((p) => p.lines.map((l) => [l.id, { ...l, where: `${s.title} > ${p.title} > ${[l.group, l.side, l.label].filter(Boolean).join(' > ')}` }]))));
+// The document back from Google Docs or Word: a label ending in [code], then the
+// words, up to the next label or ▸ heading. Word processors curl quotes and join
+// dots by themselves, so a line that differs only in that hasn't changed.
+function parseDoc(text) {
+  const byCode = new Map([...lines.values()].map((l) => [l.id.slice(0, CODE), l]));
+  const straight = (t) => t.replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/…/g, '...').replace(/\u00a0/g, ' ');
+  const flat = (t) => straight(t).split('\n').map((x) => x.trim()).filter(Boolean).join('\n');
+  const curly = new Map();
+  for (const l of lines.values()) curly.set(l.file, (curly.get(l.file) ?? 0) + (l.text.match(/[“”‘’]/g)?.length ?? 0) - (l.text.match(/["']/g)?.length ?? 0));
+  const found = []; let at = null;
+  for (const raw of text.replace(/^\ufeff/, '').replace(/\r/g, '').replace(/[\v\u2028]/g, '\n').split('\n')) {
+    const code = raw.match(new RegExp(`\\[([0-9a-f]{${CODE}})\\]\\s*$`))?.[1];
+    if (code) { at = { code, words: [] }; found.push(at); } else if (/^\s*▸/.test(raw)) at = null; else at?.words.push(raw);
+  }
+  const seen = new Set(found.map((f) => f.code));
+  const lost = [...byCode.keys()].filter((c) => !seen.has(c));
+  console.log(`Read ${found.length} lines from the document.${lost.length ? ` ${lost.length} labels are missing or new since it was made: those lines stay as they are. Check the line above each: ${lost.slice(0, 10).join(', ')}` : ''}`);
+  return found.flatMap(({ code, words }) => {
+    const line = byCode.get(code);
+    const at = words.findIndex((w) => /^\s*NOTE:/.test(w));
+    const note = at < 0 ? undefined : words.splice(at).join('\n').replace(/^\s*NOTE:\s*/, '').trim();
+    let now = words.join('\n').replace(/\u00a0/g, ' ').split('\n').map((x) => x.trim()).join('\n').replace(/\n{2,}/g, '\n').trim();
+    if (line && flat(now) === flat(forDoc(line))) now = undefined;
+    else if (line && curly.get(line.file) <= 0) now = now.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+    if (line?.text.includes('...')) now = now?.replace(/…/g, '...');
+    if (line && now != null) now = fromDoc(line, now);
+    return now == null && !note ? [] : [{ id: line?.id ?? code, now, note }];
+  });
+}
+
 const go = []; const held = []; const look = []; const notes = []; const gone = [];
-for (const e of parseEdits(readFileSync(file, 'utf8'))) {
+for (const e of (flags.includes('--doc') ? parseDoc : parseEdits)(readFileSync(file, 'utf8'))) {
   const line = lines.get(e.id);
   if (e.note) notes.push({ ...e, line });
   if (e.now == null) continue;

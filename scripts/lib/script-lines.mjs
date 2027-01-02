@@ -184,6 +184,12 @@ const LOCKED = [/feelz_install\.json$/, /feelz_launch\.json$/];
 const isLocked = (file, l) => l.key === 'label' && LOCKED.some((r) => r.test(file));
 const limit = (file, l) => (/confront_/.test(file) && l.key === 'label' ? 44 : file.endsWith('world.js') ? (l.who === 'NARRATOR' ? 130 : 84) : undefined);
 
+// How much of a line's id the document shows.
+export const CODE = 6;
+// In the document ${name} shows as {name}: Google Docs takes $...$ for a formula.
+export const forDoc = (line) => line.text.replace(/\$\{/g, '{');
+export const fromDoc = (line, now) => (line.exprs ?? []).reduce((s, { token }) => s.replaceAll(token.slice(1), token), now);
+
 export const gameFiles = () => execFileSync('git', ['ls-files', '-co', '--exclude-standard', 'src'], { encoding: 'utf8' }).trim().split('\n')
   .filter((f) => /\.(js|json)$|manuscript\/.*\.txt$/.test(f) && !IGNORE.test(f) && !GENERATED.test(f));
 

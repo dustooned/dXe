@@ -13,6 +13,19 @@ How writing gets out of the game, edited, and back in.
 or the page's saved edits as JSON (`db_list` on the `edits` collection with
 `as_file`).
 
+## The document (the easy way)
+
+`writer-handoff/script-doc.html` is the same script as one plain document.
+Upload it to Google Drive and it becomes a Google Doc; File > Download makes a
+Word file, which Pages opens too. The writer types over lines and adds comments.
+
+To bring it back: export the Google Doc as plain text (or
+`pandoc -t plain --wrap=none file.docx -o file.txt`), then
+`npm run edits -- <file> --doc --dry`. Read the comments separately: plain text
+leaves them out. Unresolved suggestions should be accepted or rejected first.
+The grey label's `[code]` says which line it is, so a label that was deleted
+only means that line is left as it was.
+
 `npm run edits` sorts everything into: put in, put in but look, held back (with
 why), already changed since they wrote it, and notes to act on.
 

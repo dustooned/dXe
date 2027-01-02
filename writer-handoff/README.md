@@ -1,6 +1,10 @@
 # Dream Xtreme: Writer Pack
 
-**Start with the script page.** Dustooned sends you a link (or the file
+**The easiest way is the script document.** Dustooned shares a Google Doc with
+you. Type over any line, add a comment where you have a question, and leave the
+small grey labels alone. Say when you're done. That's all.
+
+**Or use the script page,** which checks lengths as you type. Dustooned sends you a link (or the file
 `script-page.html`, which opens in any browser). Every line in the game is on
 it, in playing order.
 
