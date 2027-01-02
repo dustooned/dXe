@@ -1,0 +1,65 @@
+NPC: FISH
+LOCATION: 1
+ACCENT: var(--color-feelz-anxiety)
+CLASS: Bible
+
+# PLACEHOLDER, all of it: a first draft so the fight can be played.
+# The fish won't admit there was ever a yard here. If it was always a lake,
+# then nothing was lost.
+
+=== fish_01
+PROMPT: "It was {color:Fear}always{/color} a lake. I checked. I checked it a lot."
+MOOD: Fear
+
+-- TRUTH
+SAY: My swings are under you.
+REACT: The fish looks down for a long time. "I thought those were bones," it says.
+EFFECTS: integrity+2 lucidity+1 trust+1
+DEBT: 0
+NEXT: fish_02
+
+-- LIE
+SAY: Yes. It was always a lake.
+REACT: Its fins go loose. "Good. Then I'm not lost. I'm just here."
+EFFECTS: integrity-2 stability+2 trust+1
+DEBT: +2
+LEDGER: You told the fish your yard was never there.
+NEXT: fish_02
+
+=== fish_02
+PROMPT: "A man came with a light. He {color:Sadness}cried{/color} in my lake. I told him it was full already."
+MOOD: Sadness
+
+-- TRUTH
+SAY: That was my daddy.
+REACT: The fish forgets to swim. It sinks a bit, then remembers. "He had your same nose," it says.
+EFFECTS: integrity+2 lucidity+1 stability-1 trust+2
+DEBT: 0
+NEXT: fish_03
+
+-- LIE
+SAY: I don't know any mans.
+REACT: "Oh good. Then nobody has {color:Sadness}lost{/color} him." It says this very fast.
+EFFECTS: integrity-2 stability+1 trust+1
+DEBT: +3
+LEDGER: You told the fish you didn't know your father.
+NEXT: fish_03
+
+=== fish_03
+PROMPT: "If there was a yard, there was a {color:Anxiety}river{/color}. And I was in it. And my mom was in it. And then it got big."
+MOOD: Anxiety
+
+-- TRUTH
+SAY: Mine got big too. I'm going to go look.
+REACT: "Look," says the fish, trying the word out. It moves over so there is room for you.
+EFFECTS: integrity+2 lucidity+2 stability-1 trust+2
+DEBT: 0
+NEXT: (end)
+
+-- LIE
+SAY: I bet she's just at the store.
+REACT: "The store," says the fish. "She does like the store." It turns around so you only get its tail.
+EFFECTS: integrity-1 stability+2 trust+1
+DEBT: +2
+LEDGER: You told the fish its mother was only at the store.
+NEXT: (end)

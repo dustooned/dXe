@@ -1,0 +1,298 @@
+# Samun. Samun, from the walk to the door to their number in your phone.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/07-samun.txt
+
+# ---- The walk there ----
+
+## e339c4dd6e07  Intro > Guns
+NOW: The bay is open and nobody came out to see who pulled in. That tells you plenty.
+
+## 5e28a7523e47  Intro > Bible
+NOW: The bay is open. Tools laid out in order, like somebody meant to come back to them.
+
+## d715737ef25a  Intro > Crystals
+NOW: The bay is open, and the whole room smells like something that used to be running.
+
+## 7f432443e9f5  Hotspots > 1 · Guns
+NOW: On, but tuned to nothing. He wants noise, not a station. Quiet is what he's {color:Fear}scared{/color} of.
+
+## 1db29cbecf05  Hotspots > 1 · Bible
+NOW: Left playing for the company of it. You have done that yourself, when the quiet got too {color:Fear}frightening{/color}.
+
+## 167d7487a254  Hotspots > 1 · Crystals
+NOW: Static, at a volume somebody chose carefully. Loud enough to cover a {color:Anxiety}nervous{/color} room. Not too loud.
+
+## 9b48c7c79ad1  Hotspots · 1 > Restore · Hint
+NOW: Under the static there's a song trying to get through. Find where it lives.
+
+## 1717544c5c79  Hotspots · 1 > Restore · Done
+NOW: You roll the dial slow until it opens up: something old, with a horn in it. The room exhales.
+
+## 335cc00673cb  Hotspots > 2 · Guns
+NOW: Stopped on a month two years back. Nobody flips it because nobody can stand the {color:Disgust}sight{/color} of the count.
+
+## 397af361024b  Hotspots > 2 · Bible
+NOW: Two years behind. Somebody stopped keeping track of the days on purpose, {color:Disgust}sick{/color} of what they added up to.
+
+## 62df18be2e3f  Hotspots > 2 · Crystals
+NOW: The same month, over and over, for two years. It almost looks restful, if you ignore the {color:Anxiety}buzz{/color} coming off it.
+
+## 64b60bca1398  Hotspots · 2 > Restore · Hint
+NOW: Every day since is still owed its page. Somebody should keep the count.
+
+## b07ab67a430e  Hotspots · 2 > Restore · Done
+NOW: You turn it, month by month, to today. Twenty-four pages. He got through every one of them.
+
+## 0e1dee98a2a1  Hotspots > 3 · Guns
+NOW: Full to the lip. Nobody has hauled this off in a long while. Somebody's {color:Anger}seething{/color} about it and won't say so.
+
+## 35bdf6f3430a  Hotspots > 3 · Bible
+NOW: An oil drum used as a trash can, used as a table. It has been three things, and he's {color:Fear}afraid{/color} of what it's full of.
+
+## 570f687f7b40  Hotspots > 3 · Crystals
+NOW: Something in there is still moving very slowly. You decide not to look closer, and something in your chest goes {color:Fear}cold{/color}.
+
+## 60776bc903d5  Hotspots · 3 > Restore · Hint
+NOW: Full to the lip. It's heavy. You're heavier.
+
+## 68bbb5e81f2f  Hotspots · 3 > Restore · Done
+NOW: You tip it onto the dolly and walk it out to the curb. The floor under it has not seen light in years.
+
+# ---- At the door ----
+
+## 672e68daa45d  Screen > 1
+NOW: He's wiping his hands on a rag that stopped being clean a long time ago.
+
+He keeps doing it after they're dry.
+
+## 45d00c7b98e8  Screen > 2 · Guns
+NOW: That's not a habit. That's something he can't put down.
+
+## db07e9df4764  Screen > 2 · Bible
+NOW: He's cleaning something that was never on his hands.
+
+## 1ec07a6c2b08  Screen > 2 · Crystals
+NOW: His hands have been dry for a while now. He hasn't noticed. Or he has, and it doesn't matter.
+
+## 71149a9f49a4  Screen > 3 · Guns
+NOW: Out by the curb, the drum you hauled sits where the truck will see it.
+
+He keeps looking at the empty spot.
+
+## 02e3ac22c5de  Screen > 3 · Bible
+NOW: The calendar's on this month now.
+
+He's counting something on it with his eyes.
+
+## 4b36811804e7  Screen > 3 · Crystals
+NOW: The radio plays an actual song now.
+
+His rag has stopped moving.
+
+## a33596543a3c  Screen > SAMUN · 4 · Guns
+NOW: Don't trip on the drum. I keep meaning to haul it.
+
+## 13852c2ff0ab  Screen > SAMUN · 4 · Bible
+NOW: Don't look at the calendar. It's wrong. It's been wrong a while.
+
+## 0b0ffbb1bc62  Screen > SAMUN · 4 · Crystals
+NOW: Radio's busted. Only gets static. I like it that way. Mostly.
+
+## ef24bb02eea6  Screen > 5 · Guns
+NOW: You walked right past the full drum. He noticed.
+
+## 1e2bd5cd229d  Screen > 5 · Bible
+NOW: You walked past the stuck calendar. He noticed you didn't look.
+
+## c6e1fed23e29  Screen > 5 · Crystals
+NOW: You walked past the static. He's been waiting for someone to tune it.
+
+## 24fc6f967978  Screen > SAMUN · 6
+NOW: "Hey. {slow}Hey.{/slow}{pause:350} You need something, or you just walking around tonight?"
+
+## 369df0f631f8  Screen · 6 · Options > SAMUN · 1 · Label
+NOW: Let him keep talking.
+
+## fadff5f4ecbb  Screen · 6 · Options > SAMUN · 2 · Label
+NOW: "How's business been?"
+
+## 1fc4827b831d  Screen · 6 · Options > SAMUN · 3 · Label
+NOW: Look at his hands until he stops.
+
+## e69c4fca26fb  Screen · 6 · Options · 4 > SAMUN · Label · Guns
+NOW: "Somebody had to take that drum out."
+
+## bb73fb8e00ae  Screen · 6 · Options · 4 > SAMUN · Label · Bible
+NOW: "Your calendar was two years behind."
+
+## 40868293c245  Screen · 6 · Options · 4 > SAMUN · Label · Crystals
+NOW: "Your radio found a song."
+
+## acd7eb7b505e  Screen · 6 · Options · 5 > SAMUN · Label · Guns
+NOW: "Somebody had to take that drum out."
+
+## d842eb63064e  Screen · 6 · Options · 5 > SAMUN · Label · Bible
+NOW: "Your calendar was two years behind."
+
+## c74499ac0dcc  Screen · 6 · Options · 5 > SAMUN · Label · Crystals
+NOW: "Your radio found a song."
+
+## e0cd64ccd9c2  Screen · 6 · Options · 5 > SAMUN · Lie · Ledger entry
+NOW: You claimed you'd fixed something for Samun that you hadn't.
+
+## 73f706be0c50  Screen · 6 · Options > SAMUN · 6 · Label
+NOW: "County inspector. Routine."
+
+## 8ab377e410b1  Screen · 6 · Options · 6 > SAMUN · Lie · Ledger entry
+NOW: You told Samun you were a county inspector.
+
+# ---- How an answer sat ----
+
+## 74d31973cabe  Happy > Truth
+NOW: It came out light. Lighter than anything gets in that garage lately.
+
+## 512f2b0d67be  Happy > Lie
+NOW: It went down easy as the first one always does. That’s the whole problem with easy.
+
+## 283106033f42  Trust > Truth
+NOW: You gave it to him straight and let him do what he wants with it, same as always.
+
+## 0e94459c905e  Trust > Lie
+NOW: You said it the way you say things to someone who’s decided in advance to agree with you.
+
+## bd1c55a57fea  Fear > Truth
+NOW: You got it out before he could reach for the rag again.
+
+## a669493409be  Fear > Lie
+NOW: You heard the safer version leave you and watched him relax into it like a chair.
+
+## 37a4503865ef  Surprise > Truth
+NOW: You didn’t plan to say that over his counter. It came out anyway, and he actually looked up.
+
+## b614ea405d36  Surprise > Lie
+NOW: The lie came out sounding exactly like something he’d tell himself. He didn’t even blink.
+
+## 26fd8bd7b838  Sadness > Truth
+NOW: Quiet, for a garage that runs on deflection. It got through anyway.
+
+## 44b08be1940d  Sadness > Lie
+NOW: You said it soft, and soft is what let him agree without hearing it.
+
+## 615f190bd4fb  Disgust > Truth
+NOW: You let it show instead of dressing it up as something he could stand to hear.
+
+## 2f34ddd79e17  Disgust > Lie
+NOW: You kept your face even while the rest of you wanted to leave the garage.
+
+## 50c132d5e337  Anger > Truth
+NOW: Harder than you meant, in a room that’s built to absorb exactly that and keep going.
+
+## 445e86501dc3  Anger > Lie
+NOW: You put an edge on it so it would sound like conviction instead of the guess it was.
+
+## 8ceb94fb81a5  Anxiety > Truth
+NOW: You already knew which bottle he’d reach for before you finished talking.
+
+## 371c6ca378d2  Anxiety > Lie
+NOW: You were already rehearsing how he’d spin it back to you before he even started.
+
+# ---- When the mask slips ----
+
+## c8411d58d849  Happy > Found
+NOW: The grin holds. His eyes don't.
+
+## 38d9e8acc30c  Happy > Truth
+NOW: You felt it with him, and you said so. The grin lets go.
+
+## 2bf7f1b765cb  Happy > Lie
+NOW: You felt it with him, and let it go by. The grin lets go anyway.
+
+## 2c829396f833  Happy > Pushed
+NOW: That got past the grin.
+
+## c460f87ac34a  Anger > Found
+NOW: He's still snapping. His eyes aren't.
+
+## 6c48d3b42d96  Anger > Truth
+NOW: You felt it with him, and you said so. He runs out of snap.
+
+## f7b27611e27a  Anger > Lie
+NOW: You felt it with him, and let it go by. He runs out of snap anyway.
+
+## d6925833c209  Anger > Pushed
+NOW: That got past the snapping.
+
+# ---- When you call them ----
+
+## 79892d65f8d0  Greet > 1
+NOW: Yo yo yo, you calling ME? Somebody's having a day.
+
+## 4edceb2857ec  Greet > 2
+NOW: Talk to me, talk to me.
+
+## 7ae0a4b2ddf7  Greet > 3
+NOW: Ayy. What'd you do now?
+
+## ab4e285889dc  Read
+NOW: Real talk? {who} is
+
+## 8fa72b9b31de  Truth
+NOW: Just say it, man. Four days taught me that much.
+
+## 4c52e97dba35  Lie > 1
+NOW: Play along. People hate being fixed. Trust me.
+
+## f882908871aa  Lie > 2
+NOW: Tell 'em what goes down easy. Deal with the rest later.
+
+## 45e33c767d76  Tired
+NOW: And you gotta sleep, bro. I can hear it.
+
+## 85422fb547dd  Foggy
+NOW: Bro, you're telling me stuff I'm pretty sure you made up. It's cool. It's cool.
+
+## 57ed0e7250c1  Moods > Happy
+NOW: doing the smile thing. I invented the smile thing
+
+## 47f7954ae552  Moods > Trust
+NOW: kinda letting you in. Don't make it weird
+
+## 83d2859a01ad  Moods > Fear
+NOW: spooked. Laughing a little too fast
+
+## bfa9d73ed307  Moods > Surprise
+NOW: like somebody switched the playlist mid-song
+
+## 5144c5d6c2f0  Moods > Sadness
+NOW: last-call sad. Lights on, nobody leaving
+
+## 8fee2c11435c  Moods > Disgust
+NOW: making the face I make at well vodka
+
+## 452e23a9eb31  Moods > Anger
+NOW: one bad joke away from flipping a table
+
+## 5703d026d34b  Moods > Anxiety
+NOW: checking the door every five seconds
+
+## d9dda68a9f8a  After last > Connected
+NOW: Yo, word is you and {who} are tight now. Look at you, making friends.
+
+## 5bebb1274d7b  After last > Pushed
+NOW: {who} kicked you out? Ha. Join the club, we got jackets.
+
+## 6b1f31ae2a2c  After last > Me
+NOW: Missed me already? Understandable.
+
+## 8dc44ae2184b  Knows
+NOW: Rick drinks at my bar, tips in quarters, never says thanks. Right now he's {feel}.
+
+## 727efbebdd9d  By class > Guns
+NOW: And unclench, man. You walk in everywhere like it's a raid.
+
+## fe8fd43c5566  By class > Bible
+NOW: And don't try to save 'em. Just hang out. Saving's exhausting for everybody.
+
+## f09fcafafa7b  By class > Crystals
+NOW: And don't laugh at their jokes if they ain't funny. I can tell. So can they.

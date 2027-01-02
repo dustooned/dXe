@@ -11,7 +11,8 @@ split, boot sequence), `SCENE_TYPES.md` (how to add a scene),
 `ATTIC.md` (removed code, kept for reference).
 
 Two collaborator packs live outside `docs/`, written for people who don't
-touch code: `writer-handoff/` (dialog and prose) and `sound-handoff/`
+touch code: `writer-handoff/` (every line of writing, on one page they can edit;
+`docs/SCRIPT_PAGE.md` has how it comes back) and `sound-handoff/`
 (music, MIDI leitmotifs, audio assets). Send those rather than this file.
 
 

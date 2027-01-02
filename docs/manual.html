@@ -135,7 +135,7 @@ mark { background: var(--mark); color: var(--fg); }
 <nav class="sidebar" id="sidebar">
   <div class="brand">
     <h1>Dream Xtreme</h1>
-    <p>Project manual · 24 documents</p>
+    <p>Project manual · 25 documents</p>
   </div>
   <button class="menu-toggle" id="menuToggle" aria-expanded="true">Menu</button>
   <div class="search-wrap">
@@ -166,7 +166,7 @@ mark { background: var(--mark); color: var(--fg); }
       </div><div class="nav-group">
         <h2>Unsorted</h2>
         <p class="nav-blurb">Not yet placed in a group in scripts/build-manual.mjs.</p>
-        <ul><li><a class="nav-doc" href="#doc-phase_11" data-doc="doc-phase_11">PHASE_11</a></li><li><a class="nav-doc" href="#doc-roam" data-doc="doc-roam">ROAM</a></li></ul>
+        <ul><li><a class="nav-doc" href="#doc-phase_11" data-doc="doc-phase_11">PHASE_11</a></li><li><a class="nav-doc" href="#doc-roam" data-doc="doc-roam">ROAM</a></li><li><a class="nav-doc" href="#doc-script_page" data-doc="doc-script_page">SCRIPT_PAGE</a></li></ul>
       </div></div>
 </nav>
 <main id="main"><article class="doc" id="doc-game_manual" data-title="Game Manual" data-file="GAME_MANUAL.md" hidden>
@@ -1183,7 +1183,8 @@ split, boot sequence), <a class="doc-ref" href="#doc-scene_types" data-doc="doc-
 <a class="doc-ref" href="#doc-content_schema" data-doc="doc-content_schema"><code>CONTENT_SCHEMA.md</code></a> (writing dialog), <a class="doc-ref" href="#doc-stat_math" data-doc="doc-stat_math"><code>STAT_MATH.md</code></a> (the numbers),
 <a class="doc-ref" href="#doc-attic" data-doc="doc-attic"><code>ATTIC.md</code></a> (removed code, kept for reference).</p>
 <p>Two collaborator packs live outside <code>docs/</code>, written for people who don&#39;t
-touch code: <code>writer-handoff/</code> (dialog and prose) and <code>sound-handoff/</code>
+touch code: <code>writer-handoff/</code> (every line of writing, on one page they can edit;
+<code>docs/SCRIPT_PAGE.md</code> has how it comes back) and <code>sound-handoff/</code>
 (music, MIDI leitmotifs, audio assets). Send those rather than this file.</p>
 <p><strong>Chapter 2, first slice (2026-12-30):</strong> Flamingo Express opens at <code>#/chapter/flamingo-express</code>; players reach it from its card, marked BETA. See <code>docs/ROAM.md</code>.</p>
 <h2 id="doc-handoff--what-dream-xtreme-is"><a class="anchor" href="#doc-handoff--what-dream-xtreme-is" aria-label="Link to this section">#</a>What Dream Xtreme is</h2>
@@ -10543,13 +10544,69 @@ typo in a room, a sprite, a model or a tune.</p>
 
       <nav class="pager">
         <a href="#doc-phase_11" data-doc="doc-phase_11"><span>Previous</span>PHASE_11</a>
+        <a class="next" href="#doc-script_page" data-doc="doc-script_page"><span>Next</span>SCRIPT_PAGE</a>
+      </nav>
+    </article>
+<article class="doc" id="doc-script_page" data-title="SCRIPT_PAGE" data-file="SCRIPT_PAGE.md" hidden>
+      <p class="doc-source">Unsorted · <code>docs/SCRIPT_PAGE.md</code></p>
+      
+      <h1 id="doc-script_page--the-script-page"><a class="anchor" href="#doc-script_page--the-script-page" aria-label="Link to this section">#</a>The script page</h1>
+<p>How writing gets out of the game, edited, and back in.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Make a fresh page and pack</td>
+<td><code>npm run handoff</code></td>
+</tr>
+<tr>
+<td>See what the writer&#39;s edits would do</td>
+<td><code>npm run edits -- &lt;file&gt; --dry</code></td>
+</tr>
+<tr>
+<td>Put them in</td>
+<td><code>npm run edits -- &lt;file&gt;</code></td>
+</tr>
+<tr>
+<td>Check it</td>
+<td><code>npm run test:script</code>, <code>test:engine</code>, <code>test:roam</code></td>
+</tr>
+</tbody></table>
+<p><code>&lt;file&gt;</code> is the text from the page&#39;s Send button, a changed <code>script-extra/*.txt</code>,
+or the page&#39;s saved edits as JSON (<code>db_list</code> on the <code>edits</code> collection with
+<code>as_file</code>).</p>
+<p><code>npm run edits</code> sorts everything into: put in, put in but look, held back (with
+why), already changed since they wrote it, and notes to act on.</p>
+<p><strong>After a round:</strong> act on the notes by hand, <code>npm run handoff</code>, publish
+<code>writer-handoff/script-page.html</code> again over the same page, and answer notes by
+adding a <code>reply</code> to their row in <code>edits</code>. Rows whose line has changed move to
+&quot;Already handled&quot; by themselves.</p>
+<h2 id="doc-script_page--how-it-works"><a class="anchor" href="#doc-script_page--how-it-works" aria-label="Link to this section">#</a>How it works</h2>
+<ul>
+<li><code>scripts/lib/script-lines.mjs</code> reads the code, JSON and manuscripts and finds
+every string a player can read. <code>SECTIONS</code> at the top decides the order and the
+names. Anything no section asks for shows up under &quot;Everything else&quot;, so a new
+scene is on the page without doing anything.</li>
+<li>A line&#39;s id is made from where it is and what it says. An edit to words that
+have since changed is reported, never forced in.</li>
+<li>Lines other code compares against (<code>LOCKED</code>) can only be noted.</li>
+<li>A short phrase inside a longer line that the code picks between (<code>one thing</code> /
+<code>3 things</code>) isn&#39;t listed. It shows as <code>${part1}</code>.</li>
+</ul>
+
+      <nav class="pager">
+        <a href="#doc-roam" data-doc="doc-roam"><span>Previous</span>ROAM</a>
         <span></span>
       </nav>
     </article></main>
 
 <script>
 (function () {
-  var ORDER = ["doc-game_manual","doc-handoff","doc-architecture","doc-scene_types","doc-asset_sizes","doc-character_art","doc-art_guide","doc-asset_guidelines","doc-asset_manifest","doc-script_key","doc-script_format","doc-content_schema","doc-stat_math","doc-music_pipeline","doc-jobs","doc-it_design","doc-gm_build","doc-dx-bible","doc-dx_demo_build_spec","doc-dx-mechanics","doc-dreamxtreme-game-development-demo-doc","doc-attic","doc-phase_11","doc-roam"];
+  var ORDER = ["doc-game_manual","doc-handoff","doc-architecture","doc-scene_types","doc-asset_sizes","doc-character_art","doc-art_guide","doc-asset_guidelines","doc-asset_manifest","doc-script_key","doc-script_format","doc-content_schema","doc-stat_math","doc-music_pipeline","doc-jobs","doc-it_design","doc-gm_build","doc-dx-bible","doc-dx_demo_build_spec","doc-dx-mechanics","doc-dreamxtreme-game-development-demo-doc","doc-attic","doc-phase_11","doc-roam","doc-script_page"];
   var docs = ORDER.map(function (id) { return document.getElementById(id); }).filter(Boolean);
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-doc'));
   var search = document.getElementById('search');

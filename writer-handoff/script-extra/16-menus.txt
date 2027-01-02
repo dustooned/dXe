@@ -1,0 +1,341 @@
+# Menus and small print. Title screen, settings, the FEELZ guide, the making-of.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/16-menus.txt
+
+# ---- Title and menus ----
+
+## 823d6f353257  On screen
+NOW: Reticulating Spines...
+
+## b0f707a5a660  On screen
+NOW: ▶ TAP TO SKIP
+
+## 44864df163d0  On screen
+NOW: NEW GAME
+
+## 797a022a6b15  On screen
+NOW: CHAPTERS
+
+## ad1be406d9fc  Ask ready
+NOW: You left in the middle of this one.
+
+## ea6c3b825f79  Ask ready
+NOW: You've been here before. Skip the story?
+
+## 8923991b6694  Ask ready
+NOW: Ready to play?
+
+## 681114517625  Ask ready · Options > 1 · 1
+NOW: SKIP STORY
+
+## c48d9356c038  Ask ready · Options > 2 · 1
+NOW: FROM THE START
+
+## e20be9146400  Ask ready > Options · 1
+NOW: FROM THE START
+
+## c7d9a69d3f66  On screen
+NOW: BETA · v${__APP_VERSION__} · build ${__BUILD_NUMBER__} · ${__COMMIT_HASH__}
+
+## 282d386d79a3  On screen
+NOW: RUN CODE
+
+## fdeb1fb15d58  On screen
+NOW: This code didn't come through right. Try scanning it again, or ask for the link.
+
+## 83d7d9b450f1  On screen
+NOW: TITLE SCREEN
+
+## 814b04e457fe  On screen
+NOW: RUN CARD
+
+## ddde8126fa64  On screen
+NOW: FEELZ · LAKE ULYSSES
+
+## 16ce4bfc5cfb  On screen
+NOW: HEARD THE STORY OF ${part1}
+
+## 66814b2519fd  On screen
+NOW: ${length} ${part2} FOUND · ${length3} ${part4} ON THIS CODE
+
+## 18fd841ef1c7  Imp
+NOW: IMPORT TO THIS DEVICE
+
+## 4bee0bd4d4cb  Imp
+NOW: IMPORTED. YOUR ENDINGS AND RUNS ARE HERE NOW.
+
+## 2db08f576fe5  On screen
+NOW: START YOUR OWN
+
+## e54309530307  On screen
+NOW: Dream Xtreme is an interactive zine. Each chapter is a self-contained short story you play with a swipe, a tap, or a click.
+
+## 2c5e5a3ed71a  On screen
+NOW: THE CREATORS
+
+## 19782964613d  On screen
+NOW: JT Vernon
+
+## 9ed7856cb6bc  On screen
+NOW: SPECIAL THANKS
+
+## b4e2fd5faf85  On screen
+NOW: To everyone who contributed and tested. This game is a communal effort.
+
+## 8eb98593b9f1  On screen
+NOW: The chapter did not load.
+
+## 2a2b46d27d46  On screen
+NOW: (tap to reload. Your progress is saved.)
+
+# ---- Chapter cards ----
+
+## 42d2df15d082  Chapters > Lake-ulysses · Title
+NOW: Truth Debt: Lake Ulysses
+
+## a35afe43b448  Chapters · Lake-ulysses · Endings > 1 · 2
+NOW: CLEAN CUT
+
+## e9a759cc83f9  Chapters · Lake-ulysses · Endings > 2 · 2
+NOW: FUNCTIONAL MASK
+
+## fb34cd3ac2bd  Chapters · Lake-ulysses · Endings > 4 · 2
+NOW: LIVING LIE
+
+## d8b38474a339  Chapters > Flamingo-express · Title
+NOW: Flamingo Express
+
+## 71cc97c25198  Chapter status
+NOW: COMING SOON
+
+## aea6f9ae9912  Chapter status
+NOW: IN PROGRESS
+
+## 6102788dcd44  Chapter status
+NOW: UP NEXT
+
+# ---- Settings and guide ----
+
+## 32c2ac9d08b3  On screen
+NOW: AUTOSAVING. If the game closes, CONTINUE picks up here.
+
+## 63649f6a8052  On screen
+NOW: Skip ahead
+
+## 05e4c27904c6  Guide > 1 · 3
+NOW: How much you have left. The truth often costs charge; a lie puts some back; changing your feeling more than once on a question costs a little. At 2 or less the little screen goes dark to save power; near empty, your most-used feeling greys out. In the red, people come through dim. It recovers between people, more when they let you in.
+
+## a4935fe8e71f  Guide > 2 · 3
+NOW: How connected people feel to you. Below 4, some doors stay shut and the Therapist can't get through.
+
+## 4aaceb49306b  Guide > 3 · 3
+NOW: How clearly you see. Every lie fogs it a little. Below 4, calls and people come in blurry and the Therapist goes to voicemail.
+
+## da65a3568096  Guide > 4 · 3
+NOW: Keeps honest time while you do. Lie enough and the minutes start to skip. Below 4, the color of your own feeling leaks into other people's pictures.
+
+## bd541ef05cb6  Guide > 5 · 3
+NOW: After an answer, how much it moved each meter.
+
+## 23caa5f94822  Guide > 6 · 1
+NOW: THE LAKE
+
+## bc1dd618124f  Guide > 6 · 3
+NOW: Everything you told people, as water. Lies fill it, truths clear it a little. It decides how the chapter ends.
+
+## 5d6803c37c85  Guide > 8 · 1
+NOW: THE LINES
+
+## 7c78711afd18  Guide > 8 · 3
+NOW: Across their picture: their line on top, yours under it. The closer they run, the closer you are.
+
+## 6661513be53a  Guide > 9 · 1
+NOW: LITTLE SCREEN
+
+## 6e3a7e4ea9be  Guide > 9 · 3
+NOW: Your feeling against theirs. A busier shape means further apart; a circle that holds still means you found what they feel.
+
+## efe351563ab3  Guide > 10 · 3
+NOW: Right: you're moving together. Left: pulling apart.
+
+## c1d065f9d235  Guide > 11 · 3
+NOW: Tell someone what they want to hear and they relax: if it warmed them, their next feeling glows on your wheel. The lake keeps count.
+
+## d1ec6bf0abab  Guide > 12 · 3
+NOW: Some people show one feeling and carry another. When another color comes through their picture and line, that is what's going on inside. Feel it with them, or wear their guard down, and the mask comes off.
+
+## fa297c9d276f  Guide > 13 · 3
+NOW: Tap a contact for their read on who you're facing, in their own words. One call each per conversation.
+
+## 9734d30d13bd  Guide > 14 · 1
+NOW: THE WHEEL
+
+## d15812713ebc  Guide > 14 · 3
+NOW: Pick how you feel before you answer. Hold a slice to hear it. New feelings arrive when people share theirs.
+
+## 06cbd59487ec  On screen
+NOW: Nothing recorded yet.
+
+## 02989bc2a7ff  On screen
+NOW: ${part1} · LAKE ${part2}${delta}
+
+## f25620d19487  On screen
+NOW: FEELZ GUIDE
+
+## 329a189d5c81  On screen
+NOW: BACK
+
+## b056dd1f5293  On screen
+NOW: SETTINGS
+
+## 7ce5c34f80c7  On screen
+NOW: SOUND
+
+## 61ba34010545  On screen
+NOW: VOLUME
+
+## be921574c82b  On screen
+NOW: READING
+
+## 3a0fd2bbd743  On screen
+NOW: HELP & SAVES
+
+## 8a44c6e7ba2a  On screen
+NOW: FEELZ GUIDE
+
+## 18f7471daae4  On screen
+NOW: SAVE & HISTORY
+
+## 46497bf07003  On screen
+NOW: GAME
+
+## 555a48d55c28  On screen
+NOW: QUIT TO TITLE
+
+## 120203a2541e  On screen
+NOW: DEBUG
+
+## 32801ea59506  On screen
+NOW: RESUME
+
+## d2b577ac0b35  On screen
+NOW: RESTART CHAPTER
+
+## af2a16d0a9d7  Sync size
+NOW: TEXT SIZE: ${part1}
+
+## 60c4b1b707b8  Sync effects
+NOW: REDUCE EFFECTS: ${part1}
+
+## 424e8db01eb4  On screen
+NOW: Restart this chapter from the beginning?
+
+## 3f85a0d73726  On screen
+NOW: Progress in this chapter will be lost. Quit to the title screen?
+
+## 814420617ca8  On screen
+NOW: DEBUG
+
+## 6c4f262efff1  On screen
+NOW: SOUND PLAYER
+
+## 9788a8d011e2  On screen
+NOW: CLASS
+
+## 51ef5a79a04e  On screen
+NOW: LAKE
+
+## 5baf4151a7fa  On screen
+NOW: BACK
+
+## 3966036d8e21  Sync
+NOW: ALL FEELINGS: ${part1}
+
+## 3eedd59a3e98  Sync
+NOW: EVERYONE TRUSTS YOU: ${part1}
+
+## 1fca3a5aa3c1  Confirm in panel
+NOW: YES
+
+## e13c6e74485e  Confirm in panel
+NOW: NO
+
+# ---- The making of ----
+
+## 9b44f5824c96  Intro
+NOW: Dream Xtreme is set in a lake town in the high desert. It has no name in the game. The real one is a place where JT Vernon used to live, and the story is drawn from true events there, and from the strange ones.
+
+## 9a79e91c4b83  Phases > 1 · Title
+NOW: The first concept
+
+## 8d64cf5003b2  Phases > 1
+NOW: It started as a much bigger game, "Medical Underground." It was set aside, but some of its people and ideas carried forward.
+
+## 48d8f0294f0e  Phases > 2 · Title
+NOW: The bible
+
+## 969107eb7134  Phases > 2
+NOW: T' and JT Vernon pulled the lore, the FEELZ app and the first demo script into one document, built around the town and what happened there.
+
+## 0b7dcd180a78  Phases · 2 > Excerpt · Quote
+NOW: A mobile, swipe-left/right story game about the debt every lie creates.
+
+## 3d9876cd2919  Phases · 2 > Excerpt · Source
+NOW: DX Bible
+
+## 4f1228d20a86  Phases > 2 · Then
+NOW: The wheel starts almost monochrome, with one tiny pixel lit in Fear.
+
+## 013dcc4ae44f  Phases > 2 · Now
+NOW: The wheel starts with your class's feelings, and people you meet give you more.
+
+## 55c145ef406b  Phases > 3 · Title
+NOW: Cutting to a demo
+
+## 1da8285d065a  Phases > 3
+NOW: The build spec narrowed everything down to something that could ship: three people to meet and a couple of endings.
+
+## a5dd8b9e8a58  Phases > 3 · Then
+NOW: A React and PixiJS stack.
+
+## 83b9d3e54948  Phases > 3 · Now
+NOW: Plain JavaScript in the browser, nothing to install.
+
+## 1310dcc3bb34  Phases > 4 · Title
+NOW: First build
+
+## 168120b324e7  Phases > 4
+NOW: The game was scaffolded as an interactive zine and went live on dreamxtre.me the same day.
+
+## acfdb347d2cf  Phases · 4 > Excerpt · Quote
+NOW: Initial scaffold: shell, scene sequencer, demo chapter
+
+## d2bafd4c8904  Phases · 4 > Excerpt · Source
+NOW: first commit
+
+## 3b4ed4aae478  Phases > 5 · Title
+NOW: FEELZ grows
+
+## b75fbac10f29  Phases > 5
+NOW: The phone app became the heart of the game. People give you feelings, the wheel fills, and lying starts to cost.
+
+## 3b624e97b6c4  Phases > 6 · Title
+NOW: Faces and sound
+
+## 09c1d1aa3f07  Phases > 6
+NOW: Character art, the rebuilt ending, the title screen, stop-motion loops and the music pipeline.
+
+## 55041be49deb  Phases > 7 · Title
+NOW: Teaching by doing
+
+## 62418b88c7ef  Phases > 7
+NOW: The Therapist became the tutorial: he calls after your first connection instead of explaining everything up front.
+
+# ---- The making of ----
+
+## 2a79cdd7c565  On screen
+NOW: THE MAKING OF
+
+## 57526160f8b2  On screen
+NOW: STILL BEING MADE

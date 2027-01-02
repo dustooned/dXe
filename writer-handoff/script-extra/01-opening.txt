@@ -1,0 +1,104 @@
+# Opening. The warning screen, IT and SO, the quote, waking up by the road.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/01-opening.txt
+
+# ---- Warning screen ----
+
+## cd0e9f63d7c6  Pages > 1 · Title
+NOW: ⚠ WARNING: HEALTH AND SAFETY
+
+## 6f9c9e8e8f57  Pages · 1 > Body · 1
+NOW: This game has flashing lights, flickering images and screen shake. A small number of people may have seizures or other reactions to them.
+
+## b89b60c8d24d  Pages · 1 > Body · 2
+NOW: If you feel dizzy or sick, or notice anything odd, stop playing and rest.
+
+## 6799f639f3cb  Pages > 1 · Foot
+NOW: You can change this any time in Settings.
+
+## 246d5eeb934d  Pages > 2 · Title
+NOW: A WORK OF FICTION
+
+## 38ef26525126  Pages · 2 > Body · 1
+NOW: Any resemblance to real people or events is pure coincidence.
+
+## a0e064a1eb89  Pages · 2 > Body · 2
+NOW: FEELZ is made up. This game does not scan your face or open your camera.
+
+## e5cd87a9ad2a  Label
+NOW: REDUCE EFFECTS: ${part1}
+
+## e49c73397af3  On screen
+NOW: (tap to continue)
+
+# ---- IT and SO say hello ----
+
+## c4074e5fbbc4  Screen > 1
+NOW: You're probably wondering where you are.
+
+## 45aaf1294f41  Screen > 2
+NOW: Or... maybe you're not wondering at all.
+
+## ccfab9a43443  Screen > 3
+NOW: Either way, you're stuck with me.
+
+## 62cd7fa07ad9  Screen > SO · 4
+NOW: Stuck? Big talk, for something that just got here same as I did.
+
+## 0aaaf9150dfc  Screen > 5
+NOW: Fuck off. This one's mine.
+
+# ---- The quote ----
+
+## 8370b3a44111  Screen > 1
+NOW: “I think that there's probably
+a revelatory experience
+awaiting everyone
+that has to do with finding out
+{slow}who and what you really are.{/slow}
+
+## c755cb036430  Screen > 2
+NOW: “I think that when that occurs,
+if it occurs,
+you reach Nirvana-Heaven
+and the degree to which
+you don't reach that place
+of realization...{pause:500}
+{slow}...you are in eternal hell.{/slow}”
+
+## 776d5b488c86  Screen > 3
+NOW: James Toback,
+Oscar Nominated Screenwriter.
+
+## 4c31939dba44  Screen > 4
+NOW: {slow}Alleged Predator.{/slow}
+
+# ---- Waking up ----
+
+## 1830d0b74ea6  Screen > 1
+NOW: Lake Ulysses. Three thousand acres, they call it. A jewel.
+
+## c62da9bbe9ab  Screen > 2
+NOW: {slow}The water looks fine today.{/slow}
+
+## 2eeeceaf4f7a  Screen > 3
+NOW: It always does. Right before it isn't.
+
+## e64a42a25c8c  Screen > 5
+NOW: {pause:400}You wake up on the shoulder of Lakeshore Drive.{pause:300} Ears ringing.{sfx:gravel} Clothes damp.
+
+## 80b12e1be387  Screen > 6
+NOW: No pain.{pause:300} Except the ringing.
+
+## 2b196adc97f0  Screen > 7
+NOW: Your head throbs.
+
+## 1754840099ae  Screen · 7 · Options > 1 · Label
+NOW: Get up.
+
+## e0bc3cb46ffe  Screen · 7 · Options > 2 · Label
+NOW: Stay down a little longer.
+
+## 96161a6b19e5  Screen > 8
+NOW: Your phone{sfx:vibrate} buzzes against the gravel.

@@ -154,3 +154,21 @@ and each one changes with the player's answers and how dirty the lake is.
 to. He delivers the lake's official story straight to camera, cheerfully,
 including the parts that contradict it. He's the game's first lie, told
 to the player before they've made a single choice of their own.
+
+---
+
+# Chapter 2: Flamingo Express
+
+Everyone here talks like a small child. The Therapist and the rest are not in
+it by name.
+
+- **THE GIRL.** Small, practical, polite to furniture. She is going to go find
+  Daddy. She says sad things as plain facts.
+- **RABBIT.** Her first toy, worn soft. This chapter's Therapist: he counts
+  things and means well. He can't get wet.
+- **IT** and **SO.** Two flamingos on her keychain. IT is hollow plastic and hears
+  everything twice. SO is stuffed and would like you to hold its wing. Thoughts,
+  so no quotation marks.
+- **FISH.** Won't admit there was ever a yard here. If it was always a lake, then
+  nothing was lost.
+- **NARRATOR.** Reads the scene off a storybook page with a big first letter.

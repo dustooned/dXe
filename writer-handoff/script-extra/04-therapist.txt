@@ -1,0 +1,273 @@
+# The Therapist. The first call, his calls during the chapter, and what he says to someone playing again.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/04-therapist.txt
+
+# ---- After the call ----
+
+## 5da001df90c9  Screen > 1
+NOW: FEELZ goes dark. {pause:400}The lake doesn't.
+
+## 1b1291062f3b  Screen > 2
+NOW: You get up off the shoulder of Lakeshore Drive and start walking.{sfx:footsteps} Your legs remember the way home before you do.
+
+## 1e88fea6831e  Screen > 3
+NOW: Lake Ulysses at this hour: sprinklers ticking,{sfx:sprinkler} a church sign missing half its letters, a dog{sfx:bark} barking at the water like it owes him money.
+
+## 9ab55c017c9e  Screen > 4
+NOW: Your building. Three flights.{sfx:footsteps} The stairwell smells like lemon cleaner and somebody else's dinner.
+
+## e4eec671157c  Screen > 5
+NOW: Third floor. {pause:300}One door down the hall is propped open. Someone inside is humming a hymn, a little off-key.
+
+## 938375b75728  Screen > 6
+NOW: {slow}Homework,{/slow} you think. {pause:300}Ask one question.
+
+# ---- When you call him ----
+
+## 59a0457f5fed  Health lines > Stability · 1
+NOW: Your battery's in the red. Sit down for a second before you answer anything.
+
+## 6cc3cff9e300  Health lines > Stability · 2
+NOW: You're running on fumes. I can see it. Nothing has to be decided this second.
+
+## 05d5ead01ea0  Health lines > Trust · 1
+NOW: Your bars are one notch from me not getting through. People aren't feeling you right now. One honest sentence can change that.
+
+## ce2be2eab9be  Health lines > Trust · 2
+NOW: Signal's weak. One more step down and this call doesn't connect.
+
+## 06c4c6e5252a  Health lines > Lucidity · 1
+NOW: Your Wi-Fi's barely holding. One more lie and this call doesn't connect. Slow down.
+
+## 83a999e3b199  Health lines > Lucidity · 2
+NOW: You're foggy. Say less, notice more. I'd like to keep hearing from you.
+
+## 9c4a67b82488  Health lines > Integrity · 1
+NOW: Your clock's slipping. You know what that means.
+
+## d73641e9b2bf  Health lines > Integrity · 2
+NOW: The time on your phone is wrong again. That's not the phone.
+
+## 90080be3ec47  Health lines > Lake · 1
+NOW: And the lake's reading {ppm} ppm. I can see it from here.
+
+## 0acd361f653e  Health lines > Lake · 2
+NOW: The lake's at {ppm}. Every one of those is something you said.
+
+## 084064f03c23  Health lines > Steady · 1
+NOW: Your readings look steady. That's rare. Use it.
+
+## 74a2d6b06a2e  Health lines > Steady · 2
+NOW: Everything's holding. Good. Don't spend it all in one conversation.
+
+## 344d1285b897  Greet > 1
+NOW: Hi. I've got a minute between clients.
+
+## 3e70af02565d  Greet > 2
+NOW: Hey. You called. That's good.
+
+## 15a459fe7013  Greet > 3
+NOW: I'm here. Talk to me.
+
+## 15b312cc4bd3  Read
+NOW: From here it sounds like {who} is
+
+## 6a8eb2231622  Truth > 1
+NOW: Tell them the true thing. Gently. It usually costs less than you think.
+
+## aa0c6b964a6a  Truth > 2
+NOW: Say what's real. Then let the silence do some work.
+
+## b570185a8090  Lie
+NOW: Sometimes people need a soft landing first. That's allowed. Just don't live there.
+
+## d0115703b756  Tired
+NOW: And you sound tired. Go easy on yourself too.
+
+## 365016bbffb7  Foggy
+NOW: You sound far away. Like you're answering me from underwater.
+
+## defc37f01790  Moods > Happy
+NOW: performing fine. Watch the gap between the smile and the eyes
+
+## 004c6a2f41dd  Moods > Trust
+NOW: letting a little more in than usual
+
+## d60af16074b1  Moods > Fear
+NOW: scared, and managing it
+
+## 3112479e42c5  Moods > Surprise
+NOW: thrown. Something didn't go the way it was rehearsed
+
+## 50b81dde4c62  Moods > Sadness
+NOW: carrying a weight that hasn't been set down in years
+
+## f742d2eacd7a  Moods > Disgust
+NOW: repelled by something. Maybe by themselves
+
+## ad51c52c43e8  Moods > Anger
+NOW: holding a lot of heat behind the eyes
+
+## 53e717448af2  Moods > Anxiety
+NOW: braced for the next thing to go wrong
+
+## ce180f0d888a  After last > Connected
+NOW: I saw {who}'s number go into your phone. FEELZ tells me things. Good.
+
+## d2763c9a421c  After last > Pushed
+NOW: {who} showed you out? That happens. Doors close. Most of them aren't locked.
+
+## 8d0d4107baae  Knows
+NOW: Deborah came to my Tuesday group twice and organized the snacks both times. Right now she's {feel}.
+
+## 82bff74b6207  Knows
+NOW: Rwanda doesn't do groups. She does walls. Right now she's {feel}.
+
+## dc4c0de70ead  Knows
+NOW: Samun makes everybody laugh so nobody looks at him. Right now he's {feel}.
+
+## 0f9bc88809e7  Knows
+NOW: Rick's not on my caseload. He should be. Right now he's {feel}.
+
+## 527acf91e480  By class > Guns
+NOW: You're bracing again. I can hear it. Unclench your jaw before you answer.
+
+## 7982195b46a4  By class > Bible
+NOW: You don't need the right words. You need your words.
+
+## 41713cc45567  By class > Crystals
+NOW: You're carrying their weather. Set it down for one answer and see what's yours.
+
+## 6752b37f6818  Explain > All
+NOW: Quick science, since you called. I'm a data person, bear with me. The little screen plots your feeling against theirs. Same feeling, {cue:tone_unison}a circle. Close on the wheel, {cue:tone_fifth}a simple knot. Opposites, {cue:tone_tritone}a tangle that never settles. The needle: right, you rise and fall together. Left, you're pulling apart.
+
+## 51baff097f60  Voicemail > Trust · 1
+NOW: Hi, you've reached the Therapist. If you're hearing this, your bars are too low to get through. That's not a judgment. It's signal strength. Get to four and try me again.
+
+## f44d1ef52b09  Voicemail > Lucidity · 1
+NOW: Hi, you've reached the Therapist. If you're hearing this, your Wi-Fi's too foggy to connect. Tell someone one true thing, then call back. Or don't. I'm not your mom.
+
+## df57b8bce35d  Voicemail > Both · 1
+NOW: Hi, you've reached the Therapist. I'm not available right now. Statistically I'm in a session, or eating lunch over my keyboard. Bars and Wi-Fi, four or more, then call back.
+
+## 4e129798d7b6  Voicemail > Both · 2
+NOW: Please don't leave a message. My inbox is at capacity. I'm working on it. I'm not working on it.
+
+# ---- How an answer sat ----
+
+## e020f692468a  Happy > Truth
+NOW: It came out lighter than you expected, into a line that’s heard heavier.
+
+## 993756922b59  Happy > Lie
+NOW: It went down easy — easy enough that he didn’t reach for the chart at all.
+
+## b713263f72da  Trust > Truth
+NOW: You gave him the real version and let him hold it, the way his job asks people to.
+
+## bfb2f947b64f  Trust > Lie
+NOW: You said it the way you say something to someone paid to believe you either way.
+
+## 5f50e06cfcba  Fear > Truth
+NOW: You got it out before the silence on his end could ask you to try again.
+
+## 1c1e245a2639  Fear > Lie
+NOW: You heard the smaller version leave you, and heard him not push past it.
+
+## a388fe6bb351  Surprise > Truth
+NOW: You didn’t mean to say that much. It was already out before the next question came.
+
+## 2d124c544d7f  Surprise > Lie
+NOW: The lie came out smooth as every short version he’s ever been handed on this line.
+
+## 0f76d0bd4255  Sadness > Truth
+NOW: Quiet, the way things get right before you say the true one.
+
+## 7a539af22127  Sadness > Lie
+NOW: You said it gently, and he let the gentleness stand in for an answer.
+
+## 2fcf13c134fc  Disgust > Truth
+NOW: You said it plainly and let the discomfort be his to sit with, not yours to manage.
+
+## 4a127a86c140  Disgust > Lie
+NOW: You kept your voice even while the rest of you wanted the call to end.
+
+## a00a347ccd99  Anger > Truth
+NOW: Harder than you meant, down a phone line built for softer things.
+
+## 27bfc1643308  Anger > Lie
+NOW: You put an edge on it so the pause after wouldn’t turn into a real question.
+
+## 894ffe34bb14  Anxiety > Truth
+NOW: You were already bracing for his next question before you’d finished this answer.
+
+## ad6c2ca7d2dc  Anxiety > Lie
+NOW: You knew which answer would end the call fastest, and gave him that one.
+
+# ---- Playing again ----
+
+## 52ff1ceaaddc  Wet > Clean cut
+NOW: Your file says you came out of the lake dry. Statistically that's rude to everyone else.
+
+## b5ab2d5c4458  Wet > Functional mask
+NOW: Your file says you came out of the lake damp. Damp is fine. Damp is most people.
+
+## d34a64590b49  Wet > Collapse
+NOW: Your file says you came out of the lake soaked. You're still dripping. On my end. Through the phone. Don't ask how.
+
+## c6e79abc568c  Wet > Living lie
+NOW: Your file says you came out of the lake... I'm going to be honest, that's not a person, that's a water quality advisory.
+
+## a4d278d9b007  Baptism > Confessed
+NOW: And Gabriel put you under and you came up talking. Most people come up quiet. My note says 'talks underwater.'
+
+## fb0b9113b37f  Baptism > Doubled
+NOW: And Gabriel held you under and you still said no. I wrote 'admirable?' in your file. The question mark is doing a lot of work.
+
+## 3ca8f88bc423  Same class > Guns
+NOW: Still the Guns. You brought the same holster to therapy twice.
+
+## e6088962d705  Same class > Bible
+NOW: Still the Bible. Same bookmark, same page. I respect a reread.
+
+## 1b18850f29bf  Same class > Crystals
+NOW: Still the Crystals. They don't recharge if you keep holding them, by the way. I looked it up.
+
+## c2566ffa11fd  Homework for
+NOW: Ask one person about their day. Then wait for the answer.
+
+## 5c204422d7d1  Therapist return scene > Changed class · 2
+NOW: Last time, the ${part1}. Now the ${cls}? A rebrand. Bold. Okay.
+
+## b57824815f5d  Therapist return scene > Screen · 1
+NOW: Oh. {pause:300}You again. ${part1} You left at ${ppm} ppm.
+
+## 81e3140e90f8  Therapist return scene > Screen · 4
+NOW: Also, you didn't fix a single thing last time. Not one. People notice when you fix things. I'm just reading the file.
+
+## 97260592b921  Therapist return scene > Screen · 5
+NOW: You fixed ${part1} last time. It's in the file. I underlined it. I don't underline much. My pen is very dry.
+
+## 773c6b5695f6  Therapist return scene > Screen · 6
+NOW: So you're doing the whole lake again. On purpose. I'm not judging. I'm writing it down, which is different, legally.
+
+## fd1490ea39af  Therapist return scene > Screen · 7
+NOW: Do you want me to check in on you this time? Tips, reminders, me calling at bad moments. For accountability.
+
+## 939baafaacac  Therapist return scene · Screen · 7 · Options > 1 · Label
+NOW: Yes. Check in on me.
+
+## 3211c7edb8e3  Therapist return scene · Screen · 7 · Options > 2 · Label
+NOW: No. I've got it.
+
+## 0f3a7954cef1  Therapist return scene > Screen · 8
+NOW: Noted. You can change your mind any time: Settings, then TIPS. I won't take it personally. I will write it down.
+
+## aff2bf2e1046  Therapist return scene · Screen > 9 · 2
+NOW: Same homework as last time: ${part1} And do you want to run the exercise again, or skip it?
+
+## 1f25f1b3f341  Therapist return scene · Screen · 9 · Options > 1 · Label
+NOW: Run it again.
+
+## 6072d437db88  Therapist return scene · Screen · 9 · Options > 2 · Label
+NOW: Skip it.

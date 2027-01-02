@@ -1,0 +1,277 @@
+# Rick. Rick, from the walk to the door to their number in your phone.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/08-rick.txt
+
+# ---- The walk there ----
+
+## 3f9621419ec8  Intro > Guns
+NOW: Gravel lot. Six bikes, one door, and everyone inside already knows the sound of a stranger.
+
+## f84e80fd080f  Intro > Bible
+NOW: Gravel lot. Somebody has been coming here on the same night every week for years.
+
+## 903b63e1f7db  Intro > Crystals
+NOW: Gravel lot. The bass through the wall arrives in your chest before your ears.
+
+## d962865b0bd5  Hotspots > 1 · Guns
+NOW: One brand, all of them. Same man, same spot, every night, waiting on something he's {color:Fear}scared{/color} will come.
+
+## f0834d86d548  Hotspots > 1 · Bible
+NOW: Somebody stands out here alone a lot. Long enough to fill this twice. {color:Fear}Afraid{/color} to go home, or afraid to go in.
+
+## 008a5313699d  Hotspots > 1 · Crystals
+NOW: Every one of them stubbed out the same careful way. Like a count of something {color:Anxiety}restless{/color}.
+
+## ba3777445b4a  Hotspots · 1 > Restore · Hint
+NOW: Every butt is a minute somebody stood out here alone. The weight of it hums. Let it go.
+
+## 31d4291275aa  Hotspots · 1 > Restore · Done
+NOW: You tip the ash into the wind. The tray comes up clean and the hum goes quiet.
+
+## de2aa0981fec  Hotspots > 2 · Guns
+NOW: A benefit ride. For a guy nobody in there will say the name of anymore. Saying it makes them {color:Anxiety}twitchy{/color}.
+
+## 33a7a9904d97  Hotspots > 2 · Bible
+NOW: A benefit ride, taped up crooked. They raised the money and then let it hang like something {color:Disgust}shameful{/color}.
+
+## eb0fd3906d89  Hotspots > 2 · Crystals
+NOW: The date on it already passed. Nobody took it down. Nobody is going to. It {color:Anxiety}trembles{/color} when the door opens.
+
+## a611d5bad57d  Hotspots · 2 > Restore · Hint
+NOW: Taped up crooked, for a man nobody names. He deserves to hang straight.
+
+## 1acff39486db  Hotspots · 2 > Restore · Done
+NOW: You peel the tape and set it level. You read his name out loud, once, to nobody.
+
+## ca97f415efad  Hotspots > 3 · Guns
+NOW: Parked across two spaces. That is the whole message, and it's {color:Anger}spoiling{/color} for you to answer it.
+
+## 7715713af91f  Hotspots > 3 · Bible
+NOW: Kept better than the man keeps himself. Everything on it has been touched lately, by hands that were {color:Anger}angry{/color}.
+
+## 58991031a7b0  Hotspots > 3 · Crystals
+NOW: The chrome catches the door light and bends it almost soft. Underneath, the engine is still {color:Anger}hot{/color}.
+
+## 017001dd889d  Hotspots · 3 > Restore · Hint
+NOW: The chain's thrown. You've set a chain before. You could do it blind.
+
+## dacca9cd22aa  Hotspots · 3 > Restore · Done
+NOW: You walk the chain back onto the sprocket, tooth by tooth. Grease to the wrist. It will run.
+
+# ---- At the door ----
+
+## 41dfb43e1457  Screen > 1
+NOW: He's at the end of the bar with his back to the wall, which is where he always sits.
+
+There's blood on his knuckles that isn't his.
+
+## ab18d72b4d81  Screen > 2 · Guns
+NOW: Not his blood. Somebody paid for something tonight.
+
+## 7674665a0df2  Screen > 2 · Bible
+NOW: He sits like a man expecting to be called to answer for it.
+
+## 0e6e5f780637  Screen > 2 · Crystals
+NOW: Somewhere under that, something in him is still flinching.
+
+## 056c329d9450  Screen > 3 · Guns
+NOW: Out the window, his bike sits with its chain back on.
+
+He noticed. He noticed before you sat.
+
+## 3fa12dca1a4a  Screen > 3 · Bible
+NOW: By the door, the benefit flyer hangs straight now.
+
+He's reading the name on it again.
+
+## 85eee0ec0bb4  Screen > 3 · Crystals
+NOW: Out on the sill, the ashtray sits empty.
+
+He taps his pack and doesn't take one out.
+
+## a3baffe5244d  Screen > RICK · 4 · Guns
+NOW: Bike threw its chain on the way in. Don't touch it.
+
+## 318527779f13  Screen > RICK · 4 · Bible
+NOW: That flyer by the door. Don't read it.
+
+## ddb3a8cd1679  Screen > RICK · 4 · Crystals
+NOW: Ashtray's full. Leave it. It's a count.
+
+## cebf60598e77  Screen > 5 · Guns
+NOW: You walked right past the thrown chain. He noticed.
+
+## 94743237b8bf  Screen > 5 · Bible
+NOW: You walked past the crooked flyer. He noticed.
+
+## 826c18167d31  Screen > 5 · Crystals
+NOW: You walked past the full ashtray. He noticed.
+
+## 82ddadbce038  Screen > RICK · 6
+NOW: "{slow}You're new.{/slow}{pause:400} Sit if you're sitting."
+
+## 2a3e5ebcdd03  Screen · 6 · Options > RICK · 1 · Label
+NOW: Sit down and say nothing.
+
+## 4a4ce4b165a7  Screen · 6 · Options > RICK · 2 · Label
+NOW: Buy him a drink first.
+
+## 0d102946120d  Screen · 6 · Options > RICK · 3 · Label
+NOW: "What happened to the guy outside?"
+
+## 1f37e7761918  Screen · 6 · Options · 4 > RICK · Label · Guns
+NOW: "Your chain was thrown."
+
+## ab1a0b3cf400  Screen · 6 · Options · 4 > RICK · Label · Bible
+NOW: "Your friend's flyer was hanging crooked."
+
+## 3867455966a7  Screen · 6 · Options · 4 > RICK · Label · Crystals
+NOW: "I emptied your ashtray."
+
+## a15dddc10632  Screen · 6 · Options · 5 > RICK · Label · Guns
+NOW: "Your chain was thrown."
+
+## c526a6d12fa8  Screen · 6 · Options · 5 > RICK · Label · Bible
+NOW: "Your friend's flyer was hanging crooked."
+
+## 535c15201889  Screen · 6 · Options · 5 > RICK · Label · Crystals
+NOW: "I emptied your ashtray."
+
+## 3856fa2db6d7  Screen · 6 · Options · 5 > RICK · Lie · Ledger entry
+NOW: You claimed you'd fixed something for Rick that you hadn't.
+
+## 5a352a1c5f76  Screen · 6 · Options > RICK · 6 · Label
+NOW: "Dutch sent me."
+
+## 322a8f0f83e7  Screen · 6 · Options · 6 > RICK · Lie · Ledger entry
+NOW: You told Rick a dead man sent you.
+
+# ---- How an answer sat ----
+
+## 08325c15e479  Happy > Truth
+NOW: It came out easy, and for once he didn’t read that as weakness.
+
+## bf8137e8f856  Happy > Lie
+NOW: You said it like a toast. He drank to it like one too.
+
+## d41fa6bea3fb  Trust > Truth
+NOW: You gave it to him straight, the one thing he can’t stand being handled with gloves.
+
+## 694ff7950fc2  Trust > Lie
+NOW: You said it the way you talk to a man who’ll remember exactly how you said it.
+
+## f891aec419c9  Fear > Truth
+NOW: You got it out before his jaw could set again.
+
+## 67d61990fb5c  Fear > Lie
+NOW: You heard the safer version leave you and watched his shoulders drop with it.
+
+## a1a04a5e020b  Surprise > Truth
+NOW: You didn’t mean to say that at his bar. It was already out, sitting between the glasses.
+
+## 96d88bc1c2e1  Surprise > Lie
+NOW: The lie came out smooth as the patch story he tells everyone — rehearsed, and he never noticed the seam.
+
+## 96290f6887de  Sadness > Truth
+NOW: Quiet, for a room that runs on noise. He heard it anyway.
+
+## 027a0b687f94  Sadness > Lie
+NOW: You said it soft, and soft is the one thing that gets past him.
+
+## a15dcf338776  Disgust > Truth
+NOW: You said it and watched him decide whether to hit something or laugh.
+
+## 360ac1f79fdd  Disgust > Lie
+NOW: You kept your face flat while the rest of you wanted no part of the room.
+
+## 0b94225d9a44  Anger > Truth
+NOW: Harder than you meant it, and for a second his jaw matched yours.
+
+## b4f905a0e833  Anger > Lie
+NOW: You put an edge on it because a flat answer would’ve gotten you a worse one back.
+
+## 586696b62eb0  Anxiety > Truth
+NOW: You were already reading which way his hand would move before you finished the sentence.
+
+## 8d00cc7fb633  Anxiety > Lie
+NOW: You were already three moves past whatever he was about to do about it.
+
+# ---- When the mask slips ----
+
+## a2cb41839729  Anger > Found
+NOW: The jaw stays set. His eyes don't.
+
+## afbdf4a4b90b  Anger > Truth
+NOW: You felt it with him, and you said so. The jaw unlocks.
+
+## dc3bbb139dbc  Anger > Lie
+NOW: You felt it with him, and let it go by. The jaw unlocks anyway.
+
+## 810b390e710e  Anger > Pushed
+NOW: That got past the jaw.
+
+# ---- When you call them ----
+
+## b0be881f7156  Greet > 2
+NOW: Make it quick.
+
+## d1475b495b8d  Greet > 3
+NOW: ...You calling me? Alright. What.
+
+## 4d42c6fd6e9d  Read
+NOW: {who}? They're
+
+## ce3c3dae8bc7  Truth
+NOW: Fine. Say it. But say it like you mean it or don't bother.
+
+## 837ef289cb9f  Lie > 1
+NOW: Lie. Everybody does. The ones who don't get eaten.
+
+## eb01020928cd  Lie > 2
+NOW: Give 'em the story they want. Keeps you breathing.
+
+## a4b5aeb4da36  Tired
+NOW: And quit looking like you're about to fold.
+
+## 8fcc95650082  Foggy
+NOW: You sound like a guy I used to be. I didn't trust him either.
+
+## 1ee3b562eebe  Moods > Happy
+NOW: grinning. Don't trust it
+
+## 825a963399e1  Moods > Trust
+NOW: not swinging. That's something
+
+## 7fef8a498c85  Moods > Fear
+NOW: spooked. Hides it worse than me
+
+## 792916470fea  Moods > Sadness
+NOW: sunk. Don't poke it
+
+## d5d9ac60a0bc  Moods > Disgust
+NOW: sick of all of it. Join the club
+
+## e8e8b043a754  Moods > Anger
+NOW: pissed. I know pissed
+
+## caf8ee4350dd  Moods > Anxiety
+NOW: twitchy. Keeps a hand near the door
+
+## a1d6f47184e5  After last > Connected
+NOW: Heard {who} gave you the time of day. Don't let it go to your head.
+
+## d513753d9d8c  After last > Pushed
+NOW: {who} cut you loose. Happens. Get back on the bike.
+
+## a39d086052c7  After last > Me
+NOW: ...You again. Fine.
+
+## ebc3f207a91a  By class > Guns
+NOW: And don't swing first. Swing second. Swing never, if you can.
+
+## 9dd95c388c24  By class > Bible
+NOW: And skip the scripture. I've had enough of it held over my head.
+
+## a6a2b4f61ba2  By class > Crystals
+NOW: And quit feeling sorry for people. They can tell. It's an insult.
