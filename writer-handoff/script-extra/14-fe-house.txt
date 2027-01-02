@@ -1,0 +1,229 @@
+# The house and the yard. Everyone talks like a small child and notices serious things. Short words, plain facts, no lesson at the end.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/14-fe-house.txt
+
+# ---- The house ----
+
+## 1ad28a8e248a  House > NARRATOR · Story · 1
+NOW: Once there was a house, and it was mostly still one. The lake had come up to the porch and stopped to think.
+
+## db8639b8c1e1  House > NARRATOR · Story · 2
+NOW: In the house lived a girl, who was small, and a keychain, which was smaller.
+
+## b2aab4e0ceae  House > IT · Story · 3
+NOW: Daddy said back by lunch. He didn’t say which lunch.
+
+## 698a3e149fb5  House > THE GIRL · Story · 4
+NOW: Then it can still be true.
+
+## 975a579cb1a0  House > SO · Story · 5
+NOW: Press A if you want us. We’re on your zipper.
+
+## 6576ee688206  House · Keychain > THE GIRL · 1 · 1
+NOW: Do you think he’s lost?
+
+## 63a314ef9d91  House · Keychain > IT · 1 · 2
+NOW: He knows where he is. It’s us who don’t.
+
+## 6061648c04f1  House · Keychain > SO · 1 · 3
+NOW: That’s a kind of lost you do from home.
+
+## c6788d9c17b6  House · Keychain > SO · 2 · 1
+NOW: I don’t mind waiting. I’m stuffed with it.
+
+## c7674080b5b4  House · Keychain > IT · 2 · 2
+NOW: I’m hollow. I hear everything twice.
+
+## b22513725c2e  House · Things > THE GIRL · 1 · 1
+NOW: I sleep in my raincoat now.
+
+## af4f460a09de  House · Things > SO · 1 · 2
+NOW: In case the bed goes somewhere.
+
+## 1f67a62fbcf7  House · Things > RABBIT · 2 · 1
+NOW: I counted the windows. Two. That’s how many there were.
+
+## f34ae33ea097  House · Things > THE GIRL · 2 · 2
+NOW: I’m going to go find Daddy.
+
+## cc69916f0e47  House · Things > RABBIT · 2 · 3
+NOW: The door’s locked. He put the key somewhere we’d hear it.
+
+## 31375f4f1738  House · Things · 2 > RABBIT · After · 1
+NOW: I’m looking after the house. It hasn’t done anything yet.
+
+## 0b2d98d3e802  House · Things · 2 > THE GIRL · After · 2
+NOW: Will you be lonely?
+
+## 64bd6b54c93b  House · Things · 2 > RABBIT · After · 3
+NOW: I’ll write it down if I am.
+
+## 42ced482af87  House · Things > RADIO · 3 · 1
+NOW: ...stay on your roof... help is coming... stay on your...
+
+## 3067a1b0cdf6  House · Things > THE GIRL · 3 · 2
+NOW: It says that every day.
+
+## f93bab79655a  House · Things > IT · 3 · 3
+NOW: It’s not a person. It’s a person from before.
+
+## 3b248591ddc0  House · Things · 3 > SO · Fix · Hint
+NOW: Its ear is bent. You could stand it up.
+
+## 765c66dcf5d3  House · Things · 3 > RADIO · Fix · Done
+NOW: ...help is coming... this message was recorded in June...
+
+## 29744ae87c9a  House · Things · 3 · Fix > THE GIRL · After · 1
+NOW: It’s clearer now.
+
+## bc81fc346b16  House · Things · 3 · Fix > IT · After · 2
+NOW: Clearer isn’t always the nice one.
+
+## 0379aa2f9057  House · Things · 3 · Fix > NARRATOR · Finds · 1
+NOW: Something small fell out of the back of the radio. It was the key to the front door.
+
+## 0ef45e1fe943  House · Things · 3 · Fix > THE GIRL · Finds · 2
+NOW: I’m going to go find Daddy.
+
+## f99a6c4b69ad  House · Things · 3 · Fix > RABBIT · Then · 1
+NOW: Hold on.
+
+## ca35e0e99102  House · Things · 3 · Fix > THE GIRL · Then · 2
+NOW: I’ve got the key.
+
+## 4319d2cb2aa8  House · Things · 3 · Fix > RABBIT · Then · 3
+NOW: You’ve got a key. You’ll need friends, too. And help.
+
+## e0fa289baa0d  House · Things · 3 · Fix > THE GIRL · Then · 4
+NOW: Who?
+
+## 0ab64778953f  House · Things · 3 · Fix > RABBIT · Then · 5
+NOW: Let’s find out. Three of them can go. I can’t get wet.
+
+## ef78ff043856  House · Things · 3 · Fix > RABBIT · Then · 6
+NOW: And take Daddy’s old phone. It can’t call. It still knows faces.
+
+## 53af3cef8731  House · Things > THE GIRL · 4 · 1
+NOW: This is where Daddy’s boots go.
+
+## d09105576ba8  House · Things > SO · 4 · 2
+NOW: It’s keeping the place.
+
+## be2afe1b1173  House · Doors > THE GIRL · Wait · 1
+NOW: It’s locked.
+
+## 2f12852bd80d  House · Doors > IT · Wait · 2
+NOW: Doors do that when they’re worried.
+
+## cd2f536ceefd  House · Doors > SO · Wait · 3
+NOW: The radio’s been rattling. Radios don’t rattle.
+
+# ---- Packing the toys ----
+
+## ebecd9c3ddc5  Asks > 1
+NOW: Who stayed up with you last night?
+
+## b304e58c666b  Asks > 2
+NOW: Who heard the water first?
+
+## 750ba25a358f  Asks > 3
+NOW: And who is best at looking for people?
+
+## 661c437e4f88  On screen
+NOW: RABBIT
+
+## 2e11119209a4  On screen
+NOW: ZIP IT UP
+
+## 12203a1e0cb3  Next
+NOW: "Three. I counted. Tap one if you want to swap."
+
+# ---- The yard ----
+
+## 145f9fd56d80  Yard > NARRATOR · Story · 1
+NOW: Outside, the yard had gone under the water to see what it was like down there. It had not come back up to say.
+
+## adeca36465cd  Yard > IT · Story · 2
+NOW: It’s very big for a puddle.
+
+## f23fa87580c7  Yard > THE GIRL · Story · 3
+NOW: It’s only big because it’s everybody’s.
+
+## 3b2749fccf27  Yard · Keychain > THE GIRL · 1 · 1
+NOW: Is it deep?
+
+## 8abd177da72c  Yard · Keychain > IT · 1 · 2
+NOW: It’s as deep as what’s under it.
+
+## 6b0394dc1c5e  Yard · Keychain > SO · 1 · 3
+NOW: The swings are under it.
+
+## 888add9e015c  Yard · Keychain > SO · 2 · 1
+NOW: If we go, who will be home when he’s home?
+
+## 673ccf567709  Yard · Keychain > THE GIRL · 2 · 2
+NOW: I’ll leave the light on. It can be me.
+
+## 46e16c8d442f  Yard · Things > THE GIRL · 1 · 1
+NOW: The flag is up.
+
+## d132f60044e2  Yard · Things > IT · 1 · 2
+NOW: That means somebody wanted to tell somebody something.
+
+## 08823c5f33d3  Yard · Things > SO · 2 · 1
+NOW: She looks like us, but with room.
+
+## 6e06c76c6b2d  Yard · Things > THE GIRL · 2 · 2
+NOW: She’s half out of air.
+
+## 63d80d47bcdb  Yard · Things > IT · 2 · 3
+NOW: So is everybody.
+
+## dd3ca01ce1df  Yard · Things · 2 > SO · Fix · Hint
+NOW: There’s a little tube. You’ve got some breath.
+
+## 17d1b1d0f134  Yard · Things · 2 > NARRATOR · Fix · Done
+NOW: It took all the breath she had, and then some she was saving. The flamingo sat up and looked around.
+
+## c231486bde68  Yard · Things · 2 · Fix > SO · After · 1
+NOW: She’s got her whole neck back.
+
+## 3490f92acc73  Yard · Things · 2 · Fix > THE GIRL · After · 2
+NOW: She can hold me. I checked with my hand.
+
+## e8a53a2bc21c  Yard · Things > NARRATOR · 3 · 1
+NOW: There was a fish in the yard. It was a large fish, and it had the look of somebody who has been told to wait there.
+
+## 994c397c35ef  Yard · Things > FISH · 3 · 2
+NOW: You’re standing in my lake.
+
+## 9189a8ebfefc  Yard · Things > THE GIRL · 3 · 3
+NOW: You’re swimming in my yard.
+
+## fdcf0d9aeee4  Yard · Things > FISH · 3 · 4
+NOW: Oh. Then one of us is very late.
+
+## fb15f59a2bda  Yard · Things > FISH · 3 · 5
+NOW: You gave the pink one her air back. I saw that.
+
+## 1072779f48e9  Yard · Things > PHONE · 3 · 6
+NOW: BZZ. FEELZ: 1 big feeling, very close. Hold me up?
+
+## 33bb3f1eb763  Yard · Things > THE GIRL · 3 · 7
+NOW: Stay there, fish. The phone wants to look at you.
+
+## 29f345b1258f  Yard · Things · 3 > NARRATOR · Joins · 1
+NOW: The fish was smaller out of the water, and had stitches. It got into the backpack by itself.
+
+## 20b0842d4ea9  Yard · Things · 3 > FISH · Joins · 2
+NOW: He had a flashlight. He went past the stop sign.
+
+## 16adbbf9f4f1  Yard · Things · 3 > THE GIRL · Joins · 3
+NOW: Did he stop?
+
+## c97b08f48332  Yard · Things · 3 > FISH · Joins · 4
+NOW: Nobody stops. It’s under the water.
+
+## 3cda924c8db9  Yard · Things · 3 > THE GIRL · Joins · 5
+NOW: Then I’ll need to go under the

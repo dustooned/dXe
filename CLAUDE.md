@@ -11,6 +11,14 @@ co-writer: follow the writer section below.
 
 ---
 
+## Co-writer: the easy way, nothing to install
+
+Open the **script page** Dustooned sent you. Pick a scene, tap a line, write your
+version or a note, press **Send**. That's all. The rest of this section is only
+for working in the files with Claude.
+
+---
+
 ## Co-writer: set up once (about 15 minutes)
 
 1. **Get a GitHub account** at github.com and send Dustooned your username.
@@ -62,7 +70,8 @@ That's it: **Start, Write, Send.**
 | What | File | How it gets into the game |
 | --- | --- | --- |
 | NPC dialog (the main job) | `src/chapters/lake-ulysses/manuscript/*.txt` | `npm run build:content` |
-| Cutscenes, confrontations, rooms, endings, codas | `writer-handoff/script-extra/*.txt` | Dustooned merges these by hand |
+| Everything else: cutscenes, rooms, endings, IT and SO, Chapter 2 | `writer-handoff/script-extra/*.txt` | `npm run edits -- <the file>` |
+| All of it on one page, to read or edit | `writer-handoff/script-page.html` | Send, then `npm run edits -- <what it gave>` |
 | Who the characters are, how the game plays | `writer-handoff/1-THE-GAME.md`, `2-THE-CAST.md` | read these first |
 | The script format and its labels | `writer-handoff/3-WRITING-GUIDE.md` | read before editing |
 
@@ -71,14 +80,17 @@ That's it: **Start, Write, Send.**
 
 ### Rules
 
-- **Touch only the writing files above.** No code, CSS, JSON, art or audio. If a
-  change needs code, write it up in the pull request for Dustooned.
+- **Touch only the writing files above.** No code, CSS, JSON, art or audio by
+  hand. `npm run edits` may change the words inside code files: that's its job.
+  If a change needs more than words, write it up in the pull request for Dustooned.
 - **Keep the structure.** Change words, never labels (`PROMPT:`, `SAY:`, `REACT:`,
   `NEXT:` ...), node names (`=== deborah_01`), or `MOOD:`, `BID:`, `MASK:`,
   `EFFECTS:`, `DEBT:` values. If the writer wants one of those changed, note it
   in the pull request.
 - After editing a manuscript, run `npm run build:content`. It must finish
-  without errors. Commit the `.txt` and the `.json` it regenerates together.
+  without errors. Then `npm run handoff`. Commit it all together.
+- Before `npm run edits`, run it with `--dry` and read what it says. Never force in
+  a line it holds back. `docs/SCRIPT_PAGE.md` has the details.
 - **Never commit to `main`. Never merge. Never force-push.** Dustooned merges.
 
 ### The voice

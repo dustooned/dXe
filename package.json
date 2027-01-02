@@ -12,6 +12,8 @@
     "build:leitmotifs": "node scripts/build-leitmotifs.mjs",
     "manual": "node scripts/build-manual.mjs",
     "handoff": "node scripts/build-writer-handoff.mjs",
+    "edits": "node scripts/apply-edits.mjs",
+    "test:script": "node scripts/test-script.mjs",
     "battle-art": "node scripts/build-battle-art.mjs",
     "asset-bible": "node scripts/build-asset-bible.mjs",
     "build:arrangement": "node scripts/build-arrangement.mjs",

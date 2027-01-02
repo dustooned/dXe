@@ -1,0 +1,289 @@
+# Rwanda. Rwanda, from the walk to the door to their number in your phone.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/06-rwanda.txt
+
+# ---- The walk there ----
+
+## a30d371d5243  Intro > Guns
+NOW: Behind the strip. One way in, one way out, and you just used the way in.
+
+## 607ace702773  Intro > Bible
+NOW: Behind the strip. Somebody put a mural on a wall nobody was ever going to look at.
+
+## b2a5345a6887  Intro > Crystals
+NOW: Behind the strip. The neon hums a note that sits just under your teeth.
+
+## 5474800c7ee3  Hotspots > 1 · Guns
+NOW: Painted over twice. Whatever it said the first time, somebody was {color:Anger}furious{/color} enough to make it.
+
+## 111f278fa901  Hotspots > 1 · Bible
+NOW: Somebody painted this carefully, in an alley, for free, and somebody else was {color:Anger}angry{/color} enough to cover it.
+
+## e7cac56e4ee2  Hotspots > 1 · Crystals
+NOW: The faces in it are all looking slightly off to the left, like something just {color:Surprise}startled{/color} them.
+
+## b8011a50d8ca  Hotspots · 1 > Restore · Hint
+NOW: The gray is thin here. Something underneath is pressing back. Brush it.
+
+## 7fa0b1ba5993  Hotspots · 1 > Restore · Done
+NOW: You rub the gray away with your sleeve. A woman at a bus stop looks out, tired and furious and beautiful.
+
+## 8deb6fb4b9b5  Hotspots > 2 · Guns
+NOW: Half the letters are dead. The half still lit spells something shorter and meaner, and it's {color:Fear}watching{/color} the street.
+
+## 58f1ba91d119  Hotspots > 2 · Bible
+NOW: A sign somebody paid for once, back when this was going to work out. Now it's {color:Fear}afraid{/color} to go all the way dark.
+
+## 63e27d8c052d  Hotspots > 2 · Crystals
+NOW: The dead letters still flicker sometimes, like they're {color:Fear}scared{/color} of being forgotten.
+
+## a6d26a8fa922  Hotspots · 2 > Restore · Hint
+NOW: The dead letters aren't dead. They're waiting to be asked.
+
+## 914020ef916b  Hotspots · 2 > Restore · Done
+NOW: You knock twice on the housing. One by one, every letter comes back on.
+
+## ca84d6794504  Hotspots > 3 · Guns
+NOW: Handset cord cut clean. Somebody was {color:Fear}scared{/color} of what the next call would say.
+
+## 4b09f3e74b47  Hotspots > 3 · Bible
+NOW: A payphone. Still bolted up, still waiting on a quarter from nobody, {color:Fear}dreading{/color} the ring.
+
+## 194abfa37450  Hotspots > 3 · Crystals
+NOW: You pick it up out of habit. There's no tone, just a {color:Anxiety}jitter{/color} in the line you keep holding anyway.
+
+## 2eef4af5d929  Hotspots · 3 > Restore · Hint
+NOW: The cut is clean. Clean cuts splice. Your hands know a knot that holds.
+
+## f42b81d71f84  Hotspots · 3 > Restore · Done
+NOW: You strip the ends with your teeth and knot them tight. Somewhere down the line, a dial tone.
+
+# ---- At the door ----
+
+## f06797808fa9  Screen > 1
+NOW: She's at the window with her back to the room.
+
+She knew you came in. She hasn't decided yet whether to make that your problem.
+
+## 8cdb7814d043  Screen > 2 · Guns
+NOW: She's not ignoring you. She's deciding if you're worth turning around for.
+
+## b79593aa6cae  Screen > 2 · Bible
+NOW: Her back is a test. Most people fail it without knowing they took it.
+
+## 3f884bbd5627  Screen > 2 · Crystals
+NOW: There's something out that window she's not telling anyone about.
+
+## dc2d5c63c03c  Screen > 3 · Guns
+NOW: Down in the alley, the payphone rings once. The cord you knotted holds.
+
+She hears it. Her shoulders change.
+
+## 69bc633a5e2c  Screen > 3 · Bible
+NOW: Out the window, the sign is lit, every letter.
+
+She's been reading it since before you came in.
+
+## 5a35bbec431c  Screen > 3 · Crystals
+NOW: Down in the alley, a painted face shows through the gray where you brushed it.
+
+She's looking right at it.
+
+## d5886fb90772  Screen > RWANDA · 4 · Guns
+NOW: Payphone out there's been dead since somebody cut it. Don't bother.
+
+## 49b05afec0b6  Screen > RWANDA · 4 · Bible
+NOW: Sign's been half dark for years. Nobody's ever going to fix it.
+
+## 347637b801e1  Screen > RWANDA · 4 · Crystals
+NOW: There's a wall out back I painted once. Somebody grayed it out.
+
+## f6a0d1ed16df  Screen > 5 · Guns
+NOW: You walked right past the cut cord. She noticed.
+
+## 343152f9f820  Screen > 5 · Bible
+NOW: You walked under the dead letters. She noticed.
+
+## 98e90dd09c0b  Screen > 5 · Crystals
+NOW: You walked past the gray wall. Something under it noticed you.
+
+## 43b84d7a444e  Screen > RWANDA · 6
+NOW: "You gonna stand there,{pause:300} or you gonna say the thing you came to say?"
+
+## 1599a00a2402  Screen · 6 · Options > RWANDA · 1 · Label
+NOW: Wait her out.
+
+## efebf0fdd1b8  Screen · 6 · Options > RWANDA · 2 · Label
+NOW: "What are you looking at out there?"
+
+## 1d5db48dc9f0  Screen · 6 · Options > RWANDA · 3 · Label
+NOW: "People have been telling me about you."
+
+## 38aa25e3657b  Screen · 6 · Options · 4 > RWANDA · Label · Guns
+NOW: "Your payphone works again."
+
+## 5048707753b6  Screen · 6 · Options · 4 > RWANDA · Label · Bible
+NOW: "Somebody should keep that sign lit."
+
+## 847d1a879466  Screen · 6 · Options · 4 > RWANDA · Label · Crystals
+NOW: "There was a painting under the gray."
+
+## e094bc4dc9cb  Screen · 6 · Options · 5 > RWANDA · Label · Guns
+NOW: "Your payphone works again."
+
+## 61312f79a852  Screen · 6 · Options · 5 > RWANDA · Label · Bible
+NOW: "Somebody should keep that sign lit."
+
+## 098558330833  Screen · 6 · Options · 5 > RWANDA · Label · Crystals
+NOW: "There was a painting under the gray."
+
+## dca8358bf4d4  Screen · 6 · Options · 5 > RWANDA · Lie · Ledger entry
+NOW: You claimed you'd fixed something for Rwanda that you hadn't.
+
+## 08b339955ce2  Screen · 6 · Options > RWANDA · 6 · Label
+NOW: "I'm from the gallery."
+
+## d7d5714f2891  Screen · 6 · Options · 6 > RWANDA · Lie · Ledger entry
+NOW: You told Rwanda you were from a gallery.
+
+# ---- How an answer sat ----
+
+## 55eb522fb566  Happy > Truth
+NOW: It came out light, and she let herself take it that way, just for a second.
+
+## 445bfa6681ce  Happy > Lie
+NOW: It came out smooth as the version she’s used to hearing — easy, and just as hollow.
+
+## 78de8f9e93e6  Trust > Truth
+NOW: You handed it over plain, no performance in it for her to brace against.
+
+## fcb0df9dd5f5  Trust > Lie
+NOW: You said it the way people say things right before they ask her to be smaller.
+
+## 9cb01b04e7b8  Fear > Truth
+NOW: You got it out before she could brace for the version you didn’t say.
+
+## a59bf4bfdf5d  Fear > Lie
+NOW: You heard the safer answer leave you and watched her go back to the window.
+
+## a5c34a567c66  Surprise > Truth
+NOW: You didn’t plan to say that. Neither did she expect it — you both noticed that at the same time.
+
+## ea379d03f05e  Surprise > Lie
+NOW: The lie came out sounding just like the last one she heard tonight. She clocked it instantly.
+
+## 4590260e4d32  Sadness > Truth
+NOW: Quieter than you meant, and she went still the way she does when something’s actually landed.
+
+## 69f1cc801384  Sadness > Lie
+NOW: You said it gently. Gentle is exactly the tone she’s learned not to trust.
+
+## a61c63d4cade  Disgust > Truth
+NOW: You let it show on your face instead of smoothing it into something digestible.
+
+## bfadb037812c  Disgust > Lie
+NOW: You kept your face polite while something in you refused to sit still.
+
+## d0febd5aee21  Anger > Truth
+NOW: Harder than you meant, and for once it wasn’t aimed at her having to explain herself.
+
+## a2c2f6fdca93  Anger > Lie
+NOW: You put an edge on it so she wouldn’t hear how unsure you actually were.
+
+## f7b2eaa0d296  Anxiety > Truth
+NOW: You were already bracing for the flinch before you’d even finished the sentence.
+
+## 39ef6f83098f  Anxiety > Lie
+NOW: You were already rehearsing her reaction before she’d had a chance to have one.
+
+# ---- When the mask slips ----
+
+## 4d9b09c093d1  Anger > Found
+NOW: Her voice is sharp. Her hands aren't.
+
+## 2922aa6a3916  Anger > Truth
+NOW: You felt it with her, and you said so. The edge goes out of her voice.
+
+## 1ee0ebd6c6fc  Anger > Lie
+NOW: You felt it with her, and let it go by. The edge goes anyway.
+
+## 7f7ca0805a48  Anger > Pushed
+NOW: That got past the edge in her voice.
+
+# ---- When you call them ----
+
+## e79a7f833f5b  Greet > 1
+NOW: You actually called. Huh.
+
+## 8c45598d3885  Greet > 2
+NOW: Talk fast, I've got paint drying.
+
+## aacf3fbf1e9b  Greet > 3
+NOW: What's up. And don't say nothing.
+
+## 886578e111f2  Read
+NOW: Okay. {who} is
+
+## 0cda25c0b97b  Truth > 1
+NOW: Don't sand it down for them. Say it straight.
+
+## d945d19c2fc1  Truth > 2
+NOW: Tell them. People can handle more than you think if you don't flinch.
+
+## 792d0583e230  Lie
+NOW: Honestly? Let them have this one. Not every fight's yours.
+
+## bb1942f3d84b  Tired
+NOW: Also you sound wrecked. Sit down somewhere.
+
+## 057d7ae8d8ca  Foggy
+NOW: Your story keeps changing colors. I can't get a read on you, let alone them.
+
+## c82f66ac13a3  Moods > Happy
+NOW: too bright. Like a fresh coat over water damage
+
+## bc3ac593c325  Moods > Trust
+NOW: in warmer tones. Don't make me say it twice
+
+## 33889821d76a  Moods > Fear
+NOW: cold blue at the edges
+
+## 36a71a75d85d  Moods > Surprise
+NOW: a splash nobody planned
+
+## 9232283b6452  Moods > Sadness
+NOW: all grey wash, no highlights
+
+## 11915a8f2f42  Moods > Disgust
+NOW: a color that went muddy
+
+## 53808315e13f  Moods > Anger
+NOW: red. Cadmium red
+
+## aa6d43617a16  Moods > Anxiety
+NOW: all tight little brushstrokes
+
+## afbb2ca4af06  After last > Connected
+NOW: So {who} let you in. Huh. Maybe you're less trouble than you look.
+
+## 52ea2d3256cc  After last > Pushed
+NOW: {who} showed you the door? Yeah. Nobody likes being looked at that close.
+
+## aea9a264c4f3  After last > Me
+NOW: Calling me already? Don't make it weird.
+
+## 13ee67e65eba  Knows
+NOW: Samun let me paint the back wall of the bar, then hung a dartboard on it. Right now he's {feel}.
+
+## e870c941b114  Knows
+NOW: Rick had me paint his tank once. Paid cash, wouldn't look at it. Right now he's {feel}. That's the coat, though, not the guy.
+
+## 1bf8c3fa4d98  By class > Guns
+NOW: And quit squaring up. You look like you're waiting to get punched.
+
+## 53b04823331c  By class > Bible
+NOW: And put the verses down a minute. Say it in your own words. People can smell a sermon.
+
+## 22a1f11017f6  By class > Crystals
+NOW: And stop mirroring them. Have your own face for once.

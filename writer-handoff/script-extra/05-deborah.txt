@@ -1,0 +1,298 @@
+# Deborah. Deborah, from the walk to the door to their number in your phone.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/05-deborah.txt
+
+# ---- The walk there ----
+
+## ffab933c3edc  Intro > Guns
+NOW: Third floor. The stairwell door behind you doesn't latch. Nobody in this building would hear a thing.
+
+## 56e8107de4e2  Intro > Bible
+NOW: Third floor. Somebody swept this hallway recently. Somebody up here is still trying.
+
+## 89a6bad86cb3  Intro > Crystals
+NOW: Third floor. The air is thick with something that has been sitting here a long time.
+
+## b4b85b3798d9  Tip > Clear
+NOW: Everything in here is tinted by how she will feel when you knock. Look closely. Then look twice.
+
+## 43e4665cc945  Tip > Fogged
+NOW: Everything in here looks warm or grey. The warm things are what she would like to hear.
+
+## 83e3d8699014  Hotspots > 1 · Guns
+NOW: A diploma. Crooked. Nobody straightened it, including her. That isn't lazy. That's {color:Sadness}weight{/color}.
+
+## 72a36daee8a8  Hotspots > 1 · Bible
+NOW: A diploma. Class of '09. Hung where she has to pass it every day. She's too {color:Fear}afraid{/color} to take it down.
+
+## 070a3d498d3a  Hotspots > 1 · Crystals
+NOW: A diploma, tilted. The frame has gone {color:Sadness}heavy{/color}, like it is sinking into the wall.
+
+## ec4d127e22f7  Hotspots · 1 > Restore · Hint
+NOW: Crooked is fixable. Your hands already know how.
+
+## 665f162cfc6d  Hotspots · 1 > Restore · Done
+NOW: You square it up. Level. Somebody should have done that a long time ago.
+
+## 201bcb652cb6  Hotspots > 2 · Guns
+NOW: A doormat that says GO AWAY. She means it. There's a {color:Anger}fight{/color} in that, somewhere.
+
+## 366f8b8fe098  Hotspots > 2 · Bible
+NOW: A doormat that says GO AWAY, in a font trying to be funny about it. It isn't funny. It's {color:Anger}furious{/color}.
+
+## 9852facc04c2  Hotspots > 2 · Crystals
+NOW: A doormat that says GO AWAY. Somebody bought it as a joke and then stopped laughing. It hums {color:Anger}hot{/color}.
+
+## 50dff5d1e7b5  Hotspots · 2 > Restore · Hint
+NOW: There is lettering on the underside. Somebody meant it to be turned.
+
+## a78df5b38a46  Hotspots · 2 > Restore · Done
+NOW: You turn it over. WELCOME, in faded letters, like it was waiting to be read.
+
+## 794b2a7aa5c4  Hotspots > 3 · Guns
+NOW: Bulb is dying. Nobody replaced it. Somebody keeps {color:Anxiety}checking{/color} it, though. The switch is worn shiny.
+
+## f6403eee47ee  Hotspots > 3 · Bible
+NOW: A bulb on its way out. Someone should see to that. Someone has been {color:Anxiety}meaning to{/color} for months.
+
+## eb7d40d3c459  Hotspots > 3 · Crystals
+NOW: The bulb keeps almost going out. It has been almost going out for months, {color:Anxiety}jittering{/color} like a nerve.
+
+## 7b81b788bdac  Hotspots · 3 > Restore · Hint
+NOW: It's buzzing at a pitch you can feel in your palms. Hold it.
+
+## 157a71d34d44  Hotspots · 3 > Restore · Done
+NOW: You hold it. The flicker slows down to your breathing, and then it stays.
+
+# ---- At the door ----
+
+## ccab73e11785  Screen > 1
+NOW: The door opens before you knock.
+
+She has been standing on the other side of it for a while.
+
+## 7808bdd2a22a  Screen > 2 · Guns
+NOW: She was already at the door. She needed you to be someone.
+
+## 9bffa5c27dfe  Screen > 2 · Bible
+NOW: Waiting like that isn't patience. That's a vigil.
+
+## 6ef594c27588  Screen > 2 · Crystals
+NOW: She's been standing there so long her feet must ache. Nobody stands like that for nothing.
+
+## a81f2f53c60e  Screen > 3 · Guns
+NOW: Behind you, the diploma hangs level.
+
+She sees it before she sees you.
+
+## 82a158b81a4d  Screen > 3 · Bible
+NOW: She looks down. The mat says WELCOME now.
+
+She reads it twice.
+
+## 7f93bec4828d  Screen > 3 · Crystals
+NOW: Over your head the hall light holds steady.
+
+She looks up at it like it said her name.
+
+## 978533d76632  Screen > DEBORAH · 4 · Guns
+NOW: Don't mind the frame. It's been crooked since... it's been crooked.
+
+## ee500f2d7c25  Screen > DEBORAH · 4 · Bible
+NOW: Wipe your feet. The mat says go away. It doesn't mean you.
+
+## 96816cfda027  Screen > DEBORAH · 4 · Crystals
+NOW: Mind the light. It's been dying for months. I keep meaning to.
+
+## 5280a4481951  Screen > 5 · Guns
+NOW: You walked right past the crooked frame. She noticed.
+
+## 50e45ddf4a29  Screen > 5 · Bible
+NOW: You stepped over the mat. She saw which side was up.
+
+## ba8491dc0804  Screen > 5 · Crystals
+NOW: You walked under the dying bulb and left it dying. She noticed.
+
+## 645c072ff3b2  Screen > DEBORAH · 6
+NOW: "{slow}Well.{/slow}{pause:400} You're not the church."
+
+## 28abf5098923  Screen · 6 · Options > DEBORAH · 1 · Label
+NOW: Say nothing. Let her fill it.
+
+## b57535a7fca3  Screen · 6 · Options > DEBORAH · 2 · Label
+NOW: "You look like you haven't slept."
+
+## 3d4dda05045a  Screen · 6 · Options > DEBORAH · 3 · Label
+NOW: "I heard about your son."
+
+## 66052f7e4bf7  Screen · 6 · Options · 4 > DEBORAH · Label · Guns
+NOW: "Somebody let that frame hang crooked."
+
+## 498dac8fe1ca  Screen · 6 · Options · 4 > DEBORAH · Label · Bible
+NOW: "Your welcome mat was face down."
+
+## 331d00988b77  Screen · 6 · Options · 4 > DEBORAH · Label · Crystals
+NOW: "You never replaced the lightbulb."
+
+## 37c29a7e3642  Screen · 6 · Options · 5 > DEBORAH · Label · Guns
+NOW: "Somebody let that frame hang crooked."
+
+## 574049e383a9  Screen · 6 · Options · 5 > DEBORAH · Label · Bible
+NOW: "Your welcome mat was face down."
+
+## 48be1f58412a  Screen · 6 · Options · 5 > DEBORAH · Label · Crystals
+NOW: "You never replaced the lightbulb."
+
+## d7f88880707c  Screen · 6 · Options · 5 > DEBORAH · Lie · Ledger entry
+NOW: You claimed you'd fixed something for Deborah that you hadn't.
+
+## 789e3574da8e  Screen · 6 · Options > DEBORAH · 6 · Label
+NOW: "I'm from the church."
+
+## 07af066900ba  Screen · 6 · Options · 6 > DEBORAH · Lie · Ledger entry
+NOW: You told Deborah you were from the church.
+
+# ---- How an answer sat ----
+
+## 21df5d12b850  Happy > Truth
+NOW: It came out clean, in a house that doesn’t usually allow that.
+
+## 6782af42ff5d  Happy > Lie
+NOW: The lie went down easy as the coffee neither of you touch — warm, and gone before it could matter.
+
+## 382057c3a646  Trust > Truth
+NOW: You handed her the plain version and let her decide what to do with it.
+
+## dfe0c3e5984c  Trust > Lie
+NOW: You said it the way you’d say something to someone who’d already decided to believe you.
+
+## a02efd7b0d9f  Fear > Truth
+NOW: You got it out before the kitchen could talk you out of it.
+
+## 85c7b31b69ab  Fear > Lie
+NOW: You heard the softer version leave you and let the bible stay shut on the table.
+
+## 0537a50c4df0  Surprise > Truth
+NOW: You didn’t plan to say that at her table. It came out anyway.
+
+## 971a69870b67  Surprise > Lie
+NOW: The lie arrived fully formed, like it had been sitting in the pot the whole time.
+
+## af3bbf2cd2df  Sadness > Truth
+NOW: Quieter than you meant, in a house that’s already gone quiet.
+
+## a0114bdc2d46  Sadness > Lie
+NOW: You said it gently. Gentle made it worse, same as it always does in that kitchen.
+
+## a6cd2ea0fba5  Disgust > Truth
+NOW: You could taste it going out, bitter as coffee nobody’s going to drink.
+
+## 71de234e83e7  Disgust > Lie
+NOW: Something in you turned away while the rest of you kept sitting at her table.
+
+## d714e3432ea9  Anger > Truth
+NOW: Harder than you meant it, in a room built for softer voices than that.
+
+## 5755ea58cd8f  Anger > Lie
+NOW: You put an edge on it so the silence after wouldn’t ask you anything.
+
+## 241e3b53428a  Anxiety > Truth
+NOW: You were already braced before her hand found the bible again.
+
+## fb2f4c25144c  Anxiety > Lie
+NOW: You knew exactly which words would keep her hand off the cover, and used them.
+
+# ---- When the mask slips ----
+
+## b84565c687ba  Happy > Found
+NOW: The smile holds. Her eyes don't.
+
+## 63dc209ee1e8  Happy > Truth
+NOW: You felt it with her, and you said so. The smile comes down.
+
+## cc0efc7b5a43  Happy > Lie
+NOW: You felt it with her, and let it go by. The smile comes down anyway.
+
+## 5594226d64d3  Happy > Pushed
+NOW: That got past the smile.
+
+# ---- When you call them ----
+
+## bef6de1f0f45  Greet > 1
+NOW: Oh honey, I was just thinking about you.
+
+## 5f824f0d7487  Greet > 2
+NOW: Well, look who remembered my number.
+
+## 022456ffac8e  Greet > 3
+NOW: Bless you for calling. What's wrong?
+
+## 2afd416d2226  Read
+NOW: Oh, sugar. {who} is
+
+## b5dcd1d5f88b  Truth
+NOW: Tell them the truth. I wish somebody had told me sooner.
+
+## 2f5adeed4a76  Lie > 1
+NOW: Tell them what they need to hear. The Lord can sort out the rest.
+
+## a9948745a006  Lie > 2
+NOW: Be kind first. Honest can wait a day.
+
+## bc0287726b3c  Tired
+NOW: And you eat something today, you hear me?
+
+## 5129b9862eb8  Foggy
+NOW: Honey, you told me that already, didn't you? Or was it something else...
+
+## 761e14abfb1e  Moods > Happy
+NOW: smiling like it's Sunday and the casserole came out right
+
+## 543ea5fc06dc  Moods > Trust
+NOW: softening, sugar. Don't you waste it
+
+## d49484073b5d  Moods > Fear
+NOW: scared as a cat in a thunderstorm
+
+## b80be605fb11  Moods > Surprise
+NOW: all flustered, like somebody moved the furniture
+
+## 3ebc436f2750  Moods > Sadness
+NOW: grieving something. I know that look, I wear it
+
+## 8dbb154adfc3  Moods > Disgust
+NOW: gone sour, like milk left out
+
+## 2540d0aaa49c  Moods > Anger
+NOW: fit to be tied
+
+## 92b148951f36  Moods > Anxiety
+NOW: wringing a dish towel that isn't there
+
+## 16edcca89b55  After last > Connected
+NOW: Oh, I heard about you and {who}. This town talks, honey. That's a good thing, for once.
+
+## 6790590a5c63  After last > Pushed
+NOW: {who} sent you off? Oh, sugar. Some folks have to push before they can pull.
+
+## b160f0a15c8d  After last > Me
+NOW: You're calling already? Well, I'm not complaining.
+
+## a0aa05677581  Knows
+NOW: Rwanda painted the mural on the fellowship hall and they made her paint over it. Right now she's {feel}.
+
+## 1ed3cdbb2522  Knows
+NOW: Samun carried my groceries last winter and wouldn't take a dime. Right now he's {feel}.
+
+## 6290d8451a7a  Knows
+NOW: Rick's mother sat two pews up from me for twenty years. Right now he's {feel}.
+
+## 053f213c020c  By class > Guns
+NOW: And put your fists in your pockets, baby. Nobody opens up to a clenched hand.
+
+## 4d6a63d0b400  By class > Bible
+NOW: And don't quote at them. The Lord didn't need footnotes and neither do you.
+
+## 9affa4ad0f9d  By class > Crystals
+NOW: And don't soak up all their hurt like a dish towel. You'll wring yourself out.

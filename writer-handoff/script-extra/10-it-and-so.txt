@@ -1,0 +1,329 @@
+# IT and SO. The two intrusive voices. Thoughts, not speech: no quotation marks.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/10-it-and-so.txt
+
+# ---- Waiting, rushing, skimming ----
+
+## a6f190c7f34e  Pools > Stall1 · 1
+NOW: Still there? The card's not going anywhere. Neither are they.
+
+## 29c22faa9a34  Pools > Stall1 · 2
+NOW: Take your time. It's not like anyone's watching. (We're watching.)
+
+## d56c32f8febc  Pools > Stall1 · 3
+NOW: You've gone quiet. That's usually when it gets interesting.
+
+## a0d244184382  Pools > Stall1 · 4
+NOW: Waiting them out? They've waited longer than you have.
+
+## ae359e4b9f6f  Pools > Stall2 · 1
+NOW: Or maybe not answering is the answer. Ever think about that?
+
+## 254224484183  Pools > Stall2 · 2
+NOW: Or you're not stuck. You just don't like either one.
+
+## 16028fbbe154  Pools > Stall2 · 3
+NOW: Or they didn't notice the pause. People are generous with silence. Sometimes.
+
+## d80b76882f83  Pools > Stall2 · 4
+NOW: Or this is the most honest you've been all day.
+
+## 692d0c622a10  Pools > Stall3 · 1
+NOW: Clock's running. The lake doesn't pause for you.
+
+## 56c3fc2a1a07  Pools > Stall3 · 2
+NOW: They're reading your face right now. What's it saying?
+
+## 392b0f21ccf9  Pools > Stall3 · 3
+NOW: Every second you wait is its own kind of answer.
+
+## 5bbf8dd5457e  Pools > Stall3 · 4
+NOW: Left or right. It's two directions. You've done harder.
+
+## b1885ec3a56a  Pools > Stall4 · 1
+NOW: Pick the wrong one. Pick the right one. Just pick. We're bored.
+
+## 2a7460b29afd  Pools > Stall4 · 2
+NOW: Fine. Sit in it. We'll be here.
+
+## 67f8ac541516  Pools > Stall4 · 3
+NOW: Or don't. We'll stop asking. That's not the same as it not mattering.
+
+## f86161290006  Pools > Stall4 · 4
+NOW: Or maybe you want someone to choose for you. Nobody's coming.
+
+## fdfeec467d0d  Pools > Fast it · 1
+NOW: Whoa. Did you even read that?
+
+## ae2b470bf3a2  Pools > Fast it · 2
+NOW: That was fast. Faster than they said it.
+
+## af864f256d9e  Pools > Fast it · 3
+NOW: You're answering before they've finished being a person.
+
+## 701ac20806d4  Pools > Fast so · 1
+NOW: Or you already knew. Or you don't care. Hard to tell from here.
+
+## aea4500f9d37  Pools > Fast so · 2
+NOW: Or you're just good at this. Sure. Let's go with that.
+
+## f062827d6117  Pools > Fast so · 3
+NOW: Or slow is scarier. Fast means you don't have to feel it.
+
+## 44d0f75679be  Pools > Skim it · 1
+NOW: Skimming. People can tell, you know.
+
+## 8d968866a879  Pools > Skim it · 2
+NOW: You keep cutting them off. Mid-sentence. Every time.
+
+## 607092b80e5c  Pools > Skim it · 3
+NOW: They're still talking. You've already left.
+
+## d6367451ab87  Pools > Skim so · 1
+NOW: Or just turn the text speed up. It's in the gear.
+
+## c5c142d088ef  Pools > Skim so · 2
+NOW: Or you read fast. There's a setting for that. Gear, top right.
+
+# ---- IT, as the lake gets worse ----
+
+## 9df4e4c14585  Bloom it text > 3 · Guns
+NOW: That's the first one that'll cost you. Small, but it's on the books now.
+
+## d8c52a82e8b2  Bloom it text > 3 · Bible
+NOW: You just told a comfortable lie. That is how it starts — one, then it is a pattern.
+
+## cad7c8dac3d6  Bloom it text > 3 · Crystals
+NOW: Something in you just went a little quieter. You will notice it later.
+
+## e932655e12d5  Bloom it text > 6 · Guns
+NOW: You're not even hiding it anymore.
+
+## 1723cb0de05e  Bloom it text > 6 · Bible
+NOW: Somebody's words are still in your head. That should worry you.
+
+## 4ad5be1b9d60  Bloom it text > 6 · Crystals
+NOW: It's getting louder in here. All the things you didn't say.
+
+## 96f09f012540  Bloom it text > 8 · Guns
+NOW: This is the part where it stops being small.
+
+## 6b97018ab61d  Bloom it text > 8 · Bible
+NOW: You're not going to walk away from this clean. You know that now.
+
+## 278b98d69734  Bloom it text > 8 · Crystals
+NOW: Everything feels closer to the surface than it should.
+
+## ffb9609d7cad  Bloom it text > 10 · Guns
+NOW: Bottom of the lake. Funny. It's warm down here.
+
+## e94a51545754  Bloom it text > 10 · Bible
+NOW: All the way under now. It feels like rest. It isn't.
+
+## 29a7495dfadd  Bloom it text > 10 · Crystals
+NOW: Everything's gone soft and quiet. You could stay down here forever.
+
+# ---- IT, on your favorite feeling ----
+
+## 37c59117331e  Emotion lean it text > Guns · Anger
+NOW: You keep reaching for anger. It's the only one that feels like doing something.
+
+## 83ab2165bea4  Emotion lean it text > Guns · Fear
+NOW: You keep bracing. Every single time. Even when nothing's coming.
+
+## 5d45aa48158f  Emotion lean it text > Guns · Sadness
+NOW: You keep landing here. Heavy, every time, whether the moment asked for it or not.
+
+## 82bdd5c06333  Emotion lean it text > Guns · Neutral
+NOW: You didn't lead with anything. Not once. Interesting, that.
+
+## 5c3783a9782b  Emotion lean it text > Bible · Anxiety
+NOW: You've decided how this ends before it does. You always have.
+
+## 735cd13589f6  Emotion lean it text > Bible · Disgust
+NOW: Something in you recoils first and asks questions later. Every single time.
+
+## f74e7c4596cc  Emotion lean it text > Bible · Fear
+NOW: You keep bracing. Every single time. Even when nothing's coming.
+
+## 7322df44d6cf  Emotion lean it text > Bible · Neutral
+NOW: You didn't commit to a read on any of it. That's its own kind of answer.
+
+## 278756aa275e  Emotion lean it text > Crystals · Happy
+NOW: You keep reaching for the light version. Even when there isn't one.
+
+## 0231024906f1  Emotion lean it text > Crystals · Anxiety
+NOW: You're already three moves ahead of whatever just happened. You never actually arrive.
+
+## 4920a3e03dc0  Emotion lean it text > Crystals · Surprise
+NOW: Nothing lands where you expect it to. You've stopped expecting.
+
+## 8fa56806e993  Emotion lean it text > Crystals · Neutral
+NOW: You felt all of it a little. None of it all the way. That's not nothing.
+
+# ---- Near the end ----
+
+## 144b1ab1f6c5  Ending it text > Guns
+NOW: You already knew how this ended. You just needed to watch it happen.
+
+## c4fbf9618fd6  Ending it text > Bible
+NOW: Whatever you're telling yourself about this right now — that's the last lie. Or the first true thing. Your call.
+
+## f4ac2df1c196  Ending it text > Crystals
+NOW: Something in you is going to carry this a while. Let it.
+
+## 78cae0c091d2  Ending so text > Guns
+NOW: Or you didn't know anything, and you're only calling it knowing now that it's over.
+
+## b498cf68154a  Ending so text > Bible
+NOW: Or it's neither, and you're making it mean something because the alternative is worse.
+
+## 7c4d9ee14a4a  Ending so text > Crystals
+NOW: Or it's gone by Tuesday. You've carried heavier and forgotten it faster.
+
+# ---- IT’s notes on you ----
+
+## 4cc9b67e764d  Flip text > Lie · It
+NOW: Finding: more lies than truths this time. Lake is reading {ppm}. We are only reporting it.
+
+## 5d939d754029  Flip text > Lie · So
+NOW: Nobody said anything was wrong. It is just a number, going up.
+
+## d94f3d114764  Flip text > Truth · It
+NOW: Finding: more truth than not, this time. Noted. Dated.
+
+## fb1af1703781  Flip text > Truth · So
+NOW: We will see if it holds. We are very patient. Lake is reading {ppm}.
+
+# ---- Sharper versions ----
+
+## baa528a48fdc  Tags · It > High · 1
+NOW: That's going to cost you. You know that, right?
+
+## 7eb89c316f61  Tags · It > High · 2
+NOW: Keep a running total. We are.
+
+## 8d06bf303a31  Tags · It > High · 3
+NOW: The water noticed. Just so you know.
+
+## 921a979331ef  Tags · It > Contaminated · 1
+NOW: You're getting good at this. Should that scare you?
+
+## 44a00bb54777  Tags · It > Contaminated · 2
+NOW: Remember when this felt hard? We don't.
+
+## fff034f70f17  Tags · It > Contaminated · 3
+NOW: Look at the fish. Go on. Look.
+
+## 0f5a8b9fa632  Tags · It > Over limit · 1
+NOW: Keep going. The water's almost ready for you.
+
+## 50f40636b99b  Tags · It > Over limit · 2
+NOW: He's already wading out. He can smell it on you.
+
+## 0a8d3014a5fd  Tags · It > Over limit · 3
+NOW: Nearly there. Hold your breath. Practice.
+
+## 6c3f97309dee  Tags · So > High · 1
+NOW: Or it's fine. Probably. Most things are, until they aren't.
+
+## 6347053e7c1e  Tags · So > High · 2
+NOW: Or it's not that bad. Say that again. Louder.
+
+## b48c8fb09de4  Tags · So > Contaminated · 1
+NOW: Or you stopped noticing a while ago. Which is it?
+
+## e20ac0bd4067  Tags · So > Contaminated · 2
+NOW: Or this is just who you are now. Doesn't that feel better?
+
+## b74e14d67746  Tags · So > Over limit · 1
+NOW: Or you want to go under. Easier than swimming.
+
+## 339ef0c9324b  Tags · So > Over limit · 2
+NOW: Or you were always going to end up in the water. We just watched.
+
+# ---- SO answers back ----
+
+## 45749ef484fa  So bloom text > 3 · Guns
+NOW: Cost you how. You don't even know the price yet — you're just assuming there is one.
+
+## 8e9a1262324d  So bloom text > 3 · Bible
+NOW: One thing isn’t a pattern. Who told you it was — her, or you?
+
+## 00b173c2e5c3  So bloom text > 3 · Crystals
+NOW: Will you, though. Or will you decide later that you didn't feel anything at all.
+
+## 13f529ac2bac  So bloom text > 6 · Guns
+NOW: Hiding it from who. Nobody's counting but you.
+
+## 33c09eaa75e1  So bloom text > 6 · Bible
+NOW: Should it? Or does it just feel that way because you’re looking for something to worry about.
+
+## 7b0528c34f27  So bloom text > 6 · Crystals
+NOW: Louder, or you're just listening for it now. Those aren't the same thing.
+
+## a81a097aebb3  So bloom text > 8 · Guns
+NOW: Says who. It's the same size it's always been — you're the one that changed.
+
+## 2ef87fb71680  So bloom text > 8 · Bible
+NOW: Do you, though. Or did you just decide that’s how the story goes.
+
+## 9bd8511c3104  So bloom text > 8 · Crystals
+NOW: Should, according to what. You made that number up.
+
+## cc36144d48d2  So bloom text > 10 · Guns
+NOW: Or this is just what peace feels like. Nobody said it had to be dry.
+
+## c9378660768b  So bloom text > 10 · Bible
+NOW: Or it is rest. Who's to say? Stay a while.
+
+## 202defe5f213  So bloom text > 10 · Crystals
+NOW: Or forever's fine. Nobody's asking you to come up.
+
+## 298bc4f114f6  So emotion lean text > Guns · Anger
+NOW: Feels like it. Doesn't mean it is. You haven't actually checked.
+
+## de0eba52d264  So emotion lean text > Guns · Fear
+NOW: How do you know nothing's coming. You're not exactly a reliable narrator on that one.
+
+## 5d02f2c785f5  So emotion lean text > Guns · Sadness
+NOW: Heavy, or honest. You're the one deciding it doesn't fit.
+
+## 0ebc8d52f4e2  So emotion lean text > Guns · Neutral
+NOW: Interesting, or just true. Not everything means something.
+
+## e7865d0300c9  So emotion lean text > Bible · Anxiety
+NOW: Or you’re guessing like everyone else and calling it certainty after the fact.
+
+## e238475d6cb7  So emotion lean text > Bible · Disgust
+NOW: Recoils, or notices fast. You've decided which one it is without any real evidence.
+
+## af100932ee2d  So emotion lean text > Bible · Fear
+NOW: How do you know nothing's coming. You're not exactly a reliable narrator on that one.
+
+## f6bfa7573827  So emotion lean text > Bible · Neutral
+NOW: Is it, though. Or is it just not an answer at all, and you're the one insisting it means something.
+
+## 9ea19101c6e7  So emotion lean text > Crystals · Happy
+NOW: Isn't there? Or did you just stop looking before you found it.
+
+## 1395d3688526  So emotion lean text > Crystals · Anxiety
+NOW: Or you arrive fine and just don’t notice, because you’re too busy checking if you have.
+
+## 127d6aaee3f8  So emotion lean text > Crystals · Surprise
+NOW: Or you never really expected anything, and you’re only calling it "stopped" now.
+
+## babc8db3d291  So emotion lean text > Crystals · Neutral
+NOW: Isn't it, though. Maybe it's exactly nothing, and you just don't want it to be.
+
+# ---- When your sight goes ----
+
+## 3a675a5f3745  Sight lines > Fog
+NOW: Your Wi-Fi is low. People come through blurry. Pick a feeling.
+
+## 38ebc682a82e  Sight lines > Clock
+NOW: Your clock is slipping. Some of that color is yours. Pick a feeling.
+
+## f98790539ba9  Sight lines > Battery
+NOW: Your battery is low. People come through dim. Pick a feeling.

@@ -1,0 +1,66 @@
+# Opening and crash. The beta page, the bootleg emulator, the title, and the crash that ends the demo.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/13-fe-opening.txt
+
+# ---- Beta page ----
+
+## 44d5c4ed74a8  On screen
+NOW: CONTINUE PLAYING BETA?
+
+## de076f9b8805  On screen
+NOW: Flamingo Express isn't finished. The art, words and music are placeholders, and the demo gives out after the first fight. It's meant to.
+
+## d21b6d7b4f76  On screen
+NOW: It doesn't save yet. If you leave, it starts over.
+
+## f78310f9c791  On screen
+NOW: Tap the gear up there any time to RESTART CHAPTER or QUIT TO TITLE.
+
+## 1a0ffa963610  On screen
+NOW: PLAY THE BETA
+
+## 8ed7a3ec7fbd  On screen
+NOW: BACK TO CHAPTERS
+
+# ---- Emulator ----
+
+## 038516a9d90e  Load > 1
+NOW: CHECKING LICENSE... SKIPPED
+
+## 007783bba974  Load > 3
+NOW: REMOVING WATERMARK... FAILED
+
+## 6ac3d6ff7027  Load > 4
+NOW: THIS IS NOT A VIRUS
+
+## 624954808d76  On screen
+NOW: NO SIM
+
+## c75de2b4e61a  On screen
+NOW: PokitPlay 9000 FREE
+
+## 896c2b115aee  On screen
+NOW: 1 app from an unknown source
+
+## e2d15895e1bc  On screen
+NOW: PokitPlay
+
+## 66db4d621302  On screen
+NOW: FREE EDITION. 100% LEGAL*
+
+## e4c62e9a81c2  On screen
+NOW: *in some places
+
+# ---- Title ----
+
+## 701bfa329487  On screen
+NOW: START
+
+# ---- The crash ----
+
+## 90ea9801af50  2
+NOW: HARDWARE NOT RESPONDING
+
+## 8ecc169f8734  3
+NOW: DEMO RESTART

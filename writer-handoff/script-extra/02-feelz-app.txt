@@ -1,0 +1,817 @@
+# FEELZ app and feed. The phone installs FEELZ, then the live channels. Bob Baiter’s lines are wrapped by hand to about 27 characters.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/02-feelz-app.txt
+
+# ---- Installing FEELZ ----
+
+## 749e7c0d495f  Screen > 1
+NOW: COUNTY OF LAKE ULYSSES
+REQUIRED UPDATE: FEELZ
+
+## edbcd332c779  Screen > 1 · Label  (ask before changing)
+NOW: HOLD TO INSTALL
+
+## 690f421945b1  Screen > 2
+NOW: Allow FEELZ to see your face?
+
+## 47ad9f106f0d  Screen · 2 · Options > 1 · Label  (ask before changing)
+NOW: ALLOW
+
+## f51f94c2e686  Screen · 2 · Options > 2 · Label  (ask before changing)
+NOW: DON'T ALLOW
+
+## d865abe17e50  Screen · 2 · Options > 2 · Reply
+NOW: FEELZ works best with everything.
+
+## 500f6e38e357  Screen > 3
+NOW: Allow FEELZ to hear what you say?
+
+## 38305c182115  Screen · 3 · Options > 1 · Label  (ask before changing)
+NOW: ALLOW
+
+## ddb735ebac58  Screen · 3 · Options > 2 · Label  (ask before changing)
+NOW: DON'T ALLOW
+
+## c22c66ab01c9  Screen · 3 · Options > 2 · Reply
+NOW: FEELZ works best with everything.
+
+## 3a76be5ff14c  Screen > 4
+NOW: Allow FEELZ to know when you're lying?
+
+## c5e0b4c5d939  Screen · 4 · Options > 1 · Label  (ask before changing)
+NOW: ALLOW
+
+## cb9414952055  Screen · 4 · Options > 2 · Label  (ask before changing)
+NOW: ALLOW
+
+## 18dfee48bdba  Screen > 5
+NOW: Pick a username.
+
+## 4cebaab9ee3e  Screen · 5 · Options > 1 · Label  (ask before changing)
+NOW: lakeboy_88
+
+## ced2f0a76b1f  Screen · 5 · Options > 2 · Label  (ask before changing)
+NOW: DampButFine
+
+## 654fda9b3a3b  Screen · 5 · Options > 3 · Label  (ask before changing)
+NOW: STILL_RINGING
+
+## 97f30a455439  Screen > 6
+NOW: {color:Anger}F{/color}{color:Happy}E{/color}{color:Trust}E{/color}{color:Sadness}L{/color}{color:Anxiety}Z{/color}
+
+## 42652ae79115  Screen > 7
+NOW: FEELZ is going live.{pause:400}
+A message from your councilman.
+
+# ---- Bob Baiter’s ad ----
+
+## 4351ba2e5390  Screen > BOB BAITER · 1
+NOW: "Ladies and Gentlemen!
+I'm Lake Ulysses
+councilman Bob Baiter!"
+
+## 406fd483064a  Screen > BOB BAITER · 2
+NOW: "It's my pleasure to announce
+after nearly a decade,"
+
+## 07a9a6fa2524  Screen > BOB BAITER · 3
+NOW: "boating and fishing
+are once again permitted
+throughout our beautiful
+three-thousand acre jewel!"
+
+## bf01a34957d4  Screen > BOB BAITER · 4
+NOW: "City council has been carefully
+monitoring toxicity levels."
+
+## 1a0ad2768a70  Screen > BOB BAITER · 5
+NOW: "With recent rains
+and cooler temperatures
+we are pleased to report that"
+
+## 0c120372fd64  Screen > BOB BAITER · 6
+NOW: "state regional water boards
+have deemed Lake Ulysses
+as {slow}acceptable.{/slow}"
+
+## 2f1a8a7cf17f  Screen > BOB BAITER · 7
+NOW: "You know what that means!
+Your family and friends are"
+
+## f5ae29df01a3  Screen > BOB BAITER · 8
+NOW: "legally allowed to return
+to our blue pride and joy!"
+
+## a14935ac1607  Screen > BOB BAITER · 9
+NOW: "Families are advised
+not to drink the water,"
+
+## c1b3ceaa6bba  Screen > BOB BAITER · 10
+NOW: "or allow your pets
+to enter the lake."
+
+## ad6e9239f409  Screen > BOB BAITER · 11
+NOW: "Pregnant women are cautioned
+to keep their skin covered
+at all times."
+
+## 813d0c542488  Screen > BOB BAITER · 12
+NOW: "And {slow}most importantly{/slow} —"
+
+## 39704f6c85a9  Screen > BOB BAITER · 13
+NOW: "give your catch of the day
+a good scrubbin' with
+some fresh bottled water!"
+
+## a76852941e73  Screen > BOB BAITER · 14
+NOW: "{slow}NOW AVAILABLE
+AT MY SHOP!{/slow}"
+
+## c477e8c9e383  Screen > BOB BAITER · 15
+NOW: "From live bait
+to the latest fishing gear!"
+
+## caadace73958  Screen > BOB BAITER · 16
+NOW: "We've got you covered!"
+
+## bf09d2b172d7  Screen > BOB BAITER · 17
+NOW: "And thanks to your city council, every family in Lake Ulysses now carries our lake right in their pocket!"
+
+## 25de703aa35a  Screen > BOB BAITER · 18
+NOW: "That's the official water reading, live in your FEELZ app. The county sensors keep an eye on it, so you don't have to worry."
+
+## aa6fc7ae8e85  Screen > BOB BAITER · 19
+NOW: "We're lookin' out for you."
+
+## a7da760be01e  Screen > BOB BAITER · 20
+NOW: "See those little fellas? Those are {slow}our{/slow} fish. The good Lord gave us this lake, and the county gave us the numbers to prove we're takin' care of it."
+
+## 32e13d13ae90  Screen > BOB BAITER · 21
+NOW: "Low number, clear water, happy fish. Number climbs, water clouds up, fish get to lookin' poorly. Simple as Sunday school."
+
+## 3c6c42af4b08  Screen > BOB BAITER · 22
+NOW: "Clean water comes from clean living, folks. Every little thing a person keeps to themselves ends up in that water somehow."
+
+## afb7d319193f  Screen > BOB BAITER · 23
+NOW: "A fib here, a fib there? That water remembers. Every one of 'em muddies it a little more."
+
+## 398e37c8aac1  Screen > BOB BAITER · 24
+NOW: "But an honest word? Clears it right back up. Little by little. That's how the Lord does His washin'."
+
+## 91c436acea52  Screen > BOB BAITER · 25
+NOW: "Now, we don't judge here.{pause:600}
+We just {slow}measure.{/slow}"
+
+## b0a1f4f2b7ac  Screen > BOB BAITER · 26
+NOW: "And come the end of the season, we all go down to the water together. Pastor Gabriel will see what you've been bringin' in."
+
+## 6bbf64754da3  Screen > BOB BAITER · 27
+NOW: "So keep 'em swimmin'! And if it ever goes a little green on ya — water filters, {slow}NOW AVAILABLE AT MY SHOP!{/slow}"
+
+## 328cda579921  Screen > BOB BAITER · 28
+NOW: "Whether you're local
+or just passin' by —"
+
+## 59ab50570c8a  Screen > BOB BAITER · 29
+NOW: "{slow}Welcome back,
+Lake Ulysses!{/slow}"
+
+## 158b423a2cc3  Screen > BOB BAITER · 30
+NOW: "Now let's go enjoy
+our watery playground!"
+
+# ---- The feed ----
+
+## 0d6c07fcd89d  Bob comments > TROUT_DAD · 0 · 1
+NOW: first
+
+## 298a578fb264  Bob comments > FEELZ · 0 · 2
+NOW: @{handle} joined
+
+## 8e5cdf8f7e23  Bob comments > LAKELADY · 0 · 3
+NOW: is this app mandatory
+
+## b5952bff8f66  Bob comments > DUSTY_RAY · 1
+NOW: bob ur mic is wet
+
+## deb275e6fb7f  Bob comments > LAKELADY · 2 · 1
+NOW: a DECADE??
+
+## ade1ffbf3399  Bob comments > NIGHTCRAWLER · 2 · 2
+NOW: my uncle never stopped fishing it lol
+
+## f8e34973488e  Bob comments > JESSRN · 3
+NOW: monitoring how
+
+## 6a7afb9ee4a2  Bob comments > TROUT_DAD · 4
+NOW: it rained twice
+
+## 85f2da07ae2a  Bob comments > DUSTY_RAY · 5 · 1
+NOW: acceptable
+
+## e6e2b19b5a51  Bob comments > NIGHTCRAWLER · 5 · 2
+NOW: ACCEPTABLE
+
+## 042afbc017ff  Bob comments > JESSRN · 5 · 3
+NOW: thats what they call cafeteria food
+
+## 3039411d57ca  Bob comments > LAKELADY · 6
+NOW: acceptable to WHO
+
+## 03bb1328eeff  Bob comments > TROUT_DAD · 7
+NOW: pride and joy
+
+## 49bdfd23d390  Bob comments > JESSRN · 8
+NOW: so its open but dont drink it
+
+## faad5b1ceba0  Bob comments > DUSTY_RAY · 9 · 1
+NOW: my dog is already in there
+
+## 2c392f898fea  Bob comments > LAKELADY · 9 · 2
+NOW: BOB
+
+## 8b091e8e1a96  Bob comments > JESSRN · 10
+NOW: AT ALL TIMES??
+
+## 7c41442cf29d  Bob comments > NIGHTCRAWLER · 11
+NOW: here it comes
+
+## ffc105cf0ba0  Bob comments > TROUT_DAD · 12
+NOW: scrub a fish with water to clean it from the water
+
+## 0d3471193ce3  Bob comments > DUSTY_RAY · 13 · 1
+NOW: there it is
+
+## 8af51a8b28a6  Bob comments > NIGHTCRAWLER · 13 · 2
+NOW: ad break
+
+## fba813cd6ca9  Bob comments > LAKELADY · 14
+NOW: how much is the water bob
+
+## 8e8d26d3309d  Bob comments > JESSRN · 15
+NOW: lol
+
+## 7ad949ba9952  Bob comments > NIGHTCRAWLER · 16
+NOW: wait why is it on my phone
+
+## d4f4c892adb3  Bob comments > LAKELADY · 17
+NOW: who asked for this
+
+## e00dfb601e93  Bob comments > DUSTY_RAY · 18
+NOW: sure you are
+
+## ca1e04d63b1b  Bob comments > JESSRN · 19 · 1
+NOW: the fish are cute ngl
+
+## f00d2f2ac9fa  Bob comments > TROUT_DAD · 19 · 2
+NOW: my fish already look sick??
+
+## fc7b1e0a4ec9  Bob comments > NIGHTCRAWLER · 20
+NOW: sunday school was not simple
+
+## 4f6f3464139b  Bob comments > LAKELADY · 21
+NOW: what does that mean
+
+## 447531179f31  Bob comments > DUSTY_RAY · 22
+NOW: ok that's kind of messed up
+
+## e1f448265ec8  Bob comments > JESSRN · 23
+NOW: @{handle} you good? ur fish are swimming weird
+
+## bdc704d88f10  Bob comments > TROUT_DAD · 24 · 1
+NOW: we just measure
+
+## 85c5c7123e0f  Bob comments > NIGHTCRAWLER · 24 · 2
+NOW: that's worse bob
+
+## 4d0ae1664c68  Bob comments > LAKELADY · 25 · 1
+NOW: the baptism thing again
+
+## fc81ab16790a  Bob comments > DUSTY_RAY · 25 · 2
+NOW: my grandma still goes every sunday
+
+## be5e46ae8f5a  Bob comments > JESSRN · 26 · 1
+NOW: AT HIS SHOP
+
+## e910eb55ff8a  Bob comments > TROUT_DAD · 26 · 2
+NOW: unsubscribe
+
+## 6125252e4366  Bob comments > NIGHTCRAWLER · 27
+NOW: passin by is right
+
+## 53f8ece28f2e  Bob comments > FEELZ · 28
+NOW: @{handle} has entered the lake
+
+## 38b55d81be8c  Bob comments > LAKELADY · 29
+NOW: LIVE ENDED
+
+## 468ee9338a03  Channels > 1 · Name
+NOW: FEELZ
+
+## 15dc37f5a036  Channels > 1 · Tag
+NOW: AD
+
+## 8142df0a50a4  Channels · 1 > FEELZ · Screen · 1
+NOW: Meet FEELZ. The county's free emotional wellness companion.
+
+## 6e8749c42519  Channels · 1 · Screen · 1 > DUSTY_RAY · Comments · 1
+NOW: free??
+
+## 68b7480eba5a  Channels · 1 · Screen · 1 > JESSRN · Comments · 2
+NOW: it installed itself on my moms phone
+
+## 410a90345fe0  Channels · 1 > FEELZ · Screen · 2
+NOW: Eight feelings. One wheel. Spin it, and find yourself.
+
+## 63614cadda20  Channels · 1 · Screen > NIGHTCRAWLER · 2 · Comments
+NOW: i only have like three
+
+## d1a9dd89b4b3  Channels · 1 > FEELZ · Screen · 3
+NOW: Four little batteries, right up top. FEELZ keeps them charged, so you can keep showing up.
+
+## 56fe8d080bd6  Channels · 1 · Screen · 3 > LAKELADY · Comments · 1
+NOW: mine is at 2 rn
+
+## 521bdc9f72e4  Channels · 1 · Screen · 3 > TROUT_DAD · Comments · 2
+NOW: relatable
+
+## ad22a47ac6f2  Channels · 1 > FEELZ · Screen · 4
+NOW: Talk to a licensed provider in minutes. Real people. Real-ish hours.
+
+## fb06be7df5ef  Channels · 1 · Screen · 4 > JESSRN · Comments · 1
+NOW: my therapist hung up on me mid sentence
+
+## 0e6939a42efa  Channels · 1 · Screen · 4 > DUSTY_RAY · Comments · 2
+NOW: @{handle} same
+
+## 03e9cde1f1c2  Channels · 1 > FEELZ · Screen · 5
+NOW: Your lake, live in your pocket. Clear water. Happy fish.
+
+## f0c5a1697a3b  Channels · 1 · Screen > NIGHTCRAWLER · 5 · Comments
+NOW: why do they keep saying lake
+
+## df41f799c8dc  Channels · 1 > FEELZ · Screen · 6
+NOW: FEELZ never judges. FEELZ just {slow}measures.{/slow}
+
+## 9b8a7a046412  Channels · 1 · Screen · 6 > LAKELADY · Comments · 1
+NOW: thats what bob said
+
+## 76656cde7f5d  Channels · 1 · Screen · 6 > TROUT_DAD · Comments · 2
+NOW: ok that's a little creepy
+
+## 0b136338e330  Channels · 1 > FEELZ · Screen · 7
+NOW: FEELZ. Because how you feel is everyone's business.
+
+## c150eac00837  Channels · 1 · Screen · 7 > JESSRN · Comments · 1
+NOW: wait what
+
+## eee4de78d16f  Channels · 1 · Screen · 7 > DUSTY_RAY · Comments · 2
+NOW: read that again
+
+## fa0a7040b658  Channels · 1 > Screen · 8
+NOW: FEELZ is provided by the County of Lake Ulysses. Your data may be shared with county partners, sponsors, and the Lord.
+
+## 69d763c7d451  Channels · 1 · Screen · 8 > NIGHTCRAWLER · Comments · 1
+NOW: AND THE LORD??
+
+## 12ae5e3d570f  Channels · 1 · Screen · 8 > LAKELADY · Comments · 2
+NOW: lmao
+
+## 29d6e1677a03  Channels > 2 · Name
+NOW: WIDOW'S GRADE
+
+## 2d87e9686446  Channels > 2 · Tag
+NOW: DOC
+
+## b4cfeebcffd3  Channels · 2 > Screen · 1
+NOW: WIDOW'S GRADE.
+Eleven miles of two-lane between the high desert and the lake. Locals just call it the lake road.
+
+## e16930e8c4cd  Channels · 2 · Screen > TROUT_DAD · 1 · Comments
+NOW: my dad wont drive it at night
+
+## 7725bebb174e  Channels · 2 > Screen · 2
+NOW: No guardrail on the cliff side until 2009. The county called it a budget priority.
+
+## 9e191e415ba9  Channels · 2 · Screen · 2 > JESSRN · Comments · 1
+NOW: budget priority lmaooo
+
+## 7cb88dbe780f  Channels · 2 · Screen · 2 > NIGHTCRAWLER · Comments · 2
+NOW: bob voted no on that btw
+
+## ad319226dff5  Channels · 2 > TRUCKER (RET.) · Screen · 3
+NOW: You see lights down there sometimes. Down in the wash. Nobody's car is down there anymore.
+
+## 2fc8c211fc79  Channels · 2 · Screen · 3 > LAKELADY · Comments · 1
+NOW: chills
+
+## 67f9bbd0c140  Channels · 2 · Screen · 3 > DUSTY_RAY · Comments · 2
+NOW: its the reflectors from the old wrecks
+
+## a45112ab228c  Channels · 2 · Screen · 3 > JESSRN · Comments · 3
+NOW: no its not
+
+## 787427275ef6  Channels · 2 > Screen · 4
+NOW: Since 1974, the Grade has taken thirty-one lives. Most of them were young. Most of them were leaving.
+
+## 515b380a322b  Channels · 2 · Screen · 4 > NIGHTCRAWLER · Comments · 1
+NOW: leaving where
+
+## dec3710646c1  Channels · 2 · Screen · 4 > TROUT_DAD · Comments · 2
+NOW: everybody leaves this town eventually
+
+## d8a872b76078  Channels · 2 > Screen · 5
+NOW: Caleb, nineteen. His car was found in the morning, past the third switchback.
+
+## 1823be23cdc8  Channels · 2 · Screen · 5 > JESSRN · Comments · 1
+NOW: i went to school with him
+
+## dd30082f3253  Channels · 2 · Screen · 5 > LAKELADY · Comments · 2
+NOW: his mom still goes to every service
+
+## 29efd177c650  Channels · 2 · Screen · 5 > DUSTY_RAY · Comments · 3
+NOW: rip
+
+## 9c34ac773b27  Channels · 2 > DEPUTY (RET.) · Screen · 6
+NOW: The kids who go off up there, they're never driving toward anything. You learn that.
+
+## 8b17ea045d30  Channels · 2 > Screen · 7
+NOW: Some families put up crosses. The county takes them down every spring. Somebody always puts them back.
+
+## 21d1f06797e5  Channels · 2 · Screen · 7 > TROUT_DAD · Comments · 1
+NOW: my aunt puts one up every year
+
+## 3b59959918c1  Channels · 2 · Screen · 7 > JESSRN · Comments · 2
+NOW: the one with the church ribbon is still there
+
+## facfb3391e1e  Channels · 2 > Screen · 8
+NOW: Next time: the lights in the wash. Who's driving?
+
+## 28218f5bc6f6  Channels · 2 · Screen · 8 > LAKELADY · Comments · 1
+NOW: NEXT TIME??
+
+## cf73ef11b4bf  Channels · 2 · Screen · 8 > DUSTY_RAY · Comments · 2
+NOW: @{handle} you ever seen the lights?
+
+## f20cb6b22da3  Channels > 3 · Name
+NOW: THE LIVING WATER HOUR
+
+## 1a334d9f26f7  Channels > 3 · Tag
+NOW: PUBLIC ACCESS
+
+## 36f067465776  Channels · 3 > PASTOR GABRIEL · Screen · 1
+NOW: Good evening, Lake Ulysses, and welcome to The Living Water Hour! Brought to you by Baiter's Bait & Tackle.
+
+## e2749f704e20  Channels · 3 · Screen · 1 > LAKELADY · Comments · 1
+NOW: the same bob??
+
+## 8f539e2c21f4  Channels · 3 · Screen · 1 > TROUT_DAD · Comments · 2
+NOW: sam has a show now
+
+## 6894e6ab8448  Channels · 3 > PASTOR GABRIEL · Screen · 2
+NOW: Tonight's word is {slow}soak.{/slow} Not rinse. Not splash. Soak.
+
+## e00a10f64868  Channels · 3 · Screen > JESSRN · 2 · Comments
+NOW: why is he whispering
+
+## cc3c22f0dc6e  Channels · 3 > Screen · 3
+NOW: (A sock puppet with button eyes rises over the pulpit. It does not say hello.)
+
+## f96c24b43c49  Channels · 3 · Screen · 3 > NIGHTCRAWLER · Comments · 1
+NOW: BROTHER BUBBLES
+
+## e29b34850685  Channels · 3 · Screen · 3 > DUSTY_RAY · Comments · 2
+NOW: this puppet has seen things
+
+## 49331992fa15  Channels · 3 > PASTOR GABRIEL · Screen · 4
+NOW: Brother Bubbles asks: Pastor, why do we go under the water? Well, Bubbles, because everything that floats is lying.
+
+## 40d5f13549e9  Channels · 3 · Screen · 4 > LAKELADY · Comments · 1
+NOW: WHAT
+
+## cdbab60ab918  Channels · 3 · Screen · 4 > JESSRN · Comments · 2
+NOW: @{handle} explain this
+
+## 45ea9f88e7ee  Channels · 3 > CALLER · Screen · 5
+NOW: Hi Sam, love the show. Is it safe to swim yet?
+
+## 923d92daac0f  Channels · 3 · Screen > TROUT_DAD · 5 · Comments
+NOW: good question
+
+## 5a670665b17e  Channels · 3 > PASTOR GABRIEL · Screen · 6
+NOW: Gabriel, child. And safety is a feeling.
+
+## 21dc5f860324  Channels · 3 · Screen > DUSTY_RAY · 6 · Comments
+NOW: he didnt answer
+
+## ee7f631d264a  Channels · 3 > PASTOR GABRIEL · Screen · 7
+NOW: Baptisms every Sunday at the lake. Everyone's welcome. Everyone. We don't keep a list.{pause:800} The county does.
+
+## 07d448d86501  Channels · 3 · Screen · 7 > NIGHTCRAWLER · Comments · 1
+NOW: my grandma goes every week
+
+## 06edad8d1945  Channels · 3 · Screen · 7 > LAKELADY · Comments · 2
+NOW: he blinked weird
+
+## d52240e190c4  Channels · 3 > Screen · 8
+NOW: (The puppet sways. The organ plays one note, and holds it a little too long.)
+
+## 67d8d786d24a  Channels · 3 · Screen > JESSRN · 8 · Comments
+NOW: turn it off turn it off
+
+## e03598a99a4a  Channels · 3 > PASTOR GABRIEL · Screen · 9
+NOW: Remember, Lake Ulysses: what goes down clean comes up {slow}clean.{/slow} Goodnight.
+
+## 6ad757cb4f42  Channels · 3 · Screen > TROUT_DAD · 9 · Comments
+NOW: comes up how
+
+## a74314ec83e2  Channels > 4 · Name
+NOW: BAR LOT
+
+## d16026e2c916  Channels > 4 · Tag
+NOW: ● LIVE
+
+## 8cdf26f4056a  Channels · 4 > Screen · 1
+NOW: (Phone video. Gravel, six bikes, bass through a wall. Someone's breathing hard behind the camera.)
+
+## fcfc850f885d  Channels · 4 · Screen · 1 > JESSRN · Comments · 1
+NOW: where is this
+
+## a60562c0bef2  Channels · 4 · Screen · 1 > TROUT_DAD · Comments · 2
+NOW: thats the lot by the lake
+
+## 4e6b6a79eb8a  Channels · 4 > SOMEBODY · Screen · 2
+NOW: Yo, it's going down, it's going down.
+
+## 7ccc474b3f19  Channels · 4 · Screen > DUSTY_RAY · 2 · Comments
+NOW: here we go
+
+## 6cfa91755fa3  Channels · 4 > Screen · 3
+NOW: (A big man in a vest steps out the door. A patch on the back. He doesn't hurry.)
+
+## 2bac632bfb42  Channels · 4 · Screen · 3 > LAKELADY · Comments · 1
+NOW: thats rick
+
+## 81461ca122e3  Channels · 4 · Screen · 3 > NIGHTCRAWLER · Comments · 2
+NOW: dont film rick
+
+## 24a8520cd460  Channels · 4 > STRANGER · Screen · 4
+NOW: I didn't say nothing, man, I was just looking!
+
+## dd01aae61f4c  Channels · 4 · Screen > JESSRN · 4 · Comments
+NOW: wrong answer
+
+## 24bfdd713799  Channels · 4 > RICK · Screen · 5
+NOW: Then look somewhere else.
+
+## 34cef8870a04  Channels · 4 · Screen > DUSTY_RAY · 5 · Comments
+NOW: @{handle} you seeing this
+
+## 4277ed7d4a41  Channels · 4 > Screen · 6
+NOW: (The camera jerks. Somebody yells. When it finds them again, the stranger is on the gravel holding his jaw.)
+
+## e25afdbc5157  Channels · 4 · Screen · 6 > LAKELADY · Comments · 1
+NOW: call someone
+
+## 6940d189fc0f  Channels · 4 · Screen · 6 > TROUT_DAD · Comments · 2
+NOW: nobody's calling anyone
+
+## 1e233ed5c934  Channels · 4 > Screen · 7
+NOW: (Rick picks a patch up off the ground, brushes the gravel off, and puts it back on. He looks right at the camera.)
+
+## e8f773579ebf  Channels · 4 · Screen · 7 > NIGHTCRAWLER · Comments · 1
+NOW: he sees you
+
+## 85707510394a  Channels · 4 · Screen · 7 > JESSRN · Comments · 2
+NOW: STOP FILMING
+
+## e102e0c0bd61  Channels · 4 > RICK · Screen · 8
+NOW: You want to post that? Go ahead. Everybody already knows.
+
+## 7cdea18a0788  Channels · 4 · Screen > DUSTY_RAY · 8 · Comments
+NOW: deleted
+
+## 1e8e49e98f77  Channels · 4 > Screen · 9
+NOW: (The video cuts out.)
+
+## 127b46275142  Channels · 4 · Screen > LAKELADY · 9 · Comments
+NOW: it's still up on mine
+
+## af7cf289f192  Channels > 5 · Name
+NOW: WALL WORK
+
+## 833e2a9a5ce9  Channels > 5 · Tag
+NOW: ● LIVE
+
+## 622000d16a68  Channels · 5 > Screen · 1
+NOW: (A phone propped on a paint can. A brick wall, half primed. A woman in a sequined top, her back to the camera.)
+
+## 93256f0853fa  Channels · 5 · Screen · 1 > JESSRN · Comments · 1
+NOW: shes back
+
+## 71caffa4cd8f  Channels · 5 · Screen · 1 > LAKELADY · Comments · 2
+NOW: the wall girl!!
+
+## 5ab036c8f8bf  Channels · 5 > RWANDA · Screen · 2
+NOW: Okay. Chat. If anybody from the city is watching, this is a community beautification project.
+
+## 4054c075d309  Channels · 5 · Screen > DUSTY_RAY · 2 · Comments
+NOW: it is now
+
+## 4ad86690ef1b  Channels · 5 > RWANDA · Screen · 3
+NOW: If you're not from the city, it's a wall. And I'm painting it.
+
+## ffa7b6c94159  Channels · 5 · Screen > TROUT_DAD · 3 · Comments
+NOW: paint the lake
+
+## 695605d23d4a  Channels · 5 > RWANDA · Screen · 4
+NOW: No, I'm not painting the lake. Everybody wants the lake.
+
+## d89479a4c027  Channels · 5 · Screen · 4 > NIGHTCRAWLER · Comments · 1
+NOW: paint bob
+
+## f11ae35a8277  Channels · 5 · Screen · 4 > JESSRN · Comments · 2
+NOW: @{handle} tell her to paint bob
+
+## 4acb89730782  Channels · 5 > Screen · 5
+NOW: (She works a long time without talking. A face starts coming up out of the brick. Not smiling.)
+
+## 00fe5534cf93  Channels · 5 · Screen · 5 > LAKELADY · Comments · 1
+NOW: whoa
+
+## ed35fcb52e09  Channels · 5 · Screen · 5 > DUSTY_RAY · Comments · 2
+NOW: why isnt she smiling
+
+## b7296a7e8a1a  Channels · 5 > RWANDA · Screen · 6
+NOW: She doesn't have to smile. That's kind of the point.
+
+## 33afeb93a8f9  Channels · 5 · Screen · 6 > JESSRN · Comments · 1
+NOW: valid
+
+## eca60b462b0f  Channels · 5 · Screen · 6 > TROUT_DAD · Comments · 2
+NOW: she looks tired
+
+## 6b901156a99e  Channels · 5 > RWANDA · Screen · 7
+NOW: Real talk. Primer's forty a can. If you like it, the link's in my bio. If you don't, keep scrolling. It's fine.
+
+## cf1d00f15a8d  Channels · 5 · Screen · 7 > NIGHTCRAWLER · Comments · 1
+NOW: sent 5
+
+## f78f264454a1  Channels · 5 · Screen · 7 > LAKELADY · Comments · 2
+NOW: it's not fine is it
+
+## 51f42b1f9c62  Channels · 5 > Screen · 8
+NOW: (Headlights sweep the alley. She grabs the phone. The stream ends on brick.)
+
+## 3aae0d1e431c  Channels · 5 · Screen · 8 > DUSTY_RAY · Comments · 1
+NOW: COPS??
+
+## 2745e36d1153  Channels · 5 · Screen · 8 > JESSRN · Comments · 2
+NOW: she'll be back
+
+## 9cf816eb30da  Channels > 6 · Name
+NOW: SAMUN FIXES ANYTHING
+
+## ea519a08f6a0  Channels > 6 · Tag
+NOW: ● LIVE
+
+## ccb28dddb7db  Channels · 6 > SAMUN · Screen · 1
+NOW: Wassup wassup! Samun Fixes Anything, episode... uh. Episode.
+
+## c02babcfaeb0  Channels · 6 · Screen · 1 > TROUT_DAD · Comments · 1
+NOW: episode
+
+## 419d60ef8908  Channels · 6 · Screen · 1 > LAKELADY · Comments · 2
+NOW: is he ok
+
+## dfe0092b952b  Channels · 6 > Screen · 2
+NOW: (He's wearing at least three shirts. A hoodie over those. Two pairs of pants, maybe. It's August.)
+
+## 82e8aec097b2  Channels · 6 · Screen · 2 > JESSRN · Comments · 1
+NOW: how many shirts is that
+
+## 746e73b27400  Channels · 6 · Screen · 2 > DUSTY_RAY · Comments · 2
+NOW: bro its 100 degrees
+
+## 8b61aa050c5b  Channels · 6 > SAMUN · Screen · 3
+NOW: Today we're fixing this radio. Customer says it only plays one station.
+
+## b69388c57664  Channels · 6 · Screen > NIGHTCRAWLER · 3 · Comments
+NOW: the radio from the garage??
+
+## cd5a216da574  Channels · 6 > Screen · 4
+NOW: (He opens the back of the radio. He looks at the inside for a long time.)
+
+## 81f0871f6f62  Channels · 6 · Screen · 4 > LAKELADY · Comments · 1
+NOW: samun
+
+## 86d8dc42fede  Channels · 6 · Screen · 4 > TROUT_DAD · Comments · 2
+NOW: SAMUN
+
+## 0337387ff05d  Channels · 6 > SAMUN · Screen · 5
+NOW: Sorry. Sorry. I was listening. It's actually a good station.
+
+## 505e5a2809ca  Channels · 6 · Screen > DUSTY_RAY · 5 · Comments
+NOW: it's static bro
+
+## 8f3938dd36aa  Channels · 6 > SAMUN · Screen · 6
+NOW: Okay, you know what, the radio's fine. Let's fix the calendar.
+
+## e6ca32adde81  Channels · 6 · Screen · 6 > JESSRN · Comments · 1
+NOW: bro what year is it
+
+## 142dd884c5c1  Channels · 6 · Screen · 6 > NIGHTCRAWLER · Comments · 2
+NOW: the calendar is two years behind
+
+## 7efeb68064f8  Channels · 6 > SAMUN · Screen · 7
+NOW: Some stuff you don't fix. You just keep it running.
+
+## f93e071708ad  Channels · 6 · Screen · 7 > LAKELADY · Comments · 1
+NOW: deep
+
+## 52dc8a74688c  Channels · 6 · Screen · 7 > TROUT_DAD · Comments · 2
+NOW: @{handle} is he talking about the radio
+
+## 643ef7616016  Channels · 6 > Screen · 8
+NOW: (He tugs at the collar of the top shirt. There's another collar under it. And another. He laughs at something off camera. Nobody else is there.)
+
+## 7a37696b5563  Channels · 6 · Screen · 8 > DUSTY_RAY · Comments · 1
+NOW: who's he laughing at
+
+## 891e396a6b3e  Channels · 6 · Screen · 8 > JESSRN · Comments · 2
+NOW: i'm worried
+
+## 8d8f97e09be8  Channels · 6 > SAMUN · Screen · 9
+NOW: Like and subscribe! Or don't. Either way I'll be here. I'm always here.
+
+## 67f59b5e4b2d  Channels · 6 · Screen · 9 > NIGHTCRAWLER · Comments · 1
+NOW: always here
+
+## 7f99f5057937  Channels · 6 · Screen · 9 > LAKELADY · Comments · 2
+NOW: he's been live 9 hours
+
+# ---- FEELZ checks in ----
+
+## ac5cb5b3760f  Screen > 1
+NOW: Welcome to FEELZ.{pause:400}
+Before your first session, a quick check-in.
+
+## 9a7ecee5eda8  Screen > 2
+NOW: Over the last 2 weeks, how often has the water seemed higher than it should be?
+
+## 23c181783107  Screen · 2 · Options > 1 · Label  (ask before changing)
+NOW: Not at all
+
+## e90343e624a4  Screen · 2 · Options > 1 · Reply
+NOW: Noted. Water level: normal.
+
+## 72e2a71c8f3a  Screen · 2 · Options > 2 · Label  (ask before changing)
+NOW: Several days
+
+## 39f25982a9bb  Screen · 2 · Options > 2 · Reply
+NOW: Noted. Water level: normal.
+
+## 1dda27f94024  Screen · 2 · Options > 3 · Label  (ask before changing)
+NOW: More than half the days
+
+## aa83ac36bde9  Screen · 2 · Options > 3 · Reply
+NOW: Noted. You will notice what people hide. Calm will be harder to read.
+
+## 7f13bf00deea  Screen · 2 · Options > 4 · Label  (ask before changing)
+NOW: Nearly every day
+
+## d47779964269  Screen · 2 · Options > 4 · Reply
+NOW: Noted. You will notice what people hide. Calm will be harder to read.
+
+## 5b2e2be03c19  Screen > 3
+NOW: Over the last 2 weeks, how often have you told someone you were fine?
+
+## 60457e1ab125  Screen · 3 · Options > 1 · Label  (ask before changing)
+NOW: Not at all
+
+## deb046675229  Screen · 3 · Options > 1 · Reply
+NOW: Noted. Open books get better reception. The battery drains faster.
+
+## 6aa1daebbd52  Screen · 3 · Options > 2 · Label  (ask before changing)
+NOW: Several days
+
+## e61dad27a988  Screen · 3 · Options > 2 · Reply
+NOW: Noted. Baseline set.
+
+## e3b648c2a09b  Screen · 3 · Options > 3 · Label  (ask before changing)
+NOW: More than half the days
+
+## 513c80361a73  Screen · 3 · Options > 3 · Reply
+NOW: Noted. Holding it in saves battery. Reception may vary.
+
+## 342059ad0007  Screen · 3 · Options > 4 · Label  (ask before changing)
+NOW: Nearly every day
+
+## 249cbe6207c2  Screen · 3 · Options > 4 · Reply
+NOW: Noted. 'Fine' saves battery. Reception may vary. You're practiced: small lies come easy.
+
+## beb587757e42  Screen > 4
+NOW: Thank you.{pause:400}
+Part 2 of 2: a short evaluation.
+Three questions. No wrong answers.

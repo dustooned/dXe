@@ -109,4 +109,22 @@ different plots.
 
 ---
 
+## Chapter 2: Flamingo Express (beta)
+
+A small girl in a raincoat lives in a flooded house. Her daddy went out and
+said he'd be back by lunch. He didn't say which lunch. It plays like an old
+handheld game: walk around, look at things, fix things, and when somebody has
+something to say, the FEELZ conversation from Chapter 1 opens on her father's
+old phone.
+
+- So far: the house, the front yard, one conversation with a fish.
+- The door is locked. Fixing the radio drops the key, and the rabbit stops her
+  at the door to pack three toys first.
+- Her feelings are toy animals (GOOD DOG, SAD WHALE). Whoever she talks to
+  comes along as a new one.
+- **All of its words are placeholder.** Everyone talks like a small child and
+  notices serious things. Short words, plain facts, no lesson at the end.
+
+---
+
 Next: **2-THE-CAST.md**

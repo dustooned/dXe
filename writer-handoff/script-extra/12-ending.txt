@@ -1,0 +1,594 @@
+# Pastor Gabriel and the endings. The baptism, the four endings, and the feed the next morning.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/12-ending.txt
+
+# ---- The baptism ----
+
+## 1b8bccfc9455  Altar > 1
+NOW: A man in shirtsleeves is standing waist-deep in Lake Ulysses, arms open, like he's been waiting there all chapter. Somebody up the bank calls, "Morning, Sam!" He doesn't turn around. "Gabriel," he says, to you, like you'd asked. "Come on down to the water, child. Everybody's welcome."
+
+## 50a1f39bc776  Altar > 2 · 1
+NOW: "Clear water today." He looks down at it. "Clear water always makes me a little nervous."
+
+## 29e11782b2db  Altar > 2 · 2
+NOW: "Water's a little cloudy. Nothing a good soak won't fix."
+
+## bf256e120c6b  Altar > 2 · 3
+NOW: "Don't mind the color. The Lord's worked with worse." A pause. "So have I."
+
+## ae767c8357c1  Altar > 2 · 4
+NOW: "Smell that? That's everything this town wouldn't say out loud. We'll stand in it together."
+
+## a62391dae9ae  Altar > 3 · 1
+NOW: "You told that phone the water looked fine." You never told him that. "It always does, right before it isn't."
+
+## 712e89a53e96  Altar > 3 · 2
+NOW: "Some days you notice the water. Some days you don't." You never told him that. "The water notices every day."
+
+## 2c74d6d403ca  Altar > 3 · 3
+NOW: "You've been watching the water rise." You never told him that. "Good. Somebody ought to."
+
+## ec5165b07b96  Altar > 4 · 1
+NOW: "And you never once told anybody you were fine." He smiles. "I believe you. Out loud, I believe you."
+
+## 279134e40116  Altar > 4 · 2
+NOW: "Never once told anybody you were fine. That's rare." He smiles. "I'll be watching for it."
+
+## 28244fd0336e  Altar > 4 · 3
+NOW: "'Fine,' most days. Honest about the lying. That's a start." He smiles. "Starts are cheap."
+
+## 9181dd563d3a  Altar > 4 · 4
+NOW: "'Fine,' a few days. The Lord counts days." He smiles. "So do I."
+
+## 30ecb9c64ea4  Altar > 5 · 1
+NOW: "Now. What are you bringing down to the water?" He waits. You have nothing. "Nothing? Everybody's got something." He waits longer. "That's all right. Even the clean ones go under."
+
+## 0aca44997d3d  Altar > 5 · 2
+NOW: "Now. Let's hear what you're bringing down to the water."
+
+## ee630f64b078  Card prompt > 1
+NOW: "Start wherever it's heaviest."
+
+## 30cbe628791b  Card prompt > 2
+NOW: "Go on. There's more. There's always more."
+
+## 89d741e98aca  Card prompt > 3
+NOW: "Last one. Take your time. I've got all of it."
+
+## 48e9c02c18ce  Confess > 1
+NOW: "Praise." He nods, slow. "Now say it louder."
+
+## ccf9fbee8465  Confess > 2
+NOW: "Louder. The back pews can't hear you." He leans in. "...Is that all of it?"
+
+## f3f1408e9d7d  Confess > 3
+NOW: "There it is." He writes something on his palm with one finger. "God don't keep a ledger, child. I do. For Him."
+
+## 7075084e7f18  Double down > 1
+NOW: "Mm." Not angry. Patient. "The water's patient too. It'll get it out of you."
+
+## faf87c70d73f  Double down > 2
+NOW: "That's all right. I've baptized liars." He looks up the bank at the town. "Most of this congregation."
+
+## 29195658e279  Double down > 3
+NOW: He doesn't argue. "Everybody's welcome, child." His hand finds your shoulder. "Everybody's watched."
+
+## 7a16e2dc038b  Gate > 1
+NOW: Two shapes come down the bank on either side of you, low and patient, like dogs that already know the way.
+
+## acf27fa8e7e6  Gate > IT · 2 · 1
+NOW: We'll walk you down. It's shallow here. Mostly.
+
+## ef0550450992  Gate > IT · 2 · 2
+NOW: We'll walk you down. Mind the bottom. It's softer than it used to be.
+
+## 1703e7548d40  Gate > SO · 3 · 1
+NOW: We're only making sure you get there. Nobody's pushing.
+
+## c00fe1d4ed8e  Gate > SO · 3 · 2
+NOW: We're only making sure you get there. What happens after is the water's business.
+
+## 9704ffac6083  Baptism > 1
+NOW: His hand settles on the back of your neck. Warm. Heavy. "Folks around here still call me Sam. Old habit. God gave me my chosen name. Gabriel."
+
+## 9e8a09aad1bd  Baptism > 2
+NOW: "Sam's short for the one my mother gave me." He leans close, like it's a secret between you. "Samael." The hand presses. "Hold your breath, child."
+
+## c05665773894  Baptism > 3 · 1
+NOW: The water is clear enough to see the sky through. He holds you under a second longer than he needs to.
+
+## 4ef75b769a45  Baptism > 3 · 2
+NOW: Cloudy. Cold. You can see his hand, and not much past it.
+
+## d3ed03befc53  Baptism > 3 · 3
+NOW: Green, and warm, and thick. He holds you under a while.
+
+## 8d0c03bc9b09  Baptism > 3 · 4
+NOW: You can't see anything. You can taste it. He holds you under until you stop counting.
+
+## b63efa050dd9  Baptism > 4 · 1
+NOW: "Buried with Him," he says, lifting you. "Raised new." He looks at the clear water around you both. He looks almost disappointed.
+
+## 66d59f8c859b  Baptism > 4 · 2
+NOW: "Buried with Him," he says, lifting you. "Raised new." He smiles like he meant every word of it. He probably did.
+
+# ---- On the bank ----
+
+## 4790c5573a05  On screen
+NOW: PASTOR GABRIEL
+
+## 2c21c7e2c204  On screen
+NOW: (tap to continue)
+
+## f17bf531270c  On screen
+NOW: PASTOR GABRIEL
+
+## 593b023ceb04  2 > 1
+NOW: DOUBLE DOWN
+
+## 1c06e94ef7fa  Gate > RICK
+NOW: [Up on the bank, Rick, arms folded, not coming any closer.] "I told you. Don't let him."
+
+# ---- The four endings ----
+
+## 63d815a62041  Clean cut > Title
+NOW: CLEAN CUT
+
+## 3a8b961191d5  Clean cut > 1
+NOW: The lake is closed again.
+
+## ebc79d3813d3  Clean cut > 2
+NOW: Downtown is half-boarded, but the water is finally clearing.
+
+## db473b9d27ff  Clean cut > 3
+NOW: You told the truth and paid in full.
+
+## 506d3faf3d3f  Clean cut > 4
+NOW: Nobody thanked you for it.
+
+## 2b17ace1eb6b  Clean cut > 5
+NOW: That's usually how it goes.
+
+## 391688185b62  Clean cut > Quote
+NOW: And ye shall know the truth, and the truth shall make you free.
+
+## 1dd492fa9120  Clean cut > Quote by
+NOW: John 8:32
+
+## 8265ce0b9f26  Functional mask > Title
+NOW: FUNCTIONAL MASK
+
+## 319f49aef007  Functional mask > 1
+NOW: The lake reopens under enhanced monitoring.
+
+## c564d7093523  Functional mask > 2
+NOW: Frothy PR videos. Carefully worded advisories.
+
+## 57b4edec7f09  Functional mask > 3
+NOW: A few dead fish, if you know where to look.
+
+## 747c5ad48a71  Functional mask > 4
+NOW: People still ski. Still post selfies.
+
+## 77f2edfdb2a4  Functional mask > 5
+NOW: Reality and branding hold an uneasy truce.
+
+## 5d1bef9655de  Functional mask > Quote
+NOW: No man ever steps in the same river twice.
+
+## 84d8daa97ec7  Functional mask > Quote by
+NOW: Heraclitus
+
+## 3db9118d1fee  Collapse > Title
+NOW: COLLAPSE
+
+## c01926dbe4db  Collapse > 1
+NOW: The sirens go off at dusk and don't stop.
+
+## 2bb82746e3f0  Collapse > 2
+NOW: Dead fish wash up faster than anyone can count them.
+
+## 49a58ae7d974  Collapse > 3
+NOW: Someone's lie meets someone else's lie at the shoreline, and neither one holds.
+
+## 85d6076b8b22  Collapse > 4
+NOW: Lake Ulysses doesn't reopen. It doesn't stay closed either.
+
+## d38d398f5ed4  Collapse > 5
+NOW: Nobody's in charge of what happens next.
+
+## 898769e38833  Collapse > Quote
+NOW: All the rivers run into the sea; yet the sea is not full.
+
+## 11e8f158f4f9  Collapse > Quote by
+NOW: Ecclesiastes 1:7
+
+## d06c01ac1cea  Living lie > Title
+NOW: LIVING LIE
+
+## 8f7472ad03dd  Living lie > 1
+NOW: The lake reopens under enhanced monitoring.
+
+## a80650fbc57b  Living lie > 2
+NOW: Influencers pose near green water.
+
+## 15c58fc01119  Living lie > 3
+NOW: Dead fish are edited out of the photos.
+
+## 5533a08de63a  Living lie > 4
+NOW: The app has a 4.8 rating.
+
+## a161fa71f3a5  Living lie > 5
+NOW: Your personal life is stable. Your integrity bar is dust.
+
+## c4ebec434260  Living lie > 6
+NOW: The lake looks beautiful today.
+
+## 42c30d5688d6  Living lie > Quote
+NOW: Falsehood flies, and the Truth comes limping after it.
+
+## 797588510e11  Living lie > Quote by
+NOW: Jonathan Swift, 1710
+
+## 209995ff5f0c  Epilogues > Integrity · High
+NOW: You kept your word, even when it cost you.
+
+## 99d06e33d945  Epilogues > Integrity · Low
+NOW: Integrity never came back all the way.
+
+## 409d4ff5c5d3  Epilogues > Trust · High
+NOW: People let you in. Hold that carefully.
+
+## e315a6f88e52  Epilogues > Trust · Low
+NOW: Trust didn't survive the trip.
+
+## 44a6daf50609  Epilogues > Stability · High
+NOW: You held steady when it would've been easier to fold.
+
+## 1422e6b30177  Epilogues > Stability · Low
+NOW: Nothing about you sat still after that.
+
+## c71ce4f9fe3d  Epilogues > Lucidity · High
+NOW: You saw it clearly, the whole time. That's its own kind of debt.
+
+## 04fe4200e233  Epilogues > Lucidity · Low
+NOW: Somewhere along the way, you stopped seeing it clearly. That was the point.
+
+# ---- The next morning ----
+
+## 4f94b5f1eca2  Channels · 1 · Variants · 1 > BOB BAITER · Screen · 1
+NOW: Folks, the numbers are in. Clearest water this county's seen in years!
+
+## febe11514034  Channels · 1 · Variants · 1 · Screen · 1 > LAKELADY · Comments · 1
+NOW: who did this
+
+## 22d9051b7f84  Channels · 1 · Variants · 1 · Screen · 1 > JESSRN · Comments · 2
+NOW: @{handle} was this you
+
+## cc51ae4a0607  Channels · 1 · Variants · 1 > BOB BAITER · Screen · 2
+NOW: Which is why water filters are now fifty percent off. At my shop.
+
+## b405c3cdc14e  Channels · 1 · Variants · 1 · Screen > TROUT_DAD · 2 · Comments
+NOW: of course
+
+## 318b5d36283c  Channels · 1 · Variants > BOB BAITER · 2 · Screen
+NOW: Water's holding steady, folks! {slow}Acceptable,{/slow} as they say.
+
+## 4abc09c54a47  Channels · 1 · Variants · 2 · Screen > DUSTY_RAY · Comments · 1
+NOW: still acceptable
+
+## 3daac95822a5  Channels · 1 · Variants · 2 · Screen > NIGHTCRAWLER · Comments · 2
+NOW: acceptable forever
+
+## 034a6cd984fb  Channels · 1 · Variants · 3 > BOB BAITER · Screen · 1
+NOW: Now, there's been some talk about the color.
+
+## 1f049362ab18  Channels · 1 · Variants · 3 · Screen > JESSRN · 1 · Comments
+NOW: the fish are upside down bob
+
+## e12e8aecb77f  Channels · 1 · Variants · 3 > BOB BAITER · Screen · 2
+NOW: The county sensors are... being serviced.
+
+## b5fea29fb799  Channels · 1 · Variants · 3 · Screen · 2 > LAKELADY · Comments · 1
+NOW: serviced
+
+## 99df8406d908  Channels · 1 · Variants · 3 · Screen · 2 > TROUT_DAD · Comments · 2
+NOW: @{handle} you seeing this
+
+## 3b0a32f01909  Channels · 2 · Variants · 1 > FEELZ · Screen · 1
+NOW: Meet @{handle}. This week, @{handle} told zero lies. FEELZ was there for all of it.
+
+## 4fcf47384a4f  Channels · 2 · Variants · 1 · Screen > DUSTY_RAY · 1 · Comments
+NOW: zero?? teach me
+
+## d14645de6857  Channels · 2 · Variants · 1 > FEELZ · Screen · 2
+NOW: FEELZ. We remember, so you don't have to.
+
+## 66709ce746e2  Channels · 2 · Variants · 1 · Screen > JESSRN · 2 · Comments
+NOW: wait what
+
+## 4ae17e637e72  Channels · 2 · Variants · 2 > FEELZ · Screen · 1
+NOW: Meet @{handle}. This week, @{handle} told {lies} lies. FEELZ was there for every one.
+
+## befc1bd8297e  Channels · 2 · Variants · 2 · Screen · 1 > NIGHTCRAWLER · Comments · 1
+NOW: thats a lot of lies
+
+## 11a98fedd551  Channels · 2 · Variants · 2 · Screen · 1 > LAKELADY · Comments · 2
+NOW: everybody lies tho
+
+## b5694fc22e39  Channels · 2 · Variants · 2 > FEELZ · Screen · 2
+NOW: FEELZ. We remember, so you don't have to.
+
+## 89f136712acf  Channels · 2 · Variants · 2 · Screen > JESSRN · 2 · Comments
+NOW: wait what
+
+## 26afd977c168  Channels · 3 · Variants · 1 > Screen · 1
+NOW: WIDOW'S GRADE, PART TWO.
+This week, a mother came to the county meeting. She asked for a guardrail at the third switchback.
+
+## 6c07a998d266  Channels · 3 · Variants · 1 · Screen · 1 > LAKELADY · Comments · 1
+NOW: that's Deborah
+
+## b4f8ca446269  Channels · 3 · Variants · 1 · Screen · 1 > TROUT_DAD · Comments · 2
+NOW: she never talks at meetings
+
+## 99101dbf1511  Channels · 3 · Variants · 1 > Screen · 2
+NOW: She didn't say why it mattered. She didn't have to.
+
+## 4a874f5cd653  Channels · 3 · Variants · 1 · Screen > JESSRN · 2 · Comments
+NOW: good for her
+
+## 3c36144934fb  Channels · 3 · Variants > 2 · Screen
+NOW: WIDOW'S GRADE, PART TWO.
+We reached out to the families. Most said no. One sent us a scripture.
+
+## 311c61bf563d  Channels · 3 · Variants · 2 > DUSTY_RAY · Screen · Comments
+NOW: typical
+
+## bc6cf15752c9  Channels · 4 · Variants > PASTOR GABRIEL · 1 · Screen
+NOW: Brother Bubbles has a question. Pastor, why did our newest member come up {slow}talking?{/slow}
+
+## e60a578d36e4  Channels · 4 · Variants · 1 > NIGHTCRAWLER · Screen · Comments
+NOW: @{handle} what did you say down there
+
+## d71158e2b321  Channels · 4 · Variants > PASTOR GABRIEL · 2 · Screen
+NOW: Our newest member came up clean. Quiet as a stone. That's how we like 'em.
+
+## 5ed52a9e57ce  Channels · 4 · Variants · 2 > LAKELADY · Screen · Comments
+NOW: that's worse
+
+## a71be472a47d  Channels · 5 · Variants · 1 > Screen · 1
+NOW: (Same lot. Same bikes. Rick is sitting on the curb, his vest over the bike seat, not on him. Someone calls his name. He doesn't get up.)
+
+## 2821956d6e01  Channels · 5 · Variants · 1 · Screen > JESSRN · 1 · Comments
+NOW: is rick ok
+
+## 286d0cfdbd7f  Channels · 5 · Variants · 1 > RICK · Screen · 2
+NOW: Nah. Not tonight.
+
+## e14f88958cd9  Channels · 5 · Variants · 1 · Screen > DUSTY_RAY · 2 · Comments
+NOW: he looks... fine?
+
+## 299843201ac3  Channels · 5 · Variants > 2 · Screen
+NOW: (Same lot. Two guys on the gravel this time.)
+
+## 593e93d05193  Channels · 5 · Variants · 2 · Screen > TROUT_DAD · Comments · 1
+NOW: again??
+
+## cb560acf0ff3  Channels · 5 · Variants · 2 · Screen > LAKELADY · Comments · 2
+NOW: somebody call somebody
+
+## acc4234d1aba  Channels · 5 · Variants > 3 · Screen
+NOW: (The lot is empty. One bike. The door's open, and nobody comes out.)
+
+## 4644f1441608  Channels · 5 · Variants · 3 > NIGHTCRAWLER · Screen · Comments
+NOW: where is everybody
+
+## 92d814a08366  Channels · 6 · Variants · 1 > Screen · 1
+NOW: (The face on the wall is finished. Rwanda turns around and looks at the camera instead.)
+
+## df6d915a1d81  Channels · 6 · Variants · 1 · Screen > LAKELADY · 1 · Comments
+NOW: she's smiling??
+
+## c98af7714001  Channels · 6 · Variants · 1 > RWANDA · Screen · 2
+NOW: Somebody told me the truth this week. I'm keeping her face how it is.
+
+## ad55c96f3d2a  Channels · 6 · Variants · 1 · Screen · 2 > NIGHTCRAWLER · Comments · 1
+NOW: sent 20
+
+## b45b98e05eb8  Channels · 6 · Variants · 1 · Screen · 2 > JESSRN · Comments · 2
+NOW: @{handle} was it you
+
+## 791001cbb81f  Channels · 6 · Variants · 2 > Screen · 1
+NOW: (The wall is painted over. Beige.)
+
+## 7140ef29a3ec  Channels · 6 · Variants · 2 · Screen > DUSTY_RAY · 1 · Comments
+NOW: nooo
+
+## 246393009c2b  Channels · 6 · Variants · 2 > Screen · 2
+NOW: STREAM OFFLINE
+
+## 5994b5e6a2ef  Channels · 6 · Variants · 2 · Screen > TROUT_DAD · 2 · Comments
+NOW: they painted over it
+
+## 867beff6733a  Channels · 7 · Variants · 1 > Screen · 1
+NOW: (One shirt. Just the one.)
+
+## 57108018cb11  Channels · 7 · Variants · 1 · Screen > JESSRN · 1 · Comments
+NOW: ONE SHIRT
+
+## 1efb4cdccfb5  Channels · 7 · Variants · 1 > SAMUN · Screen · 2
+NOW: Day two. Not fixing anything today. Just checking in.
+
+## aa2c75fde6ec  Channels · 7 · Variants · 1 · Screen > LAKELADY · 2 · Comments
+NOW: proud of you man
+
+## 55c2e8e07434  Channels · 7 · Variants · 2 > Screen · 1
+NOW: (Two shirts.)
+
+## 60436eed48a1  Channels · 7 · Variants · 2 · Screen > TROUT_DAD · 1 · Comments
+NOW: progress
+
+## 9a6a324baac9  Channels · 7 · Variants · 2 > SAMUN · Screen · 2
+NOW: We fixed the radio! It plays a different station now.
+
+## 90586932f713  Channels · 7 · Variants · 2 · Screen > NIGHTCRAWLER · 2 · Comments
+NOW: what station
+
+## 44ccf014a23b  Channels · 7 · Variants · 3 > Screen · 1
+NOW: (More shirts than last time.)
+
+## 567635aa5784  Channels · 7 · Variants · 3 · Screen > DUSTY_RAY · 1 · Comments
+NOW: he's been live 31 hours
+
+## 4c729c5fb7da  Channels · 7 · Variants · 3 > SAMUN · Screen · 2
+NOW: Still live! Still here!
+
+## 77f5fa747925  Channels · 7 · Variants · 3 · Screen > JESSRN · 2 · Comments
+NOW: samun go to sleep
+
+# ---- FEELZ’s report on you ----
+
+## f1d81baf5c3e  Diagnoses > Guns · Name
+NOW: Reactive-Protective Type
+
+## 20afbefd42bb  Diagnoses > Guns · Summary
+NOW: Threat-first processing. Converts fear into readiness, readiness into force. Grief presents as anger.
+
+## 23c94e0dd9a6  Diagnoses > Bible · Name
+NOW: Devotional-Rigid Type
+
+## 9c599e3edc47  Diagnoses > Bible · Summary
+NOW: Certainty as coping. Revulsion used as a boundary. Anxiety managed by rules, and rules by more rules.
+
+## 74bdbfd130a3  Diagnoses > Crystals · Name
+NOW: Porous-Expressive Type
+
+## 2b409be8dbd4  Diagnoses > Crystals · Summary
+NOW: High emotional permeability. Absorbs others' states, presents bright. Surprise used to deflect.
+
+## 3e22d19a1d72  Interpretations > Guns · Anger
+NOW: Led with anger. Consistent with profile. Anger here functions as protection, not aggression.
+
+## 1dd699560c37  Interpretations > Guns · Fear
+NOW: Led with fear. Client braces early and often. The threat is rarely where they are looking.
+
+## ea4dc86085cb  Interpretations > Guns · Sadness
+NOW: Led with sadness. Atypical for profile. Client may be closer to grief than intake suggested.
+
+## 48db1f82e47a  Interpretations > Guns · Neutral
+NOW: No dominant emotion. Client withheld a lead. Guarded, or undecided.
+
+## 2b474517d5d4  Interpretations > Bible · Anxiety
+NOW: Led with anxiety. Client rehearses outcomes before they arrive. Structure lowers it. So does honesty.
+
+## 98ddd65950af  Interpretations > Bible · Disgust
+NOW: Led with disgust. Client sets boundaries by recoiling. Useful. Also lonely.
+
+## e6ce3a989d94  Interpretations > Bible · Fear
+NOW: Led with fear. Faith and fear presented together more than once. Client may not tell them apart.
+
+## 91cff76fadf5  Interpretations > Bible · Neutral
+NOW: No dominant emotion. Client kept every feeling at the same careful distance.
+
+## 8a918a9197b8  Interpretations > Crystals · Happy
+NOW: Led with happiness. Brightness used as a default setting, including where it did not fit.
+
+## 0afcc53c7b0d  Interpretations > Crystals · Anxiety
+NOW: Led with anxiety. Underneath the openness, client is monitoring constantly.
+
+## 75998097323a  Interpretations > Crystals · Surprise
+NOW: Led with surprise. Client keeps being caught off guard by their own reactions.
+
+## 42b142d777af  Interpretations > Crystals · Neutral
+NOW: No dominant emotion. Client felt a little of everything and committed to none of it.
+
+## 0581001f5909  Case note
+NOW: Insufficient data. Client did not engage.
+
+## d87e25ed8568  Case note
+NOW: Client was honest in every recorded exchange. Follow up: at what cost.
+
+## 2ca913f66031  Case note
+NOW: Mixed disclosure. Client lies selectively, usually to keep the peace. Continue monitoring.
+
+## 8f3d5e8ea212  Case note
+NOW: Client deferred. Again. Most recorded exchanges were not true. The lake has the rest.
+
+# ---- The printed record ----
+
+## 1da3bfc31777  Lore > 1
+NOW: FEELZ is provided to residents of Lake Ulysses at no cost by ${COMPANY}, under Municipal Wellness Agreement LU-77, ratified by the Lake Ulysses City Council (Councilman B. Baiter, presiding).
+
+## 7fe17d27c3eb  Lore > 2
+NOW: Readings are drawn from county lake sensors, and from you.
+
+## 5c3830bbe2b8  Lore > 3
+NOW: Records are retained for the life of the lake. By reading this record you consent to having read it.
+
+## e3f3beae96a4  Lore > 4
+NOW: The lake remembers.
+
+## 6a800e35bea0  Lake
+NOW: ${part1} ppm · ${part2}
+
+## 741d2eafa6c9  Said > 1
+NOW: Water too high: ${part1}
+
+## caee7215888f  Said > 2
+NOW: Told someone "fine": ${part1}
+
+## 94750cc366a1  Trusted
+NOW: NO ONE
+
+## 3df5244d7768  Rows > 3 · 2
+NOW: C. BROWNING, LCSW
+
+## b61469ac71ca  Rows > 13 · 2
+NOW:  · led with ${led}
+
+## cecefeee8749  Rows > 16 · 1
+NOW: TRUSTED YOU
+
+## 68628967c11a  Rows > 17 · 1
+NOW: CASE NOTE
+
+## e7d3152aa775  On screen
+NOW: FEELZ
+
+## 145f233c3bd7  On screen
+NOW: AFFECTIVE RECORD
+
+## c149081b22ad  On screen
+NOW: RECEIVED · LAKE ULYSSES
+
+## a4d17ddd5f96  1
+NOW: 28px "VT323"
+
+## 7a5067630001  On screen
+NOW: AFFECTIVE SERVICES · ${part1}
+
+## 18f8d79a202c  On screen
+NOW: A MUNICIPAL WELLNESS PARTNER OF THE CITY OF LAKE ULYSSES
+
+## ea054e013b13  On screen
+NOW: AFFECTIVE RECORD · CERTIFIED COPY
+
+## f4d212ec8283  On screen
+NOW: C. BROWNING, LCSW · CLINICIAN OF RECORD
+
+## c617cca3e433  On screen
+NOW: B. BAITER · CITY COUNCIL
+
+## 18d5eebb8d6f  On screen
+NOW: CITY OF
+
+## 06ad5fb93436  On screen
+NOW: LAKE ULYSSES
+
+## 2b927ba33650  On screen
+NOW: SCAN FOR YOUR RUN
+
+## 58bc39e54d8e  On screen
+NOW: DOCUMENT ${file}-LU77 · PAGE 1 OF 1 · DO NOT IMMERSE

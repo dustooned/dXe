@@ -1,0 +1,409 @@
+# Lines anyone can trigger. Short lines the game adds by itself, by feeling, type, and truth or lie. They are reused everywhere, so keep them general.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/09-shared.txt
+
+# ---- Tacked onto what you say ----
+
+## 041862fc698f  Say coda > Anger · Truth
+NOW: . I’m done pretending otherwise.
+
+## 68c34f0778ce  Say coda > Anger · Lie
+NOW: , so drop it.
+
+## 371c96cfff30  Say coda > Fear · Truth
+NOW: , and I don’t know what happens now.
+
+## 76329c40741f  Say coda > Fear · Lie
+NOW: , and please just leave it there.
+
+## a9043ecb5e6d  Say coda > Anxiety · Truth
+NOW: —you’ll want to know before you find out some other way.
+
+## 67ba8bc523c2  Say coda > Anxiety · Lie
+NOW: , so we don’t have to get into the rest.
+
+## 498a2d7b4290  Say coda > Trust · Truth
+NOW: . I think you can handle it.
+
+## 926107f8f824  Say coda > Trust · Lie
+NOW: , and I need you to believe me.
+
+## 3ae0d3b1fded  Say coda > Disgust · Truth
+NOW: . I can’t keep saying otherwise.
+
+## 9cb8eeb86dc6  Say coda > Disgust · Lie
+NOW: , and I’d rather not say more.
+
+## e64dfbef4b3c  Say coda > Happy · Truth
+NOW: —and honestly, it feels good to finally say it.
+
+## c543f48c9e6c  Say coda > Happy · Lie
+NOW: , and everything’s fine, really.
+
+## 8e511917400c  Say coda > Sadness · Truth
+NOW: —I’m sorry it’s this.
+
+## cffd252fa352  Say coda > Sadness · Lie
+NOW: , and it’s easier this way.
+
+## bb21acf44003  Say coda > Surprise · Truth
+NOW: —even I didn’t expect to say it like that.
+
+## 20a3e645f553  Say coda > Surprise · Lie
+NOW: , so let’s just leave it at that.
+
+# ---- How an answer sat ----
+
+## c63d7c5641e2  Default > Happy · Truth
+NOW: It came out lighter than the thing deserved.
+
+## 2ee1384dba65  Default > Happy · Lie
+NOW: You enjoyed how easy that was. You notice yourself enjoying it.
+
+## 665e85151785  Default > Trust · Truth
+NOW: You handed it over whole, without checking who was holding it.
+
+## 8ee1b486c6cd  Default > Trust · Lie
+NOW: You said it the way you say things to people who believe you.
+
+## 8a40a9965d54  Default > Fear · Truth
+NOW: You got it out before you could take it back.
+
+## f08aefdc1f29  Default > Fear · Lie
+NOW: You heard the safer version leave your mouth and let it go.
+
+## 932a115f3079  Default > Surprise · Truth
+NOW: You weren't planning to say that. It was already said.
+
+## 5678637327de  Default > Surprise · Lie
+NOW: The lie arrived fully built, and you had no memory of building it.
+
+## a05a5809b2b2  Default > Sadness · Truth
+NOW: Quieter than you meant. It landed anyway.
+
+## cc8ba2c49812  Default > Sadness · Lie
+NOW: You said it gently, which somehow made it worse.
+
+## 36d251e4d7f5  Default > Disgust · Truth
+NOW: You could taste it on the way out.
+
+## 01e397984ef7  Default > Disgust · Lie
+NOW: Something in you turned away while your mouth kept going.
+
+## b280f47c6b98  Default > Anger · Truth
+NOW: Harder than you meant it. You do not take it back.
+
+## 7068ae85f3a4  Default > Anger · Lie
+NOW: You put an edge on it so nobody would look too closely.
+
+## 3868722d044e  Default > Anxiety · Truth
+NOW: You were already braced for what comes after.
+
+## 8118c622fd2a  Default > Anxiety · Lie
+NOW: You were three moves ahead before the sentence finished.
+
+## 9bb118b53609  Class codas · Guns > Happy · Truth
+NOW: It came out loose and easy, no recoil at all.
+
+## 598b15da3fbd  Class codas · Guns > Happy · Lie
+NOW: Easy. Too easy. You checked the exits anyway.
+
+## f7008cdd6b82  Class codas · Guns > Trust · Truth
+NOW: You lowered your guard and said it straight.
+
+## 0526648a8e46  Class codas · Guns > Trust · Lie
+NOW: You said it like someone who’d cover them. Your hand never left your pocket.
+
+## 27c567690b27  Class codas · Guns > Fear · Truth
+NOW: You got it out before the flinch could stop it.
+
+## 4688d660ab2f  Class codas · Guns > Fear · Lie
+NOW: You took the safe line and kept your back to the wall.
+
+## 01b753fb88f0  Class codas · Guns > Surprise · Truth
+NOW: It went off before you’d aimed it.
+
+## 9966ef429405  Class codas · Guns > Surprise · Lie
+NOW: The lie cleared leather before you decided to draw.
+
+## 383ae180dfea  Class codas · Guns > Sadness · Truth
+NOW: It came out slow, like setting something heavy down.
+
+## 3a8a6cef7b9f  Class codas · Guns > Sadness · Lie
+NOW: You kept it light so nobody would clock the weight.
+
+## c92cf4dbdb9d  Class codas · Guns > Disgust · Truth
+NOW: You spat it out and didn’t wipe your mouth.
+
+## 02c6bfb09cbc  Class codas · Guns > Disgust · Lie
+NOW: Your jaw locked while the easy words went out.
+
+## a21bbd2d93d2  Class codas · Guns > Anger · Truth
+NOW: It hit harder than you aimed. You let it.
+
+## 4237894a2e36  Class codas · Guns > Anger · Lie
+NOW: You put force behind it so nobody would check what was underneath.
+
+## 882473ecac0f  Class codas · Guns > Anxiety · Truth
+NOW: You said it with one eye on the door.
+
+## 6868c93eaba4  Class codas · Guns > Anxiety · Lie
+NOW: You had three ways out before the sentence ended.
+
+## 3c632331a0cf  Class codas · Bible > Happy · Truth
+NOW: It came out like a small grace, plain and unearned.
+
+## a8c693441d09  Class codas · Bible > Happy · Lie
+NOW: It went down sweet, and something in you kept count.
+
+## 9c6ddf194a0c  Class codas · Bible > Trust · Truth
+NOW: You laid it down open-handed, like an offering.
+
+## 43c71b69f66e  Class codas · Bible > Trust · Lie
+NOW: You said it the way a promise sounds. You heard the difference.
+
+## 269e84f867d5  Class codas · Bible > Fear · Truth
+NOW: You said it the way people confess: fast, eyes down.
+
+## ae3ffcf1f6b1  Class codas · Bible > Fear · Lie
+NOW: You chose the safe words and felt them settle like a debt.
+
+## 271c04f985f2  Class codas · Bible > Surprise · Truth
+NOW: It slipped out like a prayer you didn’t mean to say aloud.
+
+## 877aaedb4bd6  Class codas · Bible > Surprise · Lie
+NOW: The lie came so easily it frightened you a little.
+
+## f59b70da2ffa  Class codas · Bible > Sadness · Truth
+NOW: Quiet, like something said at a graveside.
+
+## 0813a64b4a32  Class codas · Bible > Sadness · Lie
+NOW: You said it softly, and it sat on your chest anyway.
+
+## 21a5bf6f29cd  Class codas · Bible > Disgust · Truth
+NOW: It tasted bitter, and you said it anyway.
+
+## b5e8c68710de  Class codas · Bible > Disgust · Lie
+NOW: Something in you stepped back from your own voice.
+
+## 3db4c63156e7  Class codas · Bible > Anger · Truth
+NOW: It came out like a verdict. You let it stand.
+
+## 2a13e1617a5f  Class codas · Bible > Anger · Lie
+NOW: Righteous on the outside. You knew what was under it.
+
+## 09296fc9f026  Class codas · Bible > Anxiety · Truth
+NOW: You said it and started rehearsing how it sounded.
+
+## 8f05e86d759b  Class codas · Bible > Anxiety · Lie
+NOW: You’d already written the apology in your head.
+
+## 2546715299ac  Class codas · Crystals > Happy · Truth
+NOW: It came out bright, and the room took it in.
+
+## 3f8400214ce9  Class codas · Crystals > Happy · Lie
+NOW: It sparkled on the way out and held no charge.
+
+## 81a6453bf9a9  Class codas · Crystals > Trust · Truth
+NOW: You let it flow straight through you, no filter.
+
+## a61daab88d40  Class codas · Crystals > Trust · Lie
+NOW: You matched their frequency perfectly. It wasn’t your note.
+
+## ae644c2c199c  Class codas · Crystals > Fear · Truth
+NOW: You pushed it out through the cold in your arms.
+
+## 57e7f62603f8  Class codas · Crystals > Fear · Lie
+NOW: You pulled your energy in tight and let the safe thing out.
+
+## 5041ffe252ea  Class codas · Crystals > Surprise · Truth
+NOW: It came through you before you knew it was there.
+
+## 86e91aaeac6c  Class codas · Crystals > Surprise · Lie
+NOW: The lie lit up and was gone before you felt it leave.
+
+## 5f1ae3a555aa  Class codas · Crystals > Sadness · Truth
+NOW: It came out low, and the air got heavier with it.
+
+## 1b246e31f565  Class codas · Crystals > Sadness · Lie
+NOW: You smoothed it over and felt the weight sink lower.
+
+## 9f3653dbc89b  Class codas · Crystals > Disgust · Truth
+NOW: It left a film on your tongue, and you let it.
+
+## a03d13dc6496  Class codas · Crystals > Disgust · Lie
+NOW: Your skin crawled while your voice stayed sweet.
+
+## 54b54324a419  Class codas · Crystals > Anger · Truth
+NOW: Heat went out with it. The room felt it.
+
+## 9cbbd00b5280  Class codas · Crystals > Anger · Lie
+NOW: You ran hot on the surface so nothing deeper showed.
+
+## e28a814ee771  Class codas · Crystals > Anxiety · Truth
+NOW: You said it with your whole body buzzing.
+
+## efe39105a800  Class codas · Crystals > Anxiety · Lie
+NOW: You were already picking up the fallout before it landed.
+
+# ---- A feeling in the body ----
+
+## be583156c657  Body > Guns · Anger
+NOW: knuckles white, pulse in your teeth
+
+## 564ab1581010  Body > Guns · Fear
+NOW: back to the wall, ears ringing
+
+## d129df283d18  Body > Guns · Sadness
+NOW: arms like sandbags
+
+## a6ba7e4d432d  Body > Guns · Happy
+NOW: shoulders loose, a grin you can't help
+
+## b02a1d2f55a3  Body > Guns · Anxiety
+NOW: finger tapping, scanning for exits
+
+## 95500b3b831c  Body > Guns · Disgust
+NOW: jaw set, spit the taste out
+
+## 92ab635c9f90  Body > Guns · Surprise
+NOW: flinch, then freeze
+
+## ec5c3f4e18ad  Body > Guns · Trust
+NOW: back turned, and that's fine
+
+## a05b84a0c2ed  Body > Bible · Anger
+NOW: face hot, a verse on your tongue
+
+## 33de948c702c  Body > Bible · Fear
+NOW: knees weak, hands clasped
+
+## 79197938db7d  Body > Bible · Sadness
+NOW: chest hollow, eyes stinging
+
+## 1750fd4315e8  Body > Bible · Happy
+NOW: lifted, light in the chest
+
+## 2f8ee2bf5c0f  Body > Bible · Anxiety
+NOW: rehearsing it, over and over
+
+## f9fca5af8394  Body > Bible · Disgust
+NOW: stomach turns, a step back
+
+## 130cfa2f09fa  Body > Bible · Surprise
+NOW: breath held, heart skips
+
+## ae2b20cfc7b1  Body > Bible · Trust
+NOW: hands open, head bowed
+
+## d828fdb8ecf0  Body > Crystals · Anger
+NOW: heat climbing up the spine
+
+## 77ff5ab22280  Body > Crystals · Fear
+NOW: a cold prickle down the arms
+
+## d5691d528ed8  Body > Crystals · Sadness
+NOW: a weight pooling in the chest
+
+## 1dfe8ab00129  Body > Crystals · Happy
+NOW: fizz in the fingertips, face warm
+
+## 182e11647e3d  Body > Crystals · Anxiety
+NOW: buzzing under the skin
+
+## 85b25143c99f  Body > Crystals · Disgust
+NOW: skin crawls, you need air
+
+## 491a9b8e2320  Body > Crystals · Surprise
+NOW: a jolt, everything too bright
+
+## d24010175ce4  Body > Crystals · Trust
+NOW: a soft hum, shoulders melting
+
+## 0ab2ff25c889  Body plain > Anger
+NOW: jaw tight, hands hot
+
+## e1547fe0730e  Body plain > Fear
+NOW: stomach drops, cold neck
+
+## 9a33d2ca2327  Body plain > Sadness
+NOW: heavy arms, slow breath
+
+## 70c2eadb0e8d  Body plain > Happy
+NOW: chest light, face warm
+
+## 8dd4304463c6  Body plain > Anxiety
+NOW: can't sit still, tight chest
+
+## df2b3851aec5  Body plain > Disgust
+NOW: throat closes, lip curls
+
+## a4a99227e454  Body plain > Surprise
+NOW: breath catches, eyes wide
+
+## 046d312a2d27  Body plain > Trust
+NOW: shoulders drop, hands open
+
+# ---- When a mask slips ----
+
+## b2c6a74ca875  Plain > Found
+NOW: The face holds. Something under it moves.
+
+## 297caa52f18e  Plain > Truth
+NOW: You felt it with them, and you said so. The face lets go.
+
+## 8a6a149379cd  Plain > Lie
+NOW: You felt it with them, and let it go by. The face lets go anyway.
+
+## 73d3f01c106d  Plain > Pushed
+NOW: That got past the face.
+
+# ---- A new feeling ----
+
+## 163d5eedd98e  Gift lines > Truth
+NOW: You let someone hear it. Something came back with you.
+
+## 079b3536e127  Gift lines > Truth
+NOW: You stayed with her. Some of it came with you.
+
+## f7e4d454e982  Gift lines > Lie
+NOW: You let her keep the easy version. Some of the rest came with you.
+
+## 168496fb9888  Gift lines > Truth
+NOW: You didn't flinch. Some of hers came with you.
+
+## fed6ecb4e264  Gift lines > Truth
+NOW: You didn't look away. Some of his came with you.
+
+## 257b918c52ec  Gift lines > Lie
+NOW: You let him have the joke. Some of what's under it came with you.
+
+## 310024b0f40c  Gift lines > Truth
+NOW: You held still for him. Some of his came with you.
+
+## ad6f159fa8a7  Gift lines > Lie
+NOW: You let him save face. Some of what's behind it came with you.
+
+## 5c824a1febc3  Gift line
+NOW: You stayed. Some of it came with you.
+
+## c18b90c70135  Gift tag text
+NOW: ${part1} LET YOU IN
+
+## 35c382cf9ed6  Gift tag text
+NOW: FROM ${part1}
+
+# ---- What you told FEELZ ----
+
+## e4c789e22339  Hallway echo
+NOW: Your phone is face down in your pocket. You told it no, twice. It buzzes once anyway, like it's still listening.
+
+## c3ec506dfbe2  Hallway echo
+NOW: Your phone is face down in your pocket. You wouldn't let it see your face. It's still looking.
+
+## c4efa5d9d285  Hallway echo
+NOW: The hallway is very quiet. You told FEELZ it couldn't listen. It's listening anyway.
+
+## 37c0a675dd2a  Hallway echo
+NOW: FEELZ buzzes once in your pocket. You gave it everything. It wants you to know it noticed.

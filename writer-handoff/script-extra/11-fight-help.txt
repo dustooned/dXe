@@ -1,0 +1,405 @@
+# Battle tips and labels. The Therapist’s tip calls and the small text around a conversation. ${facing} and the like are filled in by the game.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/11-fight-help.txt
+
+# ---- During a conversation ----
+
+## 5f30153a7d62  Cozy lines > 1 · 1
+NOW: Smooth. They didn't even blink.
+
+## d6106110c192  Cozy lines > 1 · 2
+NOW: See? Easier. Nobody drowns from one more.
+
+## 9f065fec3f5f  Cozy lines > 2 · 1
+NOW: Feel that? Warm. That's what it's like when nobody's mad at you.
+
+## b17cadfd71ab  Cozy lines > 2 · 2
+NOW: And they're smiling. You did that. Why fix what works?
+
+## cb4a11591dd6  Cozy lines > 3 · 1
+NOW: The water's nice down here. Quiet.
+
+## 8bb76ce9b34c  Cozy lines > 3 · 2
+NOW: The truth can wait. It's patient. You're tired.
+
+## 73555f25bd9f  Cozy lines > 4 · 1
+NOW: You're good at this. Like, actually good.
+
+## da95843e1f64  Cozy lines > 4 · 2
+NOW: Everybody's happier. That's not a lie. That's a fact.
+
+## fa942a1abfff  Caught fallback
+NOW: "That's not what you said a minute ago, honey."
+
+## 7648dda8e705  Caught fallback
+NOW: "Huh. That's a different answer."
+
+## 8722e7eaf28e  Caught fallback
+NOW: "Wait, wait. You just said the opposite."
+
+## 7ef8374767d8  Caught fallback
+NOW: "Thought you said different."
+
+## cd4879230c39  On screen
+NOW: (tap to continue)
+
+## b1990d6d4ef8  On screen
+NOW: (tap his contact)
+
+## 0e3732f0b740  On screen
+NOW: (tap to continue)
+
+## 79e629a1cbe1  On screen
+NOW: (a still circle: you found him. Tap to continue)
+
+## d9afd3364d94  On screen
+NOW: (try a different one)
+
+## 6bb56e59f35f  On screen
+NOW: (pick any feeling)
+
+## e081528f52ae  On screen
+NOW: (watch the color of his line, then find it on your wheel)
+
+## d80c2b1bbcc0  On screen
+NOW: (the needle leans left: you two are pulling apart. Try another)
+
+## 400c9d65802f  On screen
+NOW: (a busy shape: close, not there yet. Try another)
+
+## e8152aaae3b3  On screen
+NOW: (tap to continue)
+
+## 7d843ab20fb4  On screen
+NOW: (tap to continue)
+
+## 56b2d7c10a97  Card > Prompt text
+NOW: Pick a toy first.
+
+## d7c0ae5599e7  Card > Prompt text
+NOW: Pick a feeling first.
+
+## fa28245b7b48  Card > Prompt text
+NOW: Swipe to respond.
+
+## e386a76822dd  Delivery preview > 1
+NOW: TOO TIRED TO PUSH
+
+## e1d824551fb3  Handle swipe
+NOW: "That's not what you said."
+
+## a22b86deb9c0  Clear coach visuals
+NOW: Swipe to respond.
+
+## f4c735c0f091  Clear coach visuals
+NOW: Pick a toy first.
+
+## c510a73621d6  Clear coach visuals
+NOW: Pick a feeling first.
+
+## dcdca919a37c  Place incoming
+NOW: THERAPIST CALLING…
+
+## 049fb127d671  Place incoming
+NOW: (tap to answer)
+
+## f311d628a560  Node coach · Steps > 1 · Say
+NOW: It's me. I saw that. ${who} just let you in. Whatever you do next, that part was real.
+
+## 04e3adf5f8c7  Node coach · Steps · 1 > Say · Guns
+NOW: It's me. I saw that. ${who} lowered their guard. Whatever you do next, that part was real.
+
+## ff23e1e98b24  Node coach · Steps > 2 · Say
+NOW: And ${who} left you something: you can feel ${gift} now. That's what a shared moment gives. It's on your wheel.
+
+## d87de888e9fe  Node coach · Steps > 3 · Say
+NOW: They're in your phone now. Tap them for their read on whoever's next. People who trust you will tell you things.
+
+## d4443b248987  Node coach · Steps > 4 · Say
+NOW: Get enough people to trust you and you unlock a feeling you can't get any other way. It's not a win. It's one person. Okay. Bye.
+
+## b3ca72f28a17  Node coach · Steps > 1 · Say
+NOW: It's me. Last one, and I'll be honest, this is the hard one.
+
+## eab08fc522b9  Node coach · Steps · 1 > Say · Guns
+NOW: It's me. Last one, and I'll be honest, this is the hard one. Armored.
+
+## 532845cb514a  Node coach · Steps > 2 · Say
+NOW: He's been told the truth a lot. It doesn't land anymore. Soft, harsh, none of it gets in the way it did with the others.
+
+## e4b5add82ed3  Node coach · Steps > 2 · Label
+NOW: TRUTH BOUNCES OFF
+
+## 8f372dbe4623  Node coach · Steps > 3 · Say
+NOW: Bait is the lie that gets a person to blurt the truth. All the way on the lie side. It's the one that can work on him.
+
+## b7c928c6df3e  Node coach · Steps > 3 · Label
+NOW: ALL THE WAY: BAIT
+
+## 547330c05d15  Node coach · Steps > 4 · Say
+NOW: But it costs you bars and it goes on the lake, and if your bars are low it bounces. Spend them on purpose.
+
+## 7b741436d8d4  Node coach · Steps > 4 · Label
+NOW: YOUR BARS
+
+## f58557f64fcb  Node coach · Steps > 5 · Say
+NOW: So go slow. Read him before you answer. Watch both colors. It's not about winning. Okay. Bye.
+
+## fd926f06a34e  Node coach · Steps > 5 · Label
+NOW: READ HIM FIRST
+
+## 3d0afb0cc501  Node coach > Slip step · Say
+NOW: See the other color coming through ${facing}'s picture? That's what's under the face. Feel that one with them, and the face comes down.
+
+## 062cae2627b1  Node coach > Slip step · Label
+NOW: UNDER THE FACE
+
+## d6e005d09535  Node coach · Steps > 1 · Say
+NOW: It's me. This one's for real. I'll be quick, I'm double-booked.
+
+## 314f3eed5fe3  Node coach · Steps · 1 > Say · Guns
+NOW: It's me. Live fire now. I'll be quick, I'm double-booked.
+
+## 973a5e6a6773  Node coach · Steps > 2 · Say
+NOW: Same as with me. Pick how you feel about what ${facing} just said.
+
+## 8d38886b89a6  Node coach · Steps > 2 · Label
+NOW: YOUR WHEEL
+
+## d709baeb568e  Node coach · Steps > 3 · Say
+NOW: See the wave across the picture? That's ${facing}'s feeling, as a signal. The one under it is yours. They start apart. Pick a feeling and yours moves.
+
+## dba43f7169b0  Node coach · Steps · 3 > Say · Guns
+NOW: See the wave across the picture? That's ${facing}, your target, as a signal. The one under it is you. They start apart. Pick a feeling and yours moves.
+
+## bcc17c59cea8  Node coach · Steps · 3 > Say · Bible
+NOW: See the wave across the picture? That's ${facing}'s feeling, as a signal. The one under it is yours. Two voices, one frame. Pick a feeling and yours moves.
+
+## 942470a7d51f  Node coach · Steps · 3 > Say · Crystals
+NOW: See the wave across the picture? That's ${facing}'s feeling, ringing. The one under it is yours. Pick a feeling and watch yours answer.
+
+## e0aa70f7419c  Node coach · Steps > 5 · Say
+NOW: When the two waves line up, you are connected. That is the whole game. Everything else is just how you get there.
+
+## 8dac55969d7f  Node coach · Steps > 5 · Label
+NOW: LINED UP = CONNECTED
+
+## aa82bbf0de66  Node coach · Steps > 6 · Say
+NOW: Then push the card. Truth left, lie right. Both are allowed. I checked the policy.
+
+## adbd199e93cd  Node coach · Steps > 7 · Say
+NOW: Whatever you say, your batteries pay for it, up here.
+
+## a317e47003f6  Node coach · Steps > 7 · Label
+NOW: YOUR BATTERIES
+
+## 4e38839360e7  Node coach · Steps > 8 · Say
+NOW: And the lake keeps count of the lies. It's not grading you. It's just counting. Okay. Bye.
+
+## 6f70546beb65  Node coach · Steps · 8 > Say · Guns
+NOW: And the lake keeps count of the lies. Range log. It's not grading you. Okay. Bye.
+
+## f0a6c48f3d07  Node coach · Steps · 8 > Say · Bible
+NOW: And the lake keeps count of the lies. A ledger, not a judge. Okay. Bye.
+
+## 1fd57b911cb6  Node coach · Steps · 8 > Say · Crystals
+NOW: And the lake keeps count of the lies. It holds what you leave in it. Mom's words. Okay. Bye.
+
+## 253b25c15247  Node coach · Steps > 8 · Label
+NOW: THE LAKE
+
+## 249a836dd6b4  Node coach > Task
+NOW: Pick a feeling. Then push the card.
+
+## a9efc3cb8df3  Node coach · Steps > 1 · Say
+NOW: It's me again. ${facing} won't open up for just anyone. One new trick, then I'm gone.
+
+## 5de011ef34c8  Node coach · Steps · 1 > Say · Guns
+NOW: It's me again. ${facing} won't open up for just anyone. One new move, then I'm gone.
+
+## 291a03ae3ad8  Node coach · Steps > 2 · Say
+NOW: How far you push the card is how you say it. A little: gentle. All the way: hard.
+
+## a56e359cc860  Node coach · Steps > 2 · Label
+NOW: A LITTLE · ALL THE WAY
+
+## 294f74bcc47c  Node coach · Steps > 3 · Say
+NOW: A soft truth is cheap on you. A harsh one costs more and gets further.
+
+## 6451618477d8  Node coach · Steps · 3 > Say · Guns
+NOW: A soft truth is a warning shot. A harsh one costs more rounds and gets further.
+
+## 551078dfdae1  Node coach · Steps · 3 > Say · Bible
+NOW: A soft truth is cheap on you. A harsh one costs more and gets further. Tough love, I think it's called.
+
+## 6a556a2311f1  Node coach · Steps > 4 · Say
+NOW: Lie side: a white lie relaxes them. Two's fine. A third lands heavy.
+
+## 9a4b31508670  Node coach · Steps > 4 · Label
+NOW: WHITE LIE
+
+## fddec914efa0  Node coach · Steps > 5 · Say
+NOW: All the way on the lie side is bait. A lie to make them blurt the truth. It costs bars and it goes on the lake, so use it rarely.
+
+## ff2ff85b3910  Node coach · Steps > 5 · Label
+NOW: YOUR BARS
+
+## 22b021b2ec6b  Node coach · Steps > 6 · Say
+NOW: Drag slow and FEELZ shows you the numbers. Unless you're not well. Then it can't. Okay. Bye.
+
+## 4d990da6774a  Node coach · Steps > 6 · Label
+NOW: DRAG SLOW
+
+## 441b1392d671  Node coach > Task
+NOW: Drag slow. Read the numbers.
+
+## 3d6278514d46  Node coach · Steps > 1 · Say
+NOW: It's me. Quick one, now that it's for real.
+
+## e8b27c67ce6c  Node coach · Steps · 1 > Say · Guns
+NOW: It's me. Radio check. Quick one, now that it's for real.
+
+## ee71392be9d9  Node coach · Steps · 1 > Say · Bible
+NOW: It's me. A quick word, now that it's for real.
+
+## 3927e061b0e8  Node coach · Steps > 2 · Say
+NOW: That line across the picture is ${facing}. The one under it is you.
+
+## e7ce08afc99c  Node coach · Steps · 2 > Say · Guns
+NOW: That line across the picture is ${facing}, your target. The one under it is you.
+
+## 50f1b92f16dd  Node coach · Steps · 2 > Say · Bible
+NOW: That line across the picture is ${facing}. The one under it is you. Two voices, one frame.
+
+## 0eb5e1e44016  Node coach · Steps · 2 > Say · Crystals
+NOW: That line across the picture is ${facing}'s. The one under it is yours. Two strings on a harp.
+
+## 0f734af50a54  Node coach · Steps > 4 · Say
+NOW: Same as with me. Try feelings and watch the little screen.
+
+## 0a57e5521bbf  Node coach · Steps · 4 > Say · Guns
+NOW: Same as with me. Try feelings and watch your group tighten or spread on the little screen.
+
+## 4aafc6d53cb3  Node coach · Steps · 4 > Say · Bible
+NOW: Same as with me. Try feelings and watch the little screen. It shows whether you are singing the same hymn.
+
+## f7beaf6f33fe  Node coach · Steps · 4 > Say · Crystals
+NOW: Same as with me. Try feelings and watch the little screen. It shows whether you are ringing at the same pitch.
+
+## 93e31791739e  Node coach · Steps > 4 · Label
+NOW: LITTLE SCREEN
+
+## 78cde82e9272  Node coach · Steps > 5 · Say
+NOW: And the needle: moving together, or pulling apart. It's not grading you. It's just showing you. Okay. Bye.
+
+## 4ae006f99e8a  Node coach · Steps · 5 > Say · Guns
+NOW: And the needle: lined up, or off target. It's not grading you. It's just showing you. Okay. Bye.
+
+## 09a97c5b5d0e  Node coach · Steps · 5 > Say · Bible
+NOW: And the needle: moving together, or pulling apart. Not a judgment. Just a reading. Okay. Bye.
+
+## e70c4132e6d2  Node coach > Task
+NOW: Try a feeling. Watch the little screen.
+
+## c50e5fb903ad  Node coach · Steps > 1 · Say
+NOW: It's me. I'm between clients, this'll be quick. Something new.
+
+## 6a809929dcdb  Node coach · Steps > 2 · Say
+NOW: See the other color coming through the picture? It's in their line too, behind it.
+
+## 016e6fef5c2d  Node coach · Steps > 2 · Label
+NOW: THEIR SIGNAL
+
+## e11c39afc168  Node coach · Steps > 3 · Say
+NOW: One is what they're showing you. The one that comes through is what's going on inside.
+
+## 97b54a43468a  Node coach · Steps · 3 > Say · Guns
+NOW: One is the front they're holding. The one that comes through is what's behind it, like a target behind cover.
+
+## 24ec9b07dc37  Node coach · Steps · 3 > Say · Bible
+NOW: One is the face they bring to church. The one that comes through is what's going on inside.
+
+## 5377c5f13a6a  Node coach · Steps · 3 > Say · Crystals
+NOW: One is the surface. The one that comes through is the inclusion, the thing inside the stone.
+
+## d4c502d070d7  Node coach · Steps > 3 · Label
+NOW: WHAT'S UNDER IT
+
+## fe515a9cca38  Node coach · Steps > 4 · Say
+NOW: Find that one on your wheel. Feel it with them, then answer, and the face usually comes down by itself.
+
+## 2deca25b404a  Node coach · Steps > 4 · Label
+NOW: YOUR WHEEL
+
+## 672fe655bbbe  Node coach · Steps > 5 · Say
+NOW: And watch the little screen while you do. What you make of it is up to you. Okay. Bye.
+
+## 1407034b33a3  Node coach · Steps > 5 · Label
+NOW: LITTLE SCREEN
+
+## b71d88047829  Node coach > Task
+NOW: Try a feeling. Watch the little screen.
+
+## de1cdb0c61c1  Node coach · Steps > 1 · Say
+NOW: It's me. FEELZ tells me ${name}'s in your phone now.
+
+## 1e74852c95e7  Node coach · Steps > 2 · Say
+NOW: Tap them anytime for their read on ${facing}. Their own way. Doesn't mean they're right. Okay. Bye.
+
+## 15b05e11e13e  Node coach · Steps · 2 > Say · Guns
+NOW: Tap them anytime for their read on ${facing}. Think of them as a spotter. Doesn't mean they're right. Okay. Bye.
+
+## b4b27ec68f0a  Node coach · Steps · 2 > Say · Bible
+NOW: Tap them anytime for their read on ${facing}. Think of a second opinion from the pew. Doesn't mean they're right. Okay. Bye.
+
+## 07b467e2b7b4  Node coach · Steps · 2 > Say · Crystals
+NOW: Tap them anytime for their read on ${facing}. A second pair of eyes. Doesn't mean they're right. Okay. Bye.
+
+## 98460361a0ea  Node coach > Task
+NOW: ${name} is here when you want a read.
+
+## af936ab2b971  On screen
+NOW: Call ${part1}
+
+## 695192581ea3  On screen
+NOW: Call ${name}
+
+## 6a0a62c39d6e  Place voicemail
+NOW: CALLING THERAPIST…
+
+## f32c930ab640  Continue after reaction > 1
+NOW: Funny. You told ${name} "${text}"
+
+## bd026587a88c  Continue after reaction > 2
+NOW: Word travels. ${name} heard "${text}"
+
+## 4ffda6e96e21  Continue after reaction > 3
+NOW: That's not what you told ${name}. You said "${text}"
+
+## 8d1395290bb8  Title
+NOW: THEY LET YOU IN
+
+## a0efc8c76093  Title
+NOW: YOU WALK IT OFF
+
+## b52992576409  Title
+NOW: STILL CHARGED
+
+## 2913536ef8b2  Line
+NOW: Being let in charges you up.
+
+## 8cdf0df3041f  Line
+NOW: You catch your breath on the way.
+
+## f82d0c5af75c  Line
+NOW: Nothing to recover. You keep walking.
+
+## 6cd0cdd732c5  On screen
+NOW: (tap to continue)
+
+## 9b2c340945e4  On screen
+NOW: +${gained} battery
+
+## 9feb26b4fe02  On screen
+NOW: battery holding

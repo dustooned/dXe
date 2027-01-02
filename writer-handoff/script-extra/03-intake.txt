@@ -1,0 +1,240 @@
+# Intake questions. Three questions that quietly decide the player’s type, and what the file says back. Some sentences are in pieces because one word is colored or filled in.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/03-intake.txt
+
+# ---- Questions and results ----
+
+## 7bef9007adc4  Provider > Name
+NOW: CHARLES BROWNING, LCSW
+
+## b6a7719e1194  Provider > Clinic
+NOW: Lake Ulysses Community Clinic
+
+## 6c5342a207c9  Filed steps > 1
+NOW: FILE CREATED
+
+## b0117c267930  Filed steps > 3
+NOW: Results sealed until session end.
+
+## badd3bc72cc4  Filed steps > 4
+NOW: Matching you with care...
+
+## 19b3a4ecca92  Filed steps > 5
+NOW: 1 provider available.
+
+## 366fc7c68664  Question slots · 1 > 1 · Prompt
+NOW: Something breaks open right in front of you.
+
+## f315862ed203  Question slots · 1 · 1 > Left · Label
+NOW: ← feel it
+
+## efc1d9029d5c  Question slots · 1 · 1 > Right · Label
+NOW: handle it →
+
+## 01078259c33e  Question slots · 1 > 2 · Prompt
+NOW: Someone lies straight to your face.
+
+## 80c3dce6ee75  Question slots · 1 · 2 > Left · Label
+NOW: ← let it go
+
+## 7a6652f6b686  Question slots · 1 · 2 > Right · Label
+NOW: call it out →
+
+## b33cf8b196c6  Question slots · 1 > 3 · Prompt
+NOW: You’re handed the worst news with no warning at all.
+
+## f49b4814fb0b  Question slots · 1 · 3 > Left · Label
+NOW: ← sit with it
+
+## 89111e483d77  Question slots · 1 · 3 > Right · Label
+NOW: do something →
+
+## 194c4037b927  Question slots · 2 > 1 · Prompt
+NOW: What holds you together—
+
+## dc08655ab250  Question slots · 2 > 2 · Prompt
+NOW: When the floor actually drops out—
+
+## 1223d53bf1c2  Question slots · 2 · 2 > Left · Label
+NOW: ← who you love
+
+## cb3aae74e24a  Question slots · 2 · 2 > Right · Label
+NOW: what you believe →
+
+## accece2cdd3f  Question slots · 2 > 3 · Prompt
+NOW: The thing you can’t explain, you call it—
+
+## 69432879d1a7  Question slots · 2 · 3 > Left · Label
+NOW: ← a feeling
+
+## 8bf27f1761c2  Question slots · 2 · 3 > Right · Label
+NOW: a sign →
+
+## bdda5c5d4366  Question slots · 3 > 1 · Prompt
+NOW: Your worst call—
+
+## fd502950bfe5  Question slots · 3 · 1 > Left · Label
+NOW: ← carrying it
+
+## aad0864a9913  Question slots · 3 · 1 > Right · Label
+NOW: own it →
+
+## 6d1c36fd820f  Question slots · 3 > 2 · Prompt
+NOW: When you’re wrong about something—
+
+## cf1fb680bb18  Question slots · 3 · 2 > Left · Label
+NOW: ← you carry it quietly
+
+## cf6270eea099  Question slots · 3 · 2 > Right · Label
+NOW: you say it out loud →
+
+## 27386e6ba60b  Question slots · 3 > 3 · Prompt
+NOW: The line you won’t cross—
+
+## 2e1ab016a8ca  Question slots · 3 · 3 > Left · Label
+NOW: ← it’s wrong
+
+## 92ed96c82fd8  Question slots · 3 · 3 > Right · Label
+NOW: it costs too much →
+
+## 642f23bcea4f  Diagnoses · Guns > Majority · 1
+NOW: You put ‘
+
+## beff1b4a1872  Diagnoses · Guns > Majority · 3
+NOW: .’ Quick on the trigger, too. People who 
+
+## c778c5cb9e16  Diagnoses · Guns > Majority · 4
+NOW: move first
+
+## 03a057874e4a  Diagnoses · Guns > Majority · 5
+NOW:  are usually 
+
+## 21f2bbf9303a  Diagnoses · Guns > Majority · 7
+NOW:  for something. Bracing gets 
+
+## 806880125d64  Diagnoses · Guns > Split · 1
+NOW: You put ‘
+
+## b3950b2c0080  Diagnoses · Guns > Split · 3
+NOW: ,’ and then you didn’t. Safety on, safety off. Part of you wants to 
+
+## b99d3bcb54c3  Diagnoses · Guns > Split · 5
+NOW: . Part of you is 
+
+## ca93c5892ab5  Diagnoses · Guns > Split · 7
+NOW:  to see who swings first. Carrying both gets 
+
+## 8647ad95bdf2  Diagnoses · Bible > Majority · 1
+NOW: You put ‘
+
+## 5bdf9ee6c3d4  Diagnoses · Bible > Majority · 3
+NOW: .’ Chapter and verse. You like having something to 
+
+## cc151b3266d7  Diagnoses · Bible > Majority · 4
+NOW: hold onto
+
+## 778dbe8bf169  Diagnoses · Bible > Majority · 5
+NOW: . Just check, now and then, whether it’s 
+
+## 06c08edc46f6  Diagnoses · Bible > Majority · 6
+NOW: holding you
+
+## 43060f73feca  Diagnoses · Bible > Majority · 7
+NOW: , or 
+
+## 738c6b0b5f96  Diagnoses · Bible > Majority · 8
+NOW: holding people off
+
+## a705617bf4cf  Diagnoses · Bible > Split · 1
+NOW: You put ‘
+
+## c985748ffde7  Diagnoses · Bible > Split · 3
+NOW: ,’ then went the other way. A little Thomas in you. You know the 
+
+## 3d3dd7e96735  Diagnoses · Bible > Split · 5
+NOW:  by heart. You’re just not sure they 
+
+## 6666eea2657d  Diagnoses · Bible > Split · 6
+NOW: know you
+
+## 36aa8624cd2d  Diagnoses · Bible > Split · 7
+NOW: . Some days that leaves a 
+
+## 1e704fa586f9  Diagnoses · Bible > Split · 8
+NOW: bad taste
+
+## 9404e6ed55d4  Diagnoses · Crystals > Majority · 1
+NOW: You put ‘
+
+## d9773d83f556  Diagnoses · Crystals > Majority · 3
+NOW: .’ You 
+
+## 5d1fa8e00626  Diagnoses · Crystals > Majority · 4
+NOW: pick up
+
+## bc54bb1442a1  Diagnoses · Crystals > Majority · 5
+NOW:  everyone’s energy, don’t you. Even the parts that 
+
+## 3445146cf186  Diagnoses · Crystals > Majority · 6
+NOW: aren’t yours
+
+## ff2acdd389c7  Diagnoses · Crystals > Majority · 7
+NOW: . That’s a lot to 
+
+## dac3dc03b258  Diagnoses · Crystals > Split · 1
+NOW: You put ‘
+
+## 4fb7380dbc45  Diagnoses · Crystals > Split · 3
+NOW: ,’ then pulled it back. You 
+
+## f3b54ae44bd7  Diagnoses · Crystals > Split · 4
+NOW: caught yourself
+
+## 217e124f1033  Diagnoses · Crystals > Split · 5
+NOW: . Open, then 
+
+## ba83800bdb41  Diagnoses · Crystals > Split · 7
+NOW: . Light does that through a prism: it 
+
+## 0a72d35ab913  Diagnoses · Crystals > Split · 9
+NOW: , it doesn’t break.
+
+## e85299ace4cf  App bar
+NOW: FEELZ
+
+## dc4d4fc7f5cb  App bar
+NOW: EVALUATION
+
+## 8afc6e3f5eff  On screen
+NOW: PART 2 · Q${part1} OF ${length}
+
+## 601fb5b95aae  Prompt text
+NOW: drag me
+
+## 397f375f226b  On screen
+NOW: swipe toward your answer, or tap it
+
+## 81734699adc3  On screen
+NOW: No right answers. Results sealed until session end.
+
+## 3a4121c9b5eb  On screen
+NOW: (tap to continue)
+
+## e482d828e8a3  On screen
+NOW: FEELZ
+
+## 045e4fd9ff92  On screen
+NOW: PROFILE READY
+
+## 1ef24d844db5  On screen
+NOW: EVALUATION COMPLETE
+
+## c625498b987c  Sum > 1 · 1
+NOW: ${length} feelings available.
+
+## c443c8a1b026  Sum > 2 · 1
+NOW: The rest you'll have to find.
+
+## 616fd17ad709  Open
+NOW: (tap to continue)

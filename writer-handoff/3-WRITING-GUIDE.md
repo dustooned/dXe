@@ -1,5 +1,10 @@
 # 3 — Writing Guide
 
+## On the script page
+
+You only ever see the words, so skip to **Controlling the text draw**. The rest
+of this section is for the text files.
+
 ## How the format works
 
 You write plain text. A build step turns it into what the game reads. You
@@ -171,7 +176,7 @@ swipe — budget it like a cutscene beat, not a caption.
 Text wraps on its own. You only need a break when you want one the text
 wouldn't have made — a stanza, a beat, a line standing alone.
 
-- **In `script-extra/` files:** just hit Enter. Real line break.
+- **On the script page and in `script-extra/` files:** just hit Enter. Real line break.
 - **In `script/` manuscript files:** type `\n` (backslash, then the
   letter n) right in the line, anywhere you want the break. `PROMPT:`,
   `SAY:`, and `REACT:` all support it.

@@ -1,0 +1,177 @@
+# How the girl says things. The lines the game adds during a fight in this chapter, and the toys’ names.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/15-fe-kid.txt
+
+# ---- In a fight ----
+
+## 1da8fa3eada6  Say > Anger · Truth
+NOW: , and I stomped when I said it.
+
+## f5f619ec0e52  Say > Anger · Lie
+NOW: , so there.
+
+## 36b414b24156  Say > Fear · Truth
+NOW: , and I want to hold something.
+
+## cfdc5de37214  Say > Fear · Lie
+NOW: , and can we stop talking now.
+
+## c0ff2e10a05a  Say > Anxiety · Truth
+NOW: , and I said it fast so it would be over.
+
+## cfc085c52ffe  Say > Anxiety · Lie
+NOW: , so nobody has to ask me again.
+
+## 4fdcb4c8843f  Say > Trust · Truth
+NOW: , and you can keep it.
+
+## 59aabebd2371  Say > Trust · Lie
+NOW: , cross my heart.
+
+## a0738c35c5ba  Say > Disgust · Truth
+NOW: , and it tastes like medicine.
+
+## c4d926d2cf5c  Say > Disgust · Lie
+NOW: , and I made my face stay still.
+
+## af3731f2d49a  Say > Happy · Truth
+NOW: , and now my tummy is not so full.
+
+## 1530a81baf4f  Say > Happy · Lie
+NOW: , and look, I’m smiling.
+
+## 17962b6e508f  Say > Sadness · Truth
+NOW: , and I don’t have a big voice for it.
+
+## f1045c4793f4  Say > Sadness · Lie
+NOW: , and I looked at my boots.
+
+## 6eb5844cd413  Say > Surprise · Truth
+NOW: , and oh, I said it out loud.
+
+## 781268d17087  Say > Surprise · Lie
+NOW: , and I don’t know where that came from.
+
+## 9c4d08ea8100  React > Anger · Truth
+NOW: It came out too loud. The water jumped.
+
+## 3eedd296a3ca  React > Anger · Lie
+NOW: You used your big voice so nobody would look at your little one.
+
+## 7200ea325293  React > Fear · Truth
+NOW: You said it with your eyes shut. When you opened them it was still said.
+
+## ac2dc32e8a35  React > Fear · Lie
+NOW: You hid behind the words. They were not very tall.
+
+## 6b86938116bd  React > Anxiety · Truth
+NOW: You had already counted all the ways it could go. There were nine.
+
+## 8e54ac90cab9  React > Anxiety · Lie
+NOW: You ran past the true part so it couldn’t grab your sleeve.
+
+## 0567a6aa118a  React > Trust · Truth
+NOW: You gave it like half a sandwich.
+
+## 9c7e105a78ea  React > Trust · Lie
+NOW: You said it the way people say things to someone who believes them.
+
+## 4d8dc66d0fb6  React > Disgust · Truth
+NOW: You got it out, like a hair in your mouth.
+
+## f931cdc6afdc  React > Disgust · Lie
+NOW: You swallowed it. It is still in there.
+
+## b866cd919c57  React > Happy · Truth
+NOW: It floated a bit.
+
+## 92011c03f0f7  React > Happy · Lie
+NOW: You smiled until your cheeks got tired.
+
+## 8fdd51e16cf4  React > Sadness · Truth
+NOW: It was a small voice. Small voices carry a long way on water.
+
+## daff9034ff51  React > Sadness · Lie
+NOW: You said it softly, like closing a door on somebody sleeping.
+
+## b8934e3daa71  React > Surprise · Truth
+NOW: You didn’t know you knew that.
+
+## 1a8732cfae88  React > Surprise · Lie
+NOW: The words just showed up. They had their shoes on already.
+
+## 9726d86669b4  Body > Anger
+NOW: hot ears, stompy feet
+
+## f1af711fdb1c  Body > Fear
+NOW: tummy hiding behind your tummy
+
+## 1bcc0da2535a  Body > Sadness
+NOW: heavy coat, and it’s not the coat
+
+## 75c53434afc6  Body > Happy
+NOW: bubbles in your knees
+
+## d5ab297d91a5  Body > Anxiety
+NOW: ants in your socks
+
+## 367d8a0809a2  Body > Disgust
+NOW: tongue wants to leave
+
+## 7f49d86c18c3  Body > Surprise
+NOW: eyebrows went up without you
+
+## ad26904d8099  Body > Trust
+NOW: like a blanket from the dryer
+
+## 42d7c34fe749  It > 1
+NOW: Grown-ups say soon when they don’t have a number.
+
+## 0e7352a5967b  It > 2
+NOW: If you don’t say it, it can’t be a true thing yet.
+
+## 95976f36a430  It > 3
+NOW: It heard you. Everybody hears kids. They just don’t write it down.
+
+## 9db068053acc  So > 1
+NOW: That’s what I’d say too. I’m stuffed, though.
+
+## b48e87d52861  So > 2
+NOW: Maybe. But you’d still know it. You’d know it all day.
+
+## 303ba9c71569  So > 3
+NOW: You could hold my wing. It’s only fluff but it’s there.
+
+## c428aac6a8ce  Toys > Happy · Name
+NOW: GOOD DOG
+
+## 8f16d771cb1d  Toys > Trust · Name
+NOW: SAFE ELEPHANT
+
+## 7c35c0e2b00b  Toys > Fear · Name
+NOW: SCARED MOUSE
+
+## 4c1160f2859a  Toys > Surprise · Name
+NOW: WOW FROG
+
+## 05ef331dbb62  Toys > Sadness · Name
+NOW: SAD WHALE
+
+## 55c50fc9b5e5  Toys > Disgust · Name
+NOW: YUCKY CAT
+
+## 4a9aeb8b625c  Toys > Anger · Name
+NOW: MAD BULL
+
+## e4c8413137ca  Toys > Anxiety · Name
+NOW: WIGGLY WORM
+
+## 1b9cb0617977  Friends > Fish · Name
+NOW: LATE FISH
+
+## fdc2a7e8451a  Phone > Name
+NOW: DADDY’S OLD PHONE
+
+## c1b886889be2  Phone > About
+NOW: it can’t call. it still knows faces

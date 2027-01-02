@@ -147,8 +147,9 @@ NEXT: (end)
 # 2026-10-11): this call teaches only the app itself (FEELZ, the card, the
 # batteries, the lake). Each round then teaches one thing on its first node
 # (dialogScene.js nodeCoach): Deborah the battle, Rwanda the little screen
-# (his find-my-feeling exercise and the parting watch-outs were cut from
-# here), Samun masks and the lie trade (moved from here), Rick nothing. The
+# (the exercise on it and the parting watch-outs were cut from here),
+# Samun masks and the lie trade (moved from here), Rick nothing. Masks are taught
+# where they first show up, never here (tried here 2026-12-16, cut: too early). The
 # science of the screen still waits for the first time you call him.
 === OUTRO
 LINE [Guns]: "I give everyone homework. Almost nobody does it. Here's yours anyway. You're good at bracing. This week, ask one person about their day, then wait for the answer. You don't have to fix anything. Just listen."

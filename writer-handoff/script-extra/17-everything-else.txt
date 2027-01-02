@@ -1,0 +1,329 @@
+# Everything else. Buttons and labels that don’t belong to one scene.
+# Change the words after NOW:. Leave the ## lines alone: they say where it goes.
+# To leave a comment, add a line under it that starts with NOTE:
+# Then: npm run edits -- writer-handoff/script-extra/17-everything-else.txt
+
+# ---- index ----
+
+## e7a46bbe668f  Title
+NOW: Truth Debt: Lake Ulysses
+
+## 8db9a648e7b2  Scenes > 11 · Prose
+NOW: The bulb over her door has been dying for months. Every night she stands under it with her key in her hand, and every night she does not reach up.
+
+## 4fce6a6e438f  Scenes > 15 · Prose
+NOW: Half a sign still lit, a payphone with its cord cut clean, and a wall somebody painted carefully, for nobody, and then somebody painted over.
+
+## 5bac58345251  Scenes > 19 · Prose
+NOW: The bay door is up and nobody comes out. A radio plays to no station, and the calendar on the wall has been stuck on the same month for two years.
+
+## abbefb31621e  Scenes > 23 · Prose
+NOW: Gravel, six bikes, one door, and bass coming through the wall like a second heartbeat. Everyone inside already knows the sound of a stranger.
+
+## 4a32e5994537  Scenes > 29 · Intro
+NOW: 1 NEW NOTIFICATION
+THE NEXT MORNING
+
+## 98ba01bb8174  Feed channels > Bob · Name
+NOW: BOB BAITER
+
+## 65e6ea2b7421  Feed channels > Bob · Tag
+NOW: ● LIVE
+
+# ---- delivery ----
+
+## 1379a2894a09  Delivery labels > Harsh
+NOW: HARSH TRUTH
+
+## 31afca63c1c7  Delivery labels > Soft
+NOW: SOFT TRUTH
+
+## 2fd8ef47435e  Delivery labels > White
+NOW: WHITE LIE
+
+## 5c760e287958  Preview text > Head
+NOW: ${label} · ONE TOO MANY
+
+## 645b8a125530  Preview text > Head
+NOW: ${label} · WON'T LAND
+
+## 594a5b7c8067  Preview text
+NOW: LAKE ${part1}
+
+## 28d9fc0a32b7  Preview text
+NOW: GUARD ${part1}
+
+# ---- lake ----
+
+## d9f56b7dbe23  Status for
+NOW: OVER LIMIT
+
+# ---- loadout ----
+
+## 14733d6d4820  Classes > Guns · Description
+NOW: Confrontation. Force. No flinching.
+
+## 35ab02ff133e  Classes > Guns · Restored
+NOW: SQUARED AWAY
+
+## 42d55a731cc3  Classes > Bible · Description
+NOW: Faith. Loyalty. Buried doubt.
+
+## 4d302907f79b  Classes > Bible · Restored
+NOW: MADE RIGHT
+
+## 778702e74873  Classes > Crystals · Description
+NOW: Feeling everything. Processing nothing.
+
+# ---- cutsceneScene ----
+
+## 8c368fdc9aa2  Tag
+NOW: BECAUSE YOU FIXED IT
+
+# ---- endingScene ----
+
+## 8f239de85d44  On screen
+NOW: FINAL READING
+
+## 696332bd20cc  Tap hint
+NOW: (tap to continue)
+
+## a3ffb3f45fcc  On screen
+NOW: IMAGE
+
+## f654e3b60a23  On screen
+NOW: SAVE AS PNG
+
+## 20ad7ba912dd  On screen
+NOW: SAVE AS PNG
+
+## 9ad8f0c068a3  On screen
+NOW: RUN CODE
+
+## 6d20b9a99ca1  On screen
+NOW: THE NEXT MORNING ▶
+
+# ---- feedScene ----
+
+## 8c70c28911aa  On screen
+NOW: CH ${part1}/${length}
+
+## f1a536fe9bf9  On screen
+NOW: CH ${part1}/${length}
+
+## dd4da1cbe6d6  On screen
+NOW: ${name} timeline
+
+## 8d3b262883b6  Loop label
+NOW: ↻ LOOP · DRAG TO SEEK
+
+## 95e7de29dc27  Grab
+NOW: ❚❚ HOLDING · LET GO TO PLAY
+
+## fd02d65b6213  On screen
+NOW: ↻ LOOP · DRAG TO SEEK
+
+## 4745249a27af  Like
+NOW: Like ${name}
+
+## a6e5fff64552  Chat
+NOW: Show or hide the chat
+
+## c561b1a3039c  On screen
+NOW: CLOSE APP ▶
+
+## 3bf2ccc335ff  Flip by
+NOW: ALL ${length} CHANNELS FOUND
+
+## 177d14f7a1f2  On screen
+NOW: ${unseen} MORE
+
+## 98f8fc1a51c0  On screen
+NOW: (tap to open)
+
+# ---- markerScene ----
+
+## d854db828f92  On screen
+NOW: TRUTH DEBT
+
+## d5ac9595eece  On screen
+NOW: LAKE ULYSSES
+
+# ---- minigameScene ----
+
+## 861ccec2a5a4  On screen
+NOW: The room did not load.
+
+## 90cb839e424e  On screen
+NOW: (tap to reload. Your progress is saved.)
+
+# ---- roamScene ----
+
+## 6b6e2a5efc56  On screen
+NOW: ALL BETTER
+
+## a37b4edb8241  On screen
+NOW: FIX IT
+
+## c22061fbbb9c  On screen
+NOW: LEAVE IT
+
+## b175d0a36204  On screen
+NOW: BACKPACK
+
+# ---- orientationPause ----
+
+## e67dcfaa5894  Line
+NOW: Sideways. You can't see it like that. Turn it back.
+
+# ---- feelzNotification ----
+
+## 53cf1d834f8d  On screen
+NOW: [ TAP TO DISMISS ]
+
+# ---- lakeGauge ----
+
+## 07898c0948f4  On screen
+NOW: LAKE ULYSSES · TDS
+
+## 5667e932b988  On screen
+NOW: ${ppm} ppm · ${status}
+
+## 979274f6d5dd  On screen
+NOW: Lake Ulysses water quality: ${ppm} parts per million, ${status}
+
+# ---- plates ----
+
+## c274f50d0460  Plates > Rwanda
+NOW: PE
+
+# ---- qrCode ----
+
+## 17a736f647bc  On screen
+NOW: QR code of your run link
+
+# ---- runCodePanel ----
+
+## 46f6c5f90bcf  History line > Trusted
+NOW:  · TRUSTED BY ${part1}
+
+## d9f975b3dd92  On screen
+NOW: SAVE & HISTORY
+
+## abe20082fee1  On screen
+NOW: Scan it, or open the link, on any phone. It carries your endings and your last runs. It never leaves your device unless you send it.
+
+## a5a16db5b59a  On screen
+NOW: COPY LINK
+
+## 0fa1f42b8679  On screen
+NOW: DOWNLOAD SAVE
+
+## fb85a5001797  On screen
+NOW: IMPORT SAVE
+
+## 1d162c8435fa  On screen
+NOW: RUNS ON THIS DEVICE
+
+## c41b4ff1e0ae  On screen
+NOW: CLOSE
+
+## 4d7bb90439ce  On screen
+NOW: No finished runs yet.
+
+## c3cc0bb72088  On screen
+NOW: LINK COPIED
+
+## 91fe536b3fe0  On screen
+NOW: Copy your run link:
+
+## b549dedc1023  On screen
+NOW: SAVE FILE DOWNLOADED
+
+## aba238d05b45  On screen
+NOW: THAT FILE ISN'T A DREAM XTREME SAVE
+
+## af2ebc995923  On screen
+NOW: IMPORTED ${length} ${part2}
+
+# ---- statusBar ----
+
+## 25ab3ba900cd  Carrier for
+NOW: FEELZ LTE
+
+## 1e18e9f844dc  Carrier for
+NOW: FEELZ E
+
+## 719d02424734  Carrier for
+NOW: No Service
+
+## 57b824eb70ab  On screen
+NOW: Integrity ${integrity}, trust ${trust}, lucidity ${lucidity}, stability ${stability} of 10
+
+# ---- stopMotion ----
+
+## a7bfa965dc67  Motifs · Church sign > Rows · 1
+NOW: GOD IS
+
+## 5d0148c0fc66  Motifs · Church sign > Rows · 3
+NOW: _EAD_Y TO
+
+# ---- walkRoom ----
+
+## be0647abf316  Whisper > Guns
+NOW: One of these is broken in a way your hands understand.
+
+## 4b63a09f5ef5  Whisper > Bible
+NOW: Something in here was set down wrong. You could set it right.
+
+## b62206db61f5  Whisper > Crystals
+NOW: One of these is humming at you. Listen for it.
+
+## 78d8b4d7247c  Carried note > Tag
+NOW: NEW THING TO SAY
+
+# ---- wayIn ----
+
+## 6eb3848bf2aa  Kinds > Bulb
+NOW: TWIST THE BULB IN
+drag left and right
+
+## c8033d0f761f  Kinds > Bulb · Move
+NOW: IT HOLDS.
+
+## 500c36ef98df  Kinds > Spray
+NOW: SPRAY THE WALL
+rub it clear with your finger
+
+## e09ac2bdc712  Kinds > Spray
+NOW: SOMEBODY
+WAS
+HERE
+
+## e497c61026b8  Kinds > Spray · Paint
+NOW: SOMEBODY WAS HERE.
+
+## c3f9ea875f74  Kinds > Crosswalk
+NOW: PRESS THE BUTTON
+
+## a7f1df30eb05  Kinds > Crosswalk
+NOW: DON’T WALK
+
+## 533dd113c8ca  Kinds > Crosswalk
+NOW: Crosswalk button
+
+## 8133b9c74b89  Kinds > Crosswalk
+NOW: PRESS IT AGAIN
+
+## b8afbc927445  Kinds > Crosswalk
+NOW: ONE MORE
+
+## 742ce8117e20  Kinds > Rev
+NOW: REV IT
+press the throttle
+
+## c39daa02ed2f  Kinds > Rev
+NOW: IT COUGHS. AGAIN.
+
+## fc03526e2e3a  Kinds > Rev
+NOW: IT CATCHES.
